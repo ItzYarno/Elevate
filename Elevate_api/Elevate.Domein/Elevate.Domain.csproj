@@ -6,4 +6,11 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Elevate.api.Contracts\Elevate.api.Contracts.csproj" />
+    <ProjectReference Include="..\Elevate.Domain.Models\Elevate.Domain.Model.csproj" />
+    <ProjectReference Include="..\Elevate.Persistentie.Enteties\Elevate.Persistentie.Entities.csproj" />
+    <ProjectReference Include="..\Elevate.Persistentie\Elevate.Persistentie.csproj" />
+  </ItemGroup>
+
 </Project>

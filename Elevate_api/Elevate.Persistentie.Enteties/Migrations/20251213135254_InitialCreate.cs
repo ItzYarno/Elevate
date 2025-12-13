@@ -16,15 +16,32 @@ namespace Elevate.Persistentie.Entities.Migrations
                 .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
-                name: "Locaties",
+                name: "Level",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    Naam = table.Column<string>(type: "varchar(2000)", maxLength: 2000, nullable: true)
+                    Name = table.Column<string>(type: "varchar(2000)", maxLength: 2000, nullable: true)
+                        .Annotation("MySql:CharSet", "utf8mb4"),
+                    Color = table.Column<string>(type: "varchar(2000)", maxLength: 2000, nullable: true)
+                        .Annotation("MySql:CharSet", "utf8mb4")
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Level", x => x.Id);
+                })
+                .Annotation("MySql:CharSet", "utf8mb4");
+
+            migrationBuilder.CreateTable(
+                name: "Location",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
+                    Name = table.Column<string>(type: "varchar(2000)", maxLength: 2000, nullable: true)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     Stars = table.Column<int>(type: "int", nullable: false),
-                    Adres = table.Column<string>(type: "varchar(2000)", maxLength: 2000, nullable: true)
+                    Address = table.Column<string>(type: "varchar(2000)", maxLength: 2000, nullable: true)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     Latitude = table.Column<double>(type: "double", nullable: false),
                     Longitude = table.Column<double>(type: "double", nullable: false),
@@ -33,266 +50,239 @@ namespace Elevate.Persistentie.Entities.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Locaties", x => x.Id);
+                    table.PrimaryKey("PK_Location", x => x.Id);
                 })
                 .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
-                name: "Niveaus",
+                name: "User",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    Naam = table.Column<string>(type: "varchar(2000)", maxLength: 2000, nullable: true)
+                    FirstName = table.Column<string>(type: "varchar(2000)", maxLength: 2000, nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
-                    Color = table.Column<string>(type: "varchar(2000)", maxLength: 2000, nullable: true)
-                        .Annotation("MySql:CharSet", "utf8mb4")
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Niveaus", x => x.Id);
-                })
-                .Annotation("MySql:CharSet", "utf8mb4");
-
-            migrationBuilder.CreateTable(
-                name: "Users",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    FirstName = table.Column<string>(type: "varchar(2000)", maxLength: 2000, nullable: true)
+                    LastName = table.Column<string>(type: "varchar(2000)", maxLength: 2000, nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
-                    LastName = table.Column<string>(type: "varchar(2000)", maxLength: 2000, nullable: true)
+                    Email = table.Column<string>(type: "varchar(2000)", maxLength: 2000, nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
-                    Email = table.Column<string>(type: "varchar(2000)", maxLength: 2000, nullable: true)
+                    Password = table.Column<string>(type: "varchar(2000)", maxLength: 2000, nullable: false)
                         .Annotation("MySql:CharSet", "utf8mb4"),
                     DisplayName = table.Column<string>(type: "varchar(2000)", maxLength: 2000, nullable: true)
                         .Annotation("MySql:CharSet", "utf8mb4"),
-                    CreatedAt = table.Column<DateTime>(type: "datetime(6)", nullable: true)
+                    CreatedAt = table.Column<DateTime>(type: "datetime(6)", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Users", x => x.Id);
+                    table.PrimaryKey("PK_User", x => x.Id);
                 })
                 .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
-                name: "Routes",
+                name: "Route",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    Niveau_Id = table.Column<int>(type: "int", nullable: false),
-                    AangemaaktDate = table.Column<DateTime>(type: "datetime(6)", nullable: true),
-                    Location_Id = table.Column<int>(type: "int", nullable: false),
+                    LevelId = table.Column<int>(type: "int", nullable: false),
+                    CreatedDate = table.Column<DateTime>(type: "datetime(6)", nullable: true),
+                    LocationId = table.Column<int>(type: "int", nullable: false),
                     PosX = table.Column<double>(type: "double", nullable: false),
-                    PosY = table.Column<double>(type: "double", nullable: false),
-                    NiveauId = table.Column<int>(type: "int", nullable: false),
-                    LocatieId = table.Column<int>(type: "int", nullable: false)
+                    PosY = table.Column<double>(type: "double", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Routes", x => x.Id);
+                    table.PrimaryKey("PK_Route", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Routes_Locaties_LocatieId",
-                        column: x => x.LocatieId,
-                        principalTable: "Locaties",
+                        name: "FK_Route_Level_LevelId",
+                        column: x => x.LevelId,
+                        principalTable: "Level",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_Routes_Niveaus_NiveauId",
-                        column: x => x.NiveauId,
-                        principalTable: "Niveaus",
+                        name: "FK_Route_Location_LocationId",
+                        column: x => x.LocationId,
+                        principalTable: "Location",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 })
                 .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
-                name: "Sessions",
+                name: "Session",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                     StartSession = table.Column<DateTime>(type: "datetime(6)", nullable: true),
                     EndSession = table.Column<DateTime>(type: "datetime(6)", nullable: true),
-                    DateSession = table.Column<DateTime>(type: "datetime(6)", nullable: true),
-                    User_Id = table.Column<int>(type: "int", nullable: false),
-                    Location_Id = table.Column<int>(type: "int", nullable: false),
                     UserId = table.Column<int>(type: "int", nullable: false),
-                    LocatieId = table.Column<int>(type: "int", nullable: false)
+                    LocationId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Sessions", x => x.Id);
+                    table.PrimaryKey("PK_Session", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Sessions_Locaties_LocatieId",
-                        column: x => x.LocatieId,
-                        principalTable: "Locaties",
+                        name: "FK_Session_Location_LocationId",
+                        column: x => x.LocationId,
+                        principalTable: "Location",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_Sessions_Users_UserId",
+                        name: "FK_Session_User_UserId",
                         column: x => x.UserId,
-                        principalTable: "Users",
+                        principalTable: "User",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 })
                 .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
-                name: "UserLocaties",
+                name: "UserLocation",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    User_Id = table.Column<int>(type: "int", nullable: false),
-                    Locatie_Id = table.Column<int>(type: "int", nullable: false),
+                    UserId = table.Column<int>(type: "int", nullable: false),
+                    LocationId = table.Column<int>(type: "int", nullable: false),
                     Main = table.Column<bool>(type: "tinyint(1)", nullable: false),
                     LastVisited = table.Column<DateTime>(type: "datetime(6)", nullable: true),
-                    Niveau_Id = table.Column<int>(type: "int", nullable: false),
-                    UserId = table.Column<int>(type: "int", nullable: false),
-                    LocatieId = table.Column<int>(type: "int", nullable: false),
-                    NiveauId = table.Column<int>(type: "int", nullable: false)
+                    LevelId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_UserLocaties", x => x.Id);
+                    table.PrimaryKey("PK_UserLocation", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_UserLocaties_Locaties_LocatieId",
-                        column: x => x.LocatieId,
-                        principalTable: "Locaties",
+                        name: "FK_UserLocation_Level_LevelId",
+                        column: x => x.LevelId,
+                        principalTable: "Level",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_UserLocaties_Niveaus_NiveauId",
-                        column: x => x.NiveauId,
-                        principalTable: "Niveaus",
+                        name: "FK_UserLocation_Location_LocationId",
+                        column: x => x.LocationId,
+                        principalTable: "Location",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_UserLocaties_Users_UserId",
+                        name: "FK_UserLocation_User_UserId",
                         column: x => x.UserId,
-                        principalTable: "Users",
+                        principalTable: "User",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 })
                 .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
-                name: "Projects",
+                name: "Project",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
                     DateStarted = table.Column<DateTime>(type: "datetime(6)", nullable: false),
                     DateFinished = table.Column<DateTime>(type: "datetime(6)", nullable: true),
-                    User_Id = table.Column<int>(type: "int", nullable: false),
-                    Route_Id = table.Column<int>(type: "int", nullable: false),
                     UserId = table.Column<int>(type: "int", nullable: false),
                     RouteId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Projects", x => x.Id);
+                    table.PrimaryKey("PK_Project", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Projects_Routes_RouteId",
+                        name: "FK_Project_Route_RouteId",
                         column: x => x.RouteId,
-                        principalTable: "Routes",
+                        principalTable: "Route",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_Projects_Users_UserId",
+                        name: "FK_Project_User_UserId",
                         column: x => x.UserId,
-                        principalTable: "Users",
+                        principalTable: "User",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 })
                 .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
-                name: "Attempts",
+                name: "Attempt",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    Project_Id = table.Column<int>(type: "int", nullable: false),
-                    Session_Id = table.Column<int>(type: "int", nullable: false),
-                    Results = table.Column<int>(type: "int", nullable: false),
                     ProjectId = table.Column<int>(type: "int", nullable: false),
-                    SessionId = table.Column<int>(type: "int", nullable: false)
+                    SessionId = table.Column<int>(type: "int", nullable: false),
+                    Results = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Attempts", x => x.Id);
+                    table.PrimaryKey("PK_Attempt", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Attempts_Projects_ProjectId",
+                        name: "FK_Attempt_Project_ProjectId",
                         column: x => x.ProjectId,
-                        principalTable: "Projects",
+                        principalTable: "Project",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_Attempts_Sessions_SessionId",
+                        name: "FK_Attempt_Session_SessionId",
                         column: x => x.SessionId,
-                        principalTable: "Sessions",
+                        principalTable: "Session",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 })
                 .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Attempts_ProjectId",
-                table: "Attempts",
+                name: "IX_Attempt_ProjectId",
+                table: "Attempt",
                 column: "ProjectId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Attempts_SessionId",
-                table: "Attempts",
+                name: "IX_Attempt_SessionId",
+                table: "Attempt",
                 column: "SessionId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Projects_RouteId",
-                table: "Projects",
+                name: "IX_Project_RouteId",
+                table: "Project",
                 column: "RouteId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Projects_UserId",
-                table: "Projects",
+                name: "IX_Project_UserId",
+                table: "Project",
                 column: "UserId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Routes_LocatieId",
-                table: "Routes",
-                column: "LocatieId");
+                name: "IX_Route_LevelId",
+                table: "Route",
+                column: "LevelId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Routes_NiveauId",
-                table: "Routes",
-                column: "NiveauId");
+                name: "IX_Route_LocationId",
+                table: "Route",
+                column: "LocationId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Sessions_LocatieId",
-                table: "Sessions",
-                column: "LocatieId");
+                name: "IX_Session_LocationId",
+                table: "Session",
+                column: "LocationId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Sessions_UserId",
-                table: "Sessions",
+                name: "IX_Session_UserId",
+                table: "Session",
                 column: "UserId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_UserLocaties_LocatieId",
-                table: "UserLocaties",
-                column: "LocatieId");
+                name: "IX_UserLocation_LevelId",
+                table: "UserLocation",
+                column: "LevelId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_UserLocaties_NiveauId",
-                table: "UserLocaties",
-                column: "NiveauId");
+                name: "IX_UserLocation_LocationId",
+                table: "UserLocation",
+                column: "LocationId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_UserLocaties_UserId",
-                table: "UserLocaties",
+                name: "IX_UserLocation_UserId",
+                table: "UserLocation",
                 column: "UserId");
         }
 
@@ -300,28 +290,28 @@ namespace Elevate.Persistentie.Entities.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "Attempts");
+                name: "Attempt");
 
             migrationBuilder.DropTable(
-                name: "UserLocaties");
+                name: "UserLocation");
 
             migrationBuilder.DropTable(
-                name: "Projects");
+                name: "Project");
 
             migrationBuilder.DropTable(
-                name: "Sessions");
+                name: "Session");
 
             migrationBuilder.DropTable(
-                name: "Routes");
+                name: "Route");
 
             migrationBuilder.DropTable(
-                name: "Users");
+                name: "User");
 
             migrationBuilder.DropTable(
-                name: "Locaties");
+                name: "Level");
 
             migrationBuilder.DropTable(
-                name: "Niveaus");
+                name: "Location");
         }
     }
 }

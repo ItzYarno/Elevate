@@ -8,8 +8,8 @@ public class Project
     public DateTime DateStarted { get; set; }
     public DateTime? DateFinished { get; set; }
 
-    public int User_Id { get; set; }
-    public int Route_Id { get; set; }
+    public int UserId { get; set; }
+    public int RouteId { get; set; }
 
     public User User { get; set; } = null!;
     public Routes Route { get; set; } = null!;

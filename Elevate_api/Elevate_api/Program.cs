@@ -1,19 +1,25 @@
 
+using Elevate.Domain.Interfaces;
+using Elevate.Domain.Services;
 using Elevate.Persistentie.Entities;
+using Elevate.Persistentie.Interfaces;
+using Elevate.Persistentie.Repositorys;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add DbContext
 var connectionString = builder.Configuration.GetConnectionString("ElevateDb");
-builder.Services.AddDbContext<ElevateContext>(options =>
-    options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
+var serverVersion = ServerVersion.AutoDetect(connectionString);
+
+builder.Services.AddDbContext<ElevateContext>(options => options.UseMySql(connectionString, serverVersion));
+
+builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IUserRepository, UserRepository>();
 
 builder.Services.AddControllers();
 
 var app = builder.Build();
 
-app.MapGet("/", () => "Hello World!");
 app.MapControllers();
 
 using (var scope = app.Services.CreateScope())

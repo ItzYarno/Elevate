@@ -7,6 +7,8 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Elevate.api.Contracts\Elevate.api.Contracts.csproj" />
+    <ProjectReference Include="..\Elevate.Domein\Elevate.Domain.csproj" />
     <ProjectReference Include="..\Elevate.Persistentie.Enteties\Elevate.Persistentie.Entities.csproj" />
   </ItemGroup>
 

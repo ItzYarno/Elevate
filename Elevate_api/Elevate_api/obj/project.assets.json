@@ -265,6 +265,56 @@
           }
         }
       },
+      "Elevate.api.Contracts/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v9.0",
+        "compile": {
+          "bin/placeholder/Elevate.api.Contracts.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Elevate.api.Contracts.dll": {}
+        }
+      },
+      "Elevate.Domain/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v9.0",
+        "dependencies": {
+          "Elevate.Domain.Model": "1.0.0",
+          "Elevate.Persistentie": "1.0.0",
+          "Elevate.Persistentie.Entities": "1.0.0",
+          "Elevate.api.Contracts": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Elevate.Domain.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Elevate.Domain.dll": {}
+        }
+      },
+      "Elevate.Domain.Model/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v9.0",
+        "compile": {
+          "bin/placeholder/Elevate.Domain.Model.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Elevate.Domain.Model.dll": {}
+        }
+      },
+      "Elevate.Persistentie/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v9.0",
+        "dependencies": {
+          "Elevate.Persistentie.Entities": "1.0.0",
+          "Pomelo.EntityFrameworkCore.MySql": "9.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Elevate.Persistentie.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Elevate.Persistentie.dll": {}
+        }
+      },
       "Elevate.Persistentie.Entities/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v9.0",
@@ -703,6 +753,26 @@
         "pomelo.entityframeworkcore.mysql.nuspec"
       ]
     },
+    "Elevate.api.Contracts/1.0.0": {
+      "type": "project",
+      "path": "../Elevate.api.Contracts/Elevate.api.Contracts.csproj",
+      "msbuildProject": "../Elevate.api.Contracts/Elevate.api.Contracts.csproj"
+    },
+    "Elevate.Domain/1.0.0": {
+      "type": "project",
+      "path": "../Elevate.Domein/Elevate.Domain.csproj",
+      "msbuildProject": "../Elevate.Domein/Elevate.Domain.csproj"
+    },
+    "Elevate.Domain.Model/1.0.0": {
+      "type": "project",
+      "path": "../Elevate.Domain.Models/Elevate.Domain.Model.csproj",
+      "msbuildProject": "../Elevate.Domain.Models/Elevate.Domain.Model.csproj"
+    },
+    "Elevate.Persistentie/1.0.0": {
+      "type": "project",
+      "path": "../Elevate.Persistentie/Elevate.Persistentie.csproj",
+      "msbuildProject": "../Elevate.Persistentie/Elevate.Persistentie.csproj"
+    },
     "Elevate.Persistentie.Entities/1.0.0": {
       "type": "project",
       "path": "../Elevate.Persistentie.Enteties/Elevate.Persistentie.Entities.csproj",
@@ -711,7 +781,9 @@
   },
   "projectFileDependencyGroups": {
     "net9.0": [
-      "Elevate.Persistentie.Entities >= 1.0.0"
+      "Elevate.Domain >= 1.0.0",
+      "Elevate.Persistentie.Entities >= 1.0.0",
+      "Elevate.api.Contracts >= 1.0.0"
     ]
   },
   "packageFolders": {
@@ -746,6 +818,12 @@
         "net9.0": {
           "targetAlias": "net9.0",
           "projectReferences": {
+            "C:\\Users\\yarno\\OneDrive\\A-Hogent programeren\\examens\\WEB3 + PG3\\Elevate\\Elevate_api\\Elevate.api.Contracts\\Elevate.api.Contracts.csproj": {
+              "projectPath": "C:\\Users\\yarno\\OneDrive\\A-Hogent programeren\\examens\\WEB3 + PG3\\Elevate\\Elevate_api\\Elevate.api.Contracts\\Elevate.api.Contracts.csproj"
+            },
+            "C:\\Users\\yarno\\OneDrive\\A-Hogent programeren\\examens\\WEB3 + PG3\\Elevate\\Elevate_api\\Elevate.Domein\\Elevate.Domain.csproj": {
+              "projectPath": "C:\\Users\\yarno\\OneDrive\\A-Hogent programeren\\examens\\WEB3 + PG3\\Elevate\\Elevate_api\\Elevate.Domein\\Elevate.Domain.csproj"
+            },
             "C:\\Users\\yarno\\OneDrive\\A-Hogent programeren\\examens\\WEB3 + PG3\\Elevate\\Elevate_api\\Elevate.Persistentie.Enteties\\Elevate.Persistentie.Entities.csproj": {
               "projectPath": "C:\\Users\\yarno\\OneDrive\\A-Hogent programeren\\examens\\WEB3 + PG3\\Elevate\\Elevate_api\\Elevate.Persistentie.Enteties\\Elevate.Persistentie.Entities.csproj"
             }
