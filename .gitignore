@@ -1,0 +1,79 @@
+# .NET Core
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa]rm/
+[Aa]rm64/
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+*.nuget.props
+*.nuget.targets
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# User-specific files
+*.rsuser
+*.userosscache
+*.sln.docstates
+
+# Test results
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.VisualState.xml
+TestResult.xml
+nunit-*.xml
+
+# Database
+*.mdf
+*.ldf
+*.ndf
+
+# ASP.NET
+*.pubxml
+*.publishproj
+PublishScripts/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Node.js / Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+.cache/
+coverage/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+appsettings.Development.json
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+*.sw?
+
+# Misc
+*.tsbuildinfo
+Thumbs.db
