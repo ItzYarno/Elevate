@@ -4,14 +4,14 @@ namespace Elevate.Persistentie.Entities
 {
     public partial class ElevateContext : DbContext
     {
-        public DbSet<User> Users { get; set; }
-        public DbSet<Locatie> Locaties { get; set; }
-        public DbSet<Niveau> Niveaus { get; set; }
-        public DbSet<Routes> Routes { get; set; }
-        public DbSet<UserLocatie> UserLocaties { get; set; }
-        public DbSet<Session> Sessions { get; set; }
-        public DbSet<Project> Projects { get; set; }
-        public DbSet<Attempt> Attempts { get; set; }
+        public DbSet<User> User { get; set; }
+        public DbSet<Location> Location { get; set; }
+        public DbSet<Level> Level { get; set; }
+        public DbSet<Routes> Route { get; set; }
+        public DbSet<UserLocation> UserLocation { get; set; }
+        public DbSet<Session> Session { get; set; }
+        public DbSet<Project> Project { get; set; }
+        public DbSet<Attempt> Attempt { get; set; }
 
         private string connectionString = "server=127.0.0.1;port=3306;database=Elevate;user=root;password=root";
         protected override void OnConfiguring(DbContextOptionsBuilder options)
@@ -20,6 +20,11 @@ namespace Elevate.Persistentie.Entities
                 connectionString,
                 new MySqlServerVersion(ServerVersion.AutoDetect(connectionString))
             );
+        }
+        
+        public ElevateContext(DbContextOptions<ElevateContext> options)
+                : base(options)
+        {
         }
     }
 }

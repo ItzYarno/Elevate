@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Elevate.Persistentie.Entities.Migrations
 {
     [DbContext(typeof(ElevateContext))]
-    [Migration("20251209170100_InitialCreate")]
+    [Migration("20251213135254_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -36,16 +36,10 @@ namespace Elevate.Persistentie.Entities.Migrations
                     b.Property<int>("ProjectId")
                         .HasColumnType("int");
 
-                    b.Property<int>("Project_Id")
-                        .HasColumnType("int");
-
                     b.Property<int>("Results")
                         .HasColumnType("int");
 
                     b.Property<int>("SessionId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("Session_Id")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
@@ -54,10 +48,10 @@ namespace Elevate.Persistentie.Entities.Migrations
 
                     b.HasIndex("SessionId");
 
-                    b.ToTable("Attempts");
+                    b.ToTable("Attempt");
                 });
 
-            modelBuilder.Entity("Elevate.Persistentie.Entities.Locatie", b =>
+            modelBuilder.Entity("Elevate.Persistentie.Entities.Level", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -65,7 +59,28 @@ namespace Elevate.Persistentie.Entities.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("Adres")
+                    b.Property<string>("Color")
+                        .HasMaxLength(2000)
+                        .HasColumnType("varchar(2000)");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(2000)
+                        .HasColumnType("varchar(2000)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Level");
+                });
+
+            modelBuilder.Entity("Elevate.Persistentie.Entities.Location", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Address")
                         .HasMaxLength(2000)
                         .HasColumnType("varchar(2000)");
 
@@ -75,7 +90,7 @@ namespace Elevate.Persistentie.Entities.Migrations
                     b.Property<double>("Longitude")
                         .HasColumnType("double");
 
-                    b.Property<string>("Naam")
+                    b.Property<string>("Name")
                         .HasMaxLength(2000)
                         .HasColumnType("varchar(2000)");
 
@@ -88,28 +103,7 @@ namespace Elevate.Persistentie.Entities.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Locaties");
-                });
-
-            modelBuilder.Entity("Elevate.Persistentie.Entities.Niveau", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Color")
-                        .HasMaxLength(2000)
-                        .HasColumnType("varchar(2000)");
-
-                    b.Property<string>("Naam")
-                        .HasMaxLength(2000)
-                        .HasColumnType("varchar(2000)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Niveaus");
+                    b.ToTable("Location");
                 });
 
             modelBuilder.Entity("Elevate.Persistentie.Entities.Project", b =>
@@ -129,13 +123,7 @@ namespace Elevate.Persistentie.Entities.Migrations
                     b.Property<int>("RouteId")
                         .HasColumnType("int");
 
-                    b.Property<int>("Route_Id")
-                        .HasColumnType("int");
-
                     b.Property<int>("UserId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("User_Id")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
@@ -144,7 +132,7 @@ namespace Elevate.Persistentie.Entities.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Projects");
+                    b.ToTable("Project");
                 });
 
             modelBuilder.Entity("Elevate.Persistentie.Entities.Routes", b =>
@@ -155,19 +143,13 @@ namespace Elevate.Persistentie.Entities.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<DateTime?>("AangemaaktDate")
+                    b.Property<DateTime?>("CreatedDate")
                         .HasColumnType("datetime(6)");
 
-                    b.Property<int>("LocatieId")
+                    b.Property<int>("LevelId")
                         .HasColumnType("int");
 
-                    b.Property<int>("Location_Id")
-                        .HasColumnType("int");
-
-                    b.Property<int>("NiveauId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("Niveau_Id")
+                    b.Property<int>("LocationId")
                         .HasColumnType("int");
 
                     b.Property<double>("PosX")
@@ -178,11 +160,11 @@ namespace Elevate.Persistentie.Entities.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("LocatieId");
+                    b.HasIndex("LevelId");
 
-                    b.HasIndex("NiveauId");
+                    b.HasIndex("LocationId");
 
-                    b.ToTable("Routes");
+                    b.ToTable("Route");
                 });
 
             modelBuilder.Entity("Elevate.Persistentie.Entities.Session", b =>
@@ -193,16 +175,10 @@ namespace Elevate.Persistentie.Entities.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<DateTime?>("DateSession")
-                        .HasColumnType("datetime(6)");
-
                     b.Property<DateTime?>("EndSession")
                         .HasColumnType("datetime(6)");
 
-                    b.Property<int>("LocatieId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("Location_Id")
+                    b.Property<int>("LocationId")
                         .HasColumnType("int");
 
                     b.Property<DateTime?>("StartSession")
@@ -211,16 +187,13 @@ namespace Elevate.Persistentie.Entities.Migrations
                     b.Property<int>("UserId")
                         .HasColumnType("int");
 
-                    b.Property<int>("User_Id")
-                        .HasColumnType("int");
-
                     b.HasKey("Id");
 
-                    b.HasIndex("LocatieId");
+                    b.HasIndex("LocationId");
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Sessions");
+                    b.ToTable("Session");
                 });
 
             modelBuilder.Entity("Elevate.Persistentie.Entities.User", b =>
@@ -231,7 +204,7 @@ namespace Elevate.Persistentie.Entities.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<DateTime?>("CreatedAt")
+                    b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime(6)");
 
                     b.Property<string>("DisplayName")
@@ -239,23 +212,31 @@ namespace Elevate.Persistentie.Entities.Migrations
                         .HasColumnType("varchar(2000)");
 
                     b.Property<string>("Email")
+                        .IsRequired()
                         .HasMaxLength(2000)
                         .HasColumnType("varchar(2000)");
 
                     b.Property<string>("FirstName")
+                        .IsRequired()
                         .HasMaxLength(2000)
                         .HasColumnType("varchar(2000)");
 
                     b.Property<string>("LastName")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("varchar(2000)");
+
+                    b.Property<string>("Password")
+                        .IsRequired()
                         .HasMaxLength(2000)
                         .HasColumnType("varchar(2000)");
 
                     b.HasKey("Id");
 
-                    b.ToTable("Users");
+                    b.ToTable("User");
                 });
 
-            modelBuilder.Entity("Elevate.Persistentie.Entities.UserLocatie", b =>
+            modelBuilder.Entity("Elevate.Persistentie.Entities.UserLocation", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -266,36 +247,27 @@ namespace Elevate.Persistentie.Entities.Migrations
                     b.Property<DateTime?>("LastVisited")
                         .HasColumnType("datetime(6)");
 
-                    b.Property<int>("LocatieId")
+                    b.Property<int>("LevelId")
                         .HasColumnType("int");
 
-                    b.Property<int>("Locatie_Id")
+                    b.Property<int>("LocationId")
                         .HasColumnType("int");
 
                     b.Property<bool>("Main")
                         .HasColumnType("tinyint(1)");
 
-                    b.Property<int>("NiveauId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("Niveau_Id")
-                        .HasColumnType("int");
-
                     b.Property<int>("UserId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("User_Id")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("LocatieId");
+                    b.HasIndex("LevelId");
 
-                    b.HasIndex("NiveauId");
+                    b.HasIndex("LocationId");
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("UserLocaties");
+                    b.ToTable("UserLocation");
                 });
 
             modelBuilder.Entity("Elevate.Persistentie.Entities.Attempt", b =>
@@ -338,28 +310,28 @@ namespace Elevate.Persistentie.Entities.Migrations
 
             modelBuilder.Entity("Elevate.Persistentie.Entities.Routes", b =>
                 {
-                    b.HasOne("Elevate.Persistentie.Entities.Locatie", "Locatie")
-                        .WithMany("Routes")
-                        .HasForeignKey("LocatieId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Elevate.Persistentie.Entities.Niveau", "Niveau")
+                    b.HasOne("Elevate.Persistentie.Entities.Level", "Level")
                         .WithMany()
-                        .HasForeignKey("NiveauId")
+                        .HasForeignKey("LevelId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Locatie");
+                    b.HasOne("Elevate.Persistentie.Entities.Location", "Location")
+                        .WithMany("Routes")
+                        .HasForeignKey("LocationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
-                    b.Navigation("Niveau");
+                    b.Navigation("Level");
+
+                    b.Navigation("Location");
                 });
 
             modelBuilder.Entity("Elevate.Persistentie.Entities.Session", b =>
                 {
-                    b.HasOne("Elevate.Persistentie.Entities.Locatie", "Locatie")
+                    b.HasOne("Elevate.Persistentie.Entities.Location", "Location")
                         .WithMany("Sessions")
-                        .HasForeignKey("LocatieId")
+                        .HasForeignKey("LocationId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -369,22 +341,22 @@ namespace Elevate.Persistentie.Entities.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Locatie");
+                    b.Navigation("Location");
 
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("Elevate.Persistentie.Entities.UserLocatie", b =>
+            modelBuilder.Entity("Elevate.Persistentie.Entities.UserLocation", b =>
                 {
-                    b.HasOne("Elevate.Persistentie.Entities.Locatie", "Locatie")
+                    b.HasOne("Elevate.Persistentie.Entities.Level", "Level")
                         .WithMany()
-                        .HasForeignKey("LocatieId")
+                        .HasForeignKey("LevelId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Elevate.Persistentie.Entities.Niveau", "Niveau")
+                    b.HasOne("Elevate.Persistentie.Entities.Location", "Location")
                         .WithMany()
-                        .HasForeignKey("NiveauId")
+                        .HasForeignKey("LocationId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -394,14 +366,14 @@ namespace Elevate.Persistentie.Entities.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Locatie");
+                    b.Navigation("Level");
 
-                    b.Navigation("Niveau");
+                    b.Navigation("Location");
 
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("Elevate.Persistentie.Entities.Locatie", b =>
+            modelBuilder.Entity("Elevate.Persistentie.Entities.Location", b =>
                 {
                     b.Navigation("Routes");
 

@@ -911,6 +911,19 @@
         "build": {
           "buildTransitive/net6.0/_._": {}
         }
+      },
+      "Elevate.Persistentie.Entities/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v9.0",
+        "dependencies": {
+          "Pomelo.EntityFrameworkCore.MySql": "9.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Elevate.Persistentie.Entities.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Elevate.Persistentie.Entities.dll": {}
+        }
       }
     }
   },
@@ -2785,10 +2798,16 @@
         "system.threading.channels.nuspec",
         "useSharedDesignerContext.txt"
       ]
+    },
+    "Elevate.Persistentie.Entities/1.0.0": {
+      "type": "project",
+      "path": "../Elevate.Persistentie.Enteties/Elevate.Persistentie.Entities.csproj",
+      "msbuildProject": "../Elevate.Persistentie.Enteties/Elevate.Persistentie.Entities.csproj"
     }
   },
   "projectFileDependencyGroups": {
     "net9.0": [
+      "Elevate.Persistentie.Entities >= 1.0.0",
       "Microsoft.EntityFrameworkCore.Design >= 9.0.0",
       "Pomelo.EntityFrameworkCore.MySql >= 9.0.0"
     ]
@@ -2824,7 +2843,11 @@
       "frameworks": {
         "net9.0": {
           "targetAlias": "net9.0",
-          "projectReferences": {}
+          "projectReferences": {
+            "C:\\Users\\yarno\\OneDrive\\A-Hogent programeren\\examens\\WEB3 + PG3\\Elevate\\Elevate_api\\Elevate.Persistentie.Enteties\\Elevate.Persistentie.Entities.csproj": {
+              "projectPath": "C:\\Users\\yarno\\OneDrive\\A-Hogent programeren\\examens\\WEB3 + PG3\\Elevate\\Elevate_api\\Elevate.Persistentie.Enteties\\Elevate.Persistentie.Entities.csproj"
+            }
+          }
         }
       },
       "warningProperties": {

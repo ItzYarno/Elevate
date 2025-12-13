@@ -5,7 +5,7 @@ namespace Elevate.Persistentie.Entities;
 public enum Results
 {
     Fail,
-    Top,
+    Finished,
     Progress,
     Flash,
     OnSight

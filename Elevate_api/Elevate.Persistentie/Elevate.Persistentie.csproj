@@ -16,8 +16,10 @@
 
   <ItemGroup>
     <Folder Include="Errors\" />
-    <Folder Include="Interfaces\" />
-    <Folder Include="Repositorys\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Elevate.Persistentie.Enteties\Elevate.Persistentie.Entities.csproj" />
   </ItemGroup>
 
 </Project>

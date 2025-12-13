@@ -3,14 +3,14 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Elevate.Persistentie.Entities;
 
-public class Locatie
+public class Location
 {
     public int Id { get; set; }
     [MaxLength(2000)]
-    public string? Naam { get; set; }
+    public string? Name { get; set; }
     public int Stars { get; set; }
     [MaxLength(2000)]
-    public string? Adres { get; set; }
+    public string? Address { get; set; }
     public double Latitude { get; set; }
     public double Longitude { get; set; }
     [MaxLength(2000)]
