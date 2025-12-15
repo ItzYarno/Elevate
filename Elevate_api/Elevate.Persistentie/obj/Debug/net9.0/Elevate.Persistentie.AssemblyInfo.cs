@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Elevate.Persistentie")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a1951ad550ee5823d0a1544f927968069accfc10")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fa17bda4346d2a949e3f2e93e692492b7c00e022")]
 [assembly: System.Reflection.AssemblyProductAttribute("Elevate.Persistentie")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Elevate.Persistentie")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
