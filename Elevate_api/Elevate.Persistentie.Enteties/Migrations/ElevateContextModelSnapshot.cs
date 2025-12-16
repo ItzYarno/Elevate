@@ -48,7 +48,7 @@ namespace Elevate.Persistentie.Entities.Migrations
                     b.ToTable("Attempt");
                 });
 
-            modelBuilder.Entity("Elevate.Persistentie.Entities.Level", b =>
+            modelBuilder.Entity("Elevate.Persistentie.Entities.Grade", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -66,7 +66,7 @@ namespace Elevate.Persistentie.Entities.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Level");
+                    b.ToTable("Grade");
                 });
 
             modelBuilder.Entity("Elevate.Persistentie.Entities.Location", b =>
@@ -143,7 +143,7 @@ namespace Elevate.Persistentie.Entities.Migrations
                     b.Property<DateTime?>("CreatedDate")
                         .HasColumnType("datetime(6)");
 
-                    b.Property<int>("LevelId")
+                    b.Property<int>("GradeId")
                         .HasColumnType("int");
 
                     b.Property<int>("LocationId")
@@ -157,7 +157,7 @@ namespace Elevate.Persistentie.Entities.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("LevelId");
+                    b.HasIndex("GradeId");
 
                     b.HasIndex("LocationId");
 
@@ -241,11 +241,11 @@ namespace Elevate.Persistentie.Entities.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("GradeId")
+                        .HasColumnType("int");
+
                     b.Property<DateTime?>("LastVisited")
                         .HasColumnType("datetime(6)");
-
-                    b.Property<int>("LevelId")
-                        .HasColumnType("int");
 
                     b.Property<int>("LocationId")
                         .HasColumnType("int");
@@ -258,7 +258,7 @@ namespace Elevate.Persistentie.Entities.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("LevelId");
+                    b.HasIndex("GradeId");
 
                     b.HasIndex("LocationId");
 
@@ -307,9 +307,9 @@ namespace Elevate.Persistentie.Entities.Migrations
 
             modelBuilder.Entity("Elevate.Persistentie.Entities.Routes", b =>
                 {
-                    b.HasOne("Elevate.Persistentie.Entities.Level", "Level")
+                    b.HasOne("Elevate.Persistentie.Entities.Grade", "Grade")
                         .WithMany()
-                        .HasForeignKey("LevelId")
+                        .HasForeignKey("GradeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -319,7 +319,7 @@ namespace Elevate.Persistentie.Entities.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Level");
+                    b.Navigation("Grade");
 
                     b.Navigation("Location");
                 });
@@ -345,9 +345,9 @@ namespace Elevate.Persistentie.Entities.Migrations
 
             modelBuilder.Entity("Elevate.Persistentie.Entities.UserLocation", b =>
                 {
-                    b.HasOne("Elevate.Persistentie.Entities.Level", "Level")
+                    b.HasOne("Elevate.Persistentie.Entities.Grade", "Grade")
                         .WithMany()
-                        .HasForeignKey("LevelId")
+                        .HasForeignKey("GradeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -363,7 +363,7 @@ namespace Elevate.Persistentie.Entities.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Level");
+                    b.Navigation("Grade");
 
                     b.Navigation("Location");
 

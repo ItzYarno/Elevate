@@ -6,7 +6,7 @@ namespace Elevate.Persistentie.Entities
     {
         public DbSet<User> User { get; set; }
         public DbSet<Location> Location { get; set; }
-        public DbSet<Level> Level { get; set; }
+        public DbSet<Grade> Grade { get; set; }
         public DbSet<Routes> Route { get; set; }
         public DbSet<UserLocation> UserLocation { get; set; }
         public DbSet<Session> Session { get; set; }

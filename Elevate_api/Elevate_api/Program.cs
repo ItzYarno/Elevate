@@ -14,7 +14,10 @@ var serverVersion = ServerVersion.AutoDetect(connectionString);
 builder.Services.AddDbContext<ElevateContext>(options => options.UseMySql(connectionString, serverVersion));
 
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IGradeService, GradeService>();
+
 builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IGradeRepository, GradeRepository>();
 
 builder.Services.AddControllers();
 
