@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Elevate.Persistentie.Entities;
 
-public class Level
+public class Grade
 {
     public int Id { get; set; }
     [MaxLength(2000)]

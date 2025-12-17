@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Elevate.Persistentie.Entities.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialCreate : Migration
+    public partial class Enteties2 : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -16,7 +16,7 @@ namespace Elevate.Persistentie.Entities.Migrations
                 .Annotation("MySql:CharSet", "utf8mb4");
 
             migrationBuilder.CreateTable(
-                name: "Level",
+                name: "Grade",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
@@ -28,7 +28,7 @@ namespace Elevate.Persistentie.Entities.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Level", x => x.Id);
+                    table.PrimaryKey("PK_Grade", x => x.Id);
                 })
                 .Annotation("MySql:CharSet", "utf8mb4");
 
@@ -84,7 +84,7 @@ namespace Elevate.Persistentie.Entities.Migrations
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("MySql:ValueGenerationStrategy", MySqlValueGenerationStrategy.IdentityColumn),
-                    LevelId = table.Column<int>(type: "int", nullable: false),
+                    GradeId = table.Column<int>(type: "int", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime(6)", nullable: true),
                     LocationId = table.Column<int>(type: "int", nullable: false),
                     PosX = table.Column<double>(type: "double", nullable: false),
@@ -94,9 +94,9 @@ namespace Elevate.Persistentie.Entities.Migrations
                 {
                     table.PrimaryKey("PK_Route", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Route_Level_LevelId",
-                        column: x => x.LevelId,
-                        principalTable: "Level",
+                        name: "FK_Route_Grade_GradeId",
+                        column: x => x.GradeId,
+                        principalTable: "Grade",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
@@ -147,15 +147,15 @@ namespace Elevate.Persistentie.Entities.Migrations
                     LocationId = table.Column<int>(type: "int", nullable: false),
                     Main = table.Column<bool>(type: "tinyint(1)", nullable: false),
                     LastVisited = table.Column<DateTime>(type: "datetime(6)", nullable: true),
-                    LevelId = table.Column<int>(type: "int", nullable: false)
+                    GradeId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_UserLocation", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_UserLocation_Level_LevelId",
-                        column: x => x.LevelId,
-                        principalTable: "Level",
+                        name: "FK_UserLocation_Grade_GradeId",
+                        column: x => x.GradeId,
+                        principalTable: "Grade",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
@@ -251,9 +251,9 @@ namespace Elevate.Persistentie.Entities.Migrations
                 column: "UserId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Route_LevelId",
+                name: "IX_Route_GradeId",
                 table: "Route",
-                column: "LevelId");
+                column: "GradeId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Route_LocationId",
@@ -271,9 +271,9 @@ namespace Elevate.Persistentie.Entities.Migrations
                 column: "UserId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_UserLocation_LevelId",
+                name: "IX_UserLocation_GradeId",
                 table: "UserLocation",
-                column: "LevelId");
+                column: "GradeId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_UserLocation_LocationId",
@@ -308,7 +308,7 @@ namespace Elevate.Persistentie.Entities.Migrations
                 name: "User");
 
             migrationBuilder.DropTable(
-                name: "Level");
+                name: "Grade");
 
             migrationBuilder.DropTable(
                 name: "Location");

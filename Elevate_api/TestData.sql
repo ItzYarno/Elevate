@@ -12,7 +12,7 @@ TRUNCATE TABLE Project;
 TRUNCATE TABLE Session;
 TRUNCATE TABLE UserLocation;
 TRUNCATE TABLE Route;
-TRUNCATE TABLE Level;
+TRUNCATE TABLE Grade;
 TRUNCATE TABLE Location;
 TRUNCATE TABLE User;
 
@@ -30,9 +30,9 @@ INSERT INTO User (FirstName, LastName, Email, DisplayName, Password, CreatedAt) 
 ('Lucas', 'Peeters', 'lucas.p@email.com', 'LucasLeads', 'bouldering1', '2024-05-12 11:20:00');
 
 -- ==========================================
--- 2. LEVELS (Climbing grades)
+-- 2. GRADES (Climbing grades)
 -- ==========================================
-INSERT INTO Level (Name, Color) VALUES
+INSERT INTO Grade (Name, Color) VALUES
 ('4a - 4c', '#00FF00'),  -- Green - Beginner
 ('5a - 5c', '#0000FF'),  -- Blue - Intermediate
 ('6a - 6c', '#FFA500'),  -- Orange - Advanced
@@ -53,7 +53,7 @@ INSERT INTO Location (Name, Stars, Address, Latitude, Longitude, Type) VALUES
 -- 4. ROUTES
 -- ==========================================
 -- Routes for Bleau Gent (Location 1)
-INSERT INTO Route (LevelId, CreatedDate, LocationId, PosX, PosY) VALUES
+INSERT INTO Route (GradeId, CreatedDate, LocationId, PosX, PosY) VALUES
 (1, '2024-11-01', 1, 2.5, 1.8),   -- Green route
 (1, '2024-11-01', 1, 3.2, 2.1),   -- Green route
 (2, '2024-11-05', 1, 5.0, 2.5),   -- Blue route
@@ -63,7 +63,7 @@ INSERT INTO Route (LevelId, CreatedDate, LocationId, PosX, PosY) VALUES
 (4, '2024-11-20', 1, 12.0, 4.0);  -- Red route
 
 -- Routes for The Rock Antwerpen (Location 2)
-INSERT INTO Route (LevelId, CreatedDate, LocationId, PosX, PosY) VALUES
+INSERT INTO Route (GradeId, CreatedDate, LocationId, PosX, PosY) VALUES
 (1, '2024-10-15', 2, 1.8, 1.5),   -- Green route
 (2, '2024-10-20', 2, 4.2, 2.0),   -- Blue route
 (2, '2024-10-25', 2, 5.8, 2.8),   -- Blue route
@@ -71,7 +71,7 @@ INSERT INTO Route (LevelId, CreatedDate, LocationId, PosX, PosY) VALUES
 (4, '2024-11-05', 2, 9.8, 3.8);   -- Red route
 
 -- Routes for Monk Boulder Leuven (Location 3)
-INSERT INTO Route (LevelId, CreatedDate, LocationId, PosX, PosY) VALUES
+INSERT INTO Route (GradeId, CreatedDate, LocationId, PosX, PosY) VALUES
 (1, '2024-11-12', 3, 2.0, 1.6),   -- Green route
 (2, '2024-11-12', 3, 4.5, 2.3),   -- Blue route
 (3, '2024-11-18', 3, 6.8, 2.9),   -- Orange route
@@ -79,14 +79,14 @@ INSERT INTO Route (LevelId, CreatedDate, LocationId, PosX, PosY) VALUES
 (5, '2024-11-25', 3, 11.5, 4.5);  -- Black route (elite)
 
 -- Routes for Fontainebleau (Location 4)
-INSERT INTO Route (LevelId, CreatedDate, LocationId, PosX, PosY) VALUES
+INSERT INTO Route (GradeId, CreatedDate, LocationId, PosX, PosY) VALUES
 (2, '2024-01-01', 4, 3.5, 2.0),   -- Blue route
 (3, '2024-01-01', 4, 6.0, 2.5),   -- Orange route
 (4, '2024-01-01', 4, 9.0, 3.5),   -- Red route
 (5, '2024-01-01', 4, 12.5, 4.2);  -- Black route
 
 -- Routes for Bleau Mechelen (Location 5)
-INSERT INTO Route (LevelId, CreatedDate, LocationId, PosX, PosY) VALUES
+INSERT INTO Route (GradeId, CreatedDate, LocationId, PosX, PosY) VALUES
 (1, '2024-12-01', 5, 2.8, 1.9),   -- Green route
 (2, '2024-12-01', 5, 5.2, 2.6),   -- Blue route
 (3, '2024-12-05', 5, 7.8, 3.1);   -- Orange route
@@ -94,7 +94,7 @@ INSERT INTO Route (LevelId, CreatedDate, LocationId, PosX, PosY) VALUES
 -- ==========================================
 -- 5. USER_LOCATIONS (Which user visits which location)
 -- ==========================================
-INSERT INTO UserLocation (UserId, LocationId, Main, LastVisited, LevelId) VALUES
+INSERT INTO UserLocation (UserId, LocationId, Main, LastVisited, GradeId) VALUES
 -- Jan's locations
 (1, 1, 1, '2024-12-10', 2),  -- Bleau Gent is main location, climbs blue routes
 (1, 2, 0, '2024-11-25', 2),  -- Also visited Antwerp
@@ -238,7 +238,7 @@ INSERT INTO Attempt (SessionId, ProjectId, Results) VALUES
 -- ==========================================
 -- SELECT 'Users' as TableName, COUNT(*) as Count FROM User
 -- UNION ALL
--- SELECT 'Levels', COUNT(*) FROM Level
+-- SELECT 'Grades', COUNT(*) FROM Grade
 -- UNION ALL
 -- SELECT 'Locations', COUNT(*) FROM Location
 -- UNION ALL
@@ -255,13 +255,13 @@ INSERT INTO Attempt (SessionId, ProjectId, Results) VALUES
 -- Useful queries to verify data:
 
 -- All projects of a user with their status
--- SELECT u.DisplayName, l.Name as Location, lv.Name as Level, p.DateStarted, p.DateFinished,
+-- SELECT u.DisplayName, l.Name as Location, lv.Name as Grade, p.DateStarted, p.DateFinished,
 --        CASE WHEN p.DateFinished IS NULL THEN 'In Progress' ELSE 'Completed' END as Status
 -- FROM Project p
 -- JOIN User u ON p.UserId = u.Id
 -- JOIN Route r ON p.RouteId = r.Id
 -- JOIN Location l ON r.LocationId = l.Id
--- JOIN Level lv ON r.LevelId = lv.Id
+-- JOIN Grade lv ON r.GradeId = lv.Id
 -- ORDER BY u.DisplayName, p.DateStarted;
 
 -- All attempts with results
