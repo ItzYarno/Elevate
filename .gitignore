@@ -77,3 +77,11 @@ appsettings.Development.json
 # Misc
 *.tsbuildinfo
 Thumbs.db
+
+# .NET generated
+*.exe
+*.dll
+*.pdb
+*.cache
+*.sourcelink.json
+**/AssemblyInfo.cs

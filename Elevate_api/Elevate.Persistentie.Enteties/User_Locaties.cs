@@ -9,10 +9,10 @@ public class UserLocation
     public int LocationId { get; set; }
     public bool Main { get; set; }
     public DateTime? LastVisited { get; set; }
-    public int LevelId { get; set; }
+    public int GradeId { get; set; }
 
     public User User { get; set; } = null!;
     public Location Location { get; set; } = null!;
-    public Level Level { get; set; } = null!;
+    public Grade Grade { get; set; } = null!;
 }
 
