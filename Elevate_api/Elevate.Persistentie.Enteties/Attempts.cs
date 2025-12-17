@@ -1,4 +1,5 @@
 using System;
+using Elevate.Domain.Model;
 
 namespace Elevate.Persistentie.Entities;
 

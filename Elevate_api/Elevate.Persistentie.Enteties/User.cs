@@ -25,4 +25,5 @@ public class User
 
     public ICollection<Project> Projects { get; set; } = new List<Project>();
     public ICollection<Session> Sessions { get; set; } = new List<Session>();
+    public ICollection<UserLocation> UserLocations { get; set; } = new List<UserLocation>();
 }

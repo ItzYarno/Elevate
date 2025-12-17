@@ -13,7 +13,7 @@ TRUNCATE TABLE Session;
 TRUNCATE TABLE UserLocation;
 TRUNCATE TABLE Route;
 TRUNCATE TABLE Grade;
-TRUNCATE TABLE Location;
+TRUNCATE TABLE ClimbLocation;
 TRUNCATE TABLE User;
 
 -- Re-enable foreign key checks
@@ -40,20 +40,21 @@ INSERT INTO Grade (Name, Color) VALUES
 ('8a+', '#000000');      -- Black - Elite
 
 -- ==========================================
--- 3. LOCATIONS
+-- 3. CLIMB LOCATIONS
 -- ==========================================
-INSERT INTO Location (Name, Stars, Address, Latitude, Longitude, Type) VALUES
-('Bleau Gent', 5, 'Kortrijksesteenweg 1419, 9051 Gent', 51.0163, 3.6629, 'indoor'),
-('The Rock Antwerpen', 4, 'Groenendaallaan 394, 2030 Antwerpen', 51.2343, 4.4439, 'indoor'),
-('Monk Boulder Leuven', 4, 'Kapeldreef 60, 3001 Leuven', 50.8617, 4.6789, 'indoor'),
-('Fontainebleau', 5, 'Seine-et-Marne, France', 48.4084, 2.7003, 'outdoor'),
-('Bleau Mechelen', 4, 'Nekkerspoelstraat 301, 2800 Mechelen', 51.0352, 4.4684, 'indoor');
+-- Type: 0=Bouldering, 1=LeadClimbing, 2=RopeClimbing
+INSERT INTO ClimbLocation (Name, Address, Type) VALUES
+('Bleau Gent', 'Kortrijksesteenweg 1419, 9051 Gent', 0),
+('The Rock Antwerpen', 'Groenendaallaan 394, 2030 Antwerpen', 1),
+('Monk Boulder Leuven', 'Kapeldreef 60, 3001 Leuven', 0),
+('Fontainebleau', 'Seine-et-Marne, France', 2),
+('Bleau Mechelen', 'Nekkerspoelstraat 301, 2800 Mechelen', 0);
 
 -- ==========================================
 -- 4. ROUTES
 -- ==========================================
 -- Routes for Bleau Gent (Location 1)
-INSERT INTO Route (GradeId, CreatedDate, LocationId, PosX, PosY) VALUES
+INSERT INTO Route (GradeId, CreateAt, ClimbLocationId, PosX, PosY) VALUES
 (1, '2024-11-01', 1, 2.5, 1.8),   -- Green route
 (1, '2024-11-01', 1, 3.2, 2.1),   -- Green route
 (2, '2024-11-05', 1, 5.0, 2.5),   -- Blue route
@@ -63,7 +64,7 @@ INSERT INTO Route (GradeId, CreatedDate, LocationId, PosX, PosY) VALUES
 (4, '2024-11-20', 1, 12.0, 4.0);  -- Red route
 
 -- Routes for The Rock Antwerpen (Location 2)
-INSERT INTO Route (GradeId, CreatedDate, LocationId, PosX, PosY) VALUES
+INSERT INTO Route (GradeId, CreateAt, ClimbLocationId, PosX, PosY) VALUES
 (1, '2024-10-15', 2, 1.8, 1.5),   -- Green route
 (2, '2024-10-20', 2, 4.2, 2.0),   -- Blue route
 (2, '2024-10-25', 2, 5.8, 2.8),   -- Blue route
@@ -71,7 +72,7 @@ INSERT INTO Route (GradeId, CreatedDate, LocationId, PosX, PosY) VALUES
 (4, '2024-11-05', 2, 9.8, 3.8);   -- Red route
 
 -- Routes for Monk Boulder Leuven (Location 3)
-INSERT INTO Route (GradeId, CreatedDate, LocationId, PosX, PosY) VALUES
+INSERT INTO Route (GradeId, CreateAt, ClimbLocationId, PosX, PosY) VALUES
 (1, '2024-11-12', 3, 2.0, 1.6),   -- Green route
 (2, '2024-11-12', 3, 4.5, 2.3),   -- Blue route
 (3, '2024-11-18', 3, 6.8, 2.9),   -- Orange route
@@ -79,14 +80,14 @@ INSERT INTO Route (GradeId, CreatedDate, LocationId, PosX, PosY) VALUES
 (5, '2024-11-25', 3, 11.5, 4.5);  -- Black route (elite)
 
 -- Routes for Fontainebleau (Location 4)
-INSERT INTO Route (GradeId, CreatedDate, LocationId, PosX, PosY) VALUES
+INSERT INTO Route (GradeId, CreateAt, ClimbLocationId, PosX, PosY) VALUES
 (2, '2024-01-01', 4, 3.5, 2.0),   -- Blue route
 (3, '2024-01-01', 4, 6.0, 2.5),   -- Orange route
 (4, '2024-01-01', 4, 9.0, 3.5),   -- Red route
 (5, '2024-01-01', 4, 12.5, 4.2);  -- Black route
 
 -- Routes for Bleau Mechelen (Location 5)
-INSERT INTO Route (GradeId, CreatedDate, LocationId, PosX, PosY) VALUES
+INSERT INTO Route (GradeId, CreateAt, ClimbLocationId, PosX, PosY) VALUES
 (1, '2024-12-01', 5, 2.8, 1.9),   -- Green route
 (2, '2024-12-01', 5, 5.2, 2.6),   -- Blue route
 (3, '2024-12-05', 5, 7.8, 3.1);   -- Orange route
@@ -94,7 +95,7 @@ INSERT INTO Route (GradeId, CreatedDate, LocationId, PosX, PosY) VALUES
 -- ==========================================
 -- 5. USER_LOCATIONS (Which user visits which location)
 -- ==========================================
-INSERT INTO UserLocation (UserId, LocationId, Main, LastVisited, GradeId) VALUES
+INSERT INTO UserLocation (UserId, ClimbLocationId, Main, LastVisited, GradeId) VALUES
 -- Jan's locations
 (1, 1, 1, '2024-12-10', 2),  -- Bleau Gent is main location, climbs blue routes
 (1, 2, 0, '2024-11-25', 2),  -- Also visited Antwerp
@@ -149,7 +150,7 @@ INSERT INTO Project (UserId, RouteId, DateStarted, DateFinished) VALUES
 -- ==========================================
 -- 7. SESSIONS (Climbing sessions)
 -- ==========================================
-INSERT INTO Session (UserId, LocationId, StartSession, EndSession) VALUES
+INSERT INTO Session (UserId, ClimbLocationId, StartSession, EndSession) VALUES
 -- Jan's sessions
 (1, 1, '2024-12-01 18:00:00', '2024-12-01 20:30:00'),
 (1, 1, '2024-12-03 19:00:00', '2024-12-03 21:00:00'),
@@ -240,7 +241,7 @@ INSERT INTO Attempt (SessionId, ProjectId, Results) VALUES
 -- UNION ALL
 -- SELECT 'Grades', COUNT(*) FROM Grade
 -- UNION ALL
--- SELECT 'Locations', COUNT(*) FROM Location
+-- SELECT 'ClimbLocations', COUNT(*) FROM ClimbLocation
 -- UNION ALL
 -- SELECT 'Routes', COUNT(*) FROM Route
 -- UNION ALL
@@ -260,7 +261,7 @@ INSERT INTO Attempt (SessionId, ProjectId, Results) VALUES
 -- FROM Project p
 -- JOIN User u ON p.UserId = u.Id
 -- JOIN Route r ON p.RouteId = r.Id
--- JOIN Location l ON r.LocationId = l.Id
+-- JOIN ClimbLocation l ON r.ClimbLocationId = l.Id
 -- JOIN Grade lv ON r.GradeId = lv.Id
 -- ORDER BY u.DisplayName, p.DateStarted;
 
@@ -276,5 +277,5 @@ INSERT INTO Attempt (SessionId, ProjectId, Results) VALUES
 -- FROM Attempt a
 -- JOIN Session s ON a.SessionId = s.Id
 -- JOIN User u ON s.UserId = u.Id
--- JOIN Location l ON s.LocationId = l.Id
+-- JOIN ClimbLocation l ON s.ClimbLocationId = l.Id
 -- ORDER BY u.DisplayName, s.StartSession;

@@ -6,7 +6,7 @@ namespace Elevate.Domain.Interfaces;
 
 public interface IUserService
 {
-    UserResponseContract GetUser(int Id);
+    UserResponseContract? GetUser(int Id);
     List<UserResponseContract> GetAllUsers();
     UserResponseContract CreateUser(UserRequestContract user);
 }

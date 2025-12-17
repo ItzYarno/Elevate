@@ -5,7 +5,7 @@ namespace Elevate.Persistentie.Entities
     public partial class ElevateContext : DbContext
     {
         public DbSet<User> User { get; set; }
-        public DbSet<Location> Location { get; set; }
+        public DbSet<ClimbLocation> ClimbLocation { get; set; }
         public DbSet<Grade> Grade { get; set; }
         public DbSet<Routes> Route { get; set; }
         public DbSet<UserLocation> UserLocation { get; set; }

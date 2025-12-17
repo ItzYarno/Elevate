@@ -10,10 +10,10 @@ public class Session
     public DateTime? EndSession { get; set; }
 
     public int UserId { get; set; }
-    public int LocationId { get; set; }
+    public int ClimbLocationId { get; set; }
 
     public User User { get; set; } = null!;
-    public Location Location { get; set; } = null!;
+    public ClimbLocation ClimbLocation { get; set; } = null!;
 
     public ICollection<Attempt> Attempts { get; set; } = new List<Attempt>();
 }

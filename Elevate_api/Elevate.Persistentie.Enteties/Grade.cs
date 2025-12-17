@@ -10,4 +10,7 @@ public class Grade
     public string? Name { get; set; }
     [MaxLength(2000)]
     public string? Color { get; set; }
+
+    public ICollection<Routes> Routes { get; set; } = new List<Routes>();
+    public ICollection<UserLocation> UserLocations { get; set; } = new List<UserLocation>();
 }
