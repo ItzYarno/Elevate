@@ -9,7 +9,7 @@ namespace Elevate.Domain.Services;
 
 public class UserService(IUserRepository userRepository) : IUserService
 {
-    public UserResponseContract GetUser(int Id)
+    public UserResponseContract? GetUser(int Id)
     {
         return userRepository.GetUser(Id).AsModel().AsReponseC();
     }

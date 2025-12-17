@@ -1,6 +1,4 @@
-using System;
-
-namespace Elevate.Persistentie.Entities;
+namespace Elevate.Domain.Model;
 
 public enum Results
 {

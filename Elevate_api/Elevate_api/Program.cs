@@ -5,6 +5,7 @@ using Elevate.Persistentie.Entities;
 using Elevate.Persistentie.Interfaces;
 using Elevate.Persistentie.Repositorys;
 using Microsoft.EntityFrameworkCore;
+using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,11 +16,17 @@ builder.Services.AddDbContext<ElevateContext>(options => options.UseMySql(connec
 
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IGradeService, GradeService>();
+builder.Services.AddScoped<IClimbLocationService, ClimbLocationService>();
 
+builder.Services.AddScoped<IClimbLocationRepository, ClimbLocationRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IGradeRepository, GradeRepository>();
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+    });
 
 var app = builder.Build();
 
