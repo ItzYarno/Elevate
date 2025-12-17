@@ -18,7 +18,7 @@ public class GradeRepository(ElevateContext dbContext) : IGradeRepository
         return dbContext.Grade.ToList();
     }
 
-    public Grade GetGrade(int id)
+    public Grade? GetGrade(int id)
     {
         return dbContext.Grade.FirstOrDefault(g => g.Id == id);
     }
