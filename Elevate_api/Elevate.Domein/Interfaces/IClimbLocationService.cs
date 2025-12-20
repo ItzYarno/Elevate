@@ -8,4 +8,6 @@ public interface IClimbLocationService
     ClimbLocationResponseContract CreateClimbLocation(ClimbLocationRequestContract ClimbLocationRequest);
     ClimbLocationResponseContract? GetClimbLocation(int id);
     List<ClimbLocationResponseContract> GetAllClimbLocations();
+    ClimbLocationResponseContract UpdateClimbLocation(int id, ClimbLocationRequestContract ClimbLocationRequest);
+    void DeleteClimbLocation(int id);
 }
