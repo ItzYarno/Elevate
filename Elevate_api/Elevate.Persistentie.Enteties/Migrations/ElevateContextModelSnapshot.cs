@@ -139,6 +139,10 @@ namespace Elevate.Persistentie.Entities.Migrations
                     b.Property<int>("GradeId")
                         .HasColumnType("int");
 
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
                     b.Property<double>("PosX")
                         .HasColumnType("double");
 

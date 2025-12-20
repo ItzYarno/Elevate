@@ -17,10 +17,12 @@ builder.Services.AddDbContext<ElevateContext>(options => options.UseMySql(connec
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IGradeService, GradeService>();
 builder.Services.AddScoped<IClimbLocationService, ClimbLocationService>();
+builder.Services.AddScoped<IRouteService, RouteService>();
 
 builder.Services.AddScoped<IClimbLocationRepository, ClimbLocationRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IGradeRepository, GradeRepository>();
+builder.Services.AddScoped<IRouteRepository, RouteRepository>();
 
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
