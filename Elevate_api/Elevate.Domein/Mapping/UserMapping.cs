@@ -8,7 +8,7 @@ namespace Elevate.Domain.Mapping;
 
 public static class UserMapping
 {
-    public static UserResponseContract AsReponseC(this UserModel userModel)
+    public static UserResponseContract AsResponseC(this UserModel userModel)
     {
         return new UserResponseContract
         {
