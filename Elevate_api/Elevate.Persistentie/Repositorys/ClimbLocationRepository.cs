@@ -23,11 +23,17 @@ public class ClimbLocationRepository(ElevateContext dbContext) : IClimbLocationR
         return dbContext.ClimbLocation.FirstOrDefault(cl => cl.Id == id);
     }
 
-    public ClimbLocation UpdateClimbLocation(ClimbLocation ClimbLocation)
+    public ClimbLocation UpdateClimbLocation(int id, ClimbLocation updatedClimbLocation)
     {
-        dbContext.ClimbLocation.Update(ClimbLocation);
-        dbContext.SaveChanges();
-        return ClimbLocation;
+        var existingClimbLocation = dbContext.ClimbLocation.FirstOrDefault(cl => cl.Id == id);
+        if (existingClimbLocation != null)
+        {
+            existingClimbLocation.Name = updatedClimbLocation.Name;
+            existingClimbLocation.Address = updatedClimbLocation.Address;
+            existingClimbLocation.Type = updatedClimbLocation.Type;
+            dbContext.SaveChanges();
+        }
+        return existingClimbLocation!;
     }
 
     public void DeleteClimbLocation(int id)

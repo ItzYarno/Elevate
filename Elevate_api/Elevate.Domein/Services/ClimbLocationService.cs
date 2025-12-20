@@ -38,8 +38,7 @@ public class ClimbLocationService(IClimbLocationRepository ClimbLocationReposito
 
         var ClimbLocationModel = ClimbLocationRequest.AsModel();
         var ClimbLocationEntity = ClimbLocationModel.AsEntity();
-        ClimbLocationEntity.Id = id;
-        var updatedClimbLocation = ClimbLocationRepository.UpdateClimbLocation(ClimbLocationEntity);
+        var updatedClimbLocation = ClimbLocationRepository.UpdateClimbLocation(id, ClimbLocationEntity);
         return updatedClimbLocation.AsModel().AsResponseC();
     }
 
