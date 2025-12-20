@@ -7,7 +7,7 @@ namespace Elevate.Persistentie.Repositorys;
 
 public class UserRepository(ElevateContext dbContext) : IUserRepository
 {
-    public User GetUser(int Id)
+    public User? GetUser(int Id)
     {
         return dbContext.User.FirstOrDefault(u => u.Id == Id);
     }

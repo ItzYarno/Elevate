@@ -10,13 +10,13 @@ namespace Elevate.Domain.Services;
 
 public class RouteService(IRouteRepository routeRepository) : IRouteService
 {
-    public RouteResponseContract CreateRoute(RouteRequestContract RouteRequest)
+    public RouteResponseContract CreateRoute(RouteRequestContract routeRequest)
         {
-        if (RouteRequest.CreateAt == null)
+        if (routeRequest.CreateAt == null)
         {
-            RouteRequest.CreateAt = DateTime.Now;
+            routeRequest.CreateAt = DateTime.Now;
         }
-        var routeEntity = RouteRequest.AsEntity();
+        var routeEntity = routeRequest.AsEntity();
         var createdRoute = routeRepository.CreateRoutes(routeEntity);
         return createdRoute.AsModel().AsResponseC();
     }

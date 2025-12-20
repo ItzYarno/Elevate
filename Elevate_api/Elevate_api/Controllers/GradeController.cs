@@ -5,12 +5,12 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Elevate.Api.Controllers
 {
-    [Route("Grade")]
+    [Route("grade")]
     [ApiController]
     public class GradeController(IGradeService gradeService) : ControllerBase
     {
         [HttpGet("{gradeId}")]
-        public ActionResult<GradeResponseContract> Getgrade([FromRoute] int gradeId)
+        public ActionResult<GradeResponseContract> GetGrade([FromRoute] int gradeId)
         {
             var grade = gradeService.GetGrade(gradeId);
             if (grade is null) return NotFound();
@@ -18,7 +18,7 @@ namespace Elevate.Api.Controllers
         }
 
         [HttpGet]
-        public ActionResult<GradeResponseContract> GetAllgrades()
+        public ActionResult<GradeResponseContract> GetAllGrades()
         {
             var grades = gradeService.GetAllGrades();
             if (grades is null) return NotFound();
@@ -26,10 +26,10 @@ namespace Elevate.Api.Controllers
         }
 
         [HttpPost]
-        public ActionResult<GradeResponseContract> Creategrade([FromBody] GradeRequestContract gradeRequest)
+        public ActionResult<GradeResponseContract> CreateGrade([FromBody] GradeRequestContract gradeRequest)
         {
             var grade = gradeService.CreateGrade(gradeRequest);
-            return CreatedAtAction(nameof(Getgrade), new { gradeId = grade.Id }, grade);
+            return CreatedAtAction(nameof(GetGrade), new { gradeId = grade.Id }, grade);
         }
     }
 }

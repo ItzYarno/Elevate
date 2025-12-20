@@ -7,29 +7,29 @@ namespace Elevate.Api.Controllers
 {
     [Route("route")]
     [ApiController]
-    public class RouteController(IRouteService RouteService) : ControllerBase
+    public class RouteController(IRouteService routeService) : ControllerBase
     {
-        [HttpGet("{RouteId}")]
-        public ActionResult<RouteResponseContract> GetRoute([FromRoute] int RouteId)
+        [HttpGet("{routeId}")]
+        public ActionResult<RouteResponseContract> GetRoute([FromRoute] int routeId)
         {
-            var Route = RouteService.GetRoute(RouteId);
-            if (Route is null) return NotFound();
-            return Ok(Route);
+            var route = routeService.GetRoute(routeId);
+            if (route is null) return NotFound();
+            return Ok(route);
         }
 
         [HttpGet]
         public ActionResult<RouteResponseContract> GetAllRoutes()
         {
-            var Routes = RouteService.GetAllRoutes();
-            if (Routes is null) return NotFound();
-            return Ok(Routes);
+            var routes = routeService.GetAllRoutes();
+            if (routes is null) return NotFound();
+            return Ok(routes);
         }
 
         [HttpPost]
-        public ActionResult<RouteResponseContract> CreateRoute([FromBody] RouteRequestContract RouteRequest)
+        public ActionResult<RouteResponseContract> CreateRoute([FromBody] RouteRequestContract routeRequest)
         {
-            var Route = RouteService.CreateRoute(RouteRequest);
-            return CreatedAtAction(nameof(GetRoute), new { RouteId = Route.Id }, Route);
+            var route = routeService.CreateRoute(routeRequest);
+            return CreatedAtAction(nameof(GetRoute), new { routeId = route.Id }, route);
         }
     }
 }

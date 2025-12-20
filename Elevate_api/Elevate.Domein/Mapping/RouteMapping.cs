@@ -8,58 +8,58 @@ namespace Elevate.Domain.Mapping;
 
 public static class RouteMapping
 {
-    public static RouteResponseContract AsResponseC(this RouteModel RouteModel)
+    public static RouteResponseContract AsResponseC(this RouteModel routeModel)
     {
         return new RouteResponseContract
         {
-            Id = RouteModel.Id ?? 0,
-            Grade = RouteModel.Grade.AsResponseC(),
-            ClimbLocation = RouteModel.ClimbLocation.AsResponseC(),
-            Name = RouteModel.Name,
-            PosX = RouteModel.PosX,
-            PosY = RouteModel.PosY,
-            CreateAt = RouteModel.CreateAt
+            Id = routeModel.Id ?? 0,
+            Grade = routeModel.Grade.AsResponseC(),
+            ClimbLocation = routeModel.ClimbLocation.AsResponseC(),
+            Name = routeModel.Name,
+            PosX = routeModel.PosX,
+            PosY = routeModel.PosY,
+            CreateAt = routeModel.CreateAt
         };
     }
 
-    public static Routes AsEntity(this RouteRequestContract RouteRequest)
+    public static Routes AsEntity(this RouteRequestContract routeRequest)
     {
         return new Routes
         {
-            GradeId = RouteRequest.GradeId,
-            ClimbLocationId = RouteRequest.ClimbLocationId,
-            Name = RouteRequest.Name,
-            PosX = RouteRequest.PosX,
-            PosY = RouteRequest.PosY,
-            CreateAt = RouteRequest.CreateAt
+            GradeId = routeRequest.GradeId,
+            ClimbLocationId = routeRequest.ClimbLocationId,
+            Name = routeRequest.Name,
+            PosX = routeRequest.PosX,
+            PosY = routeRequest.PosY,
+            CreateAt = routeRequest.CreateAt
         };
     }
 
-    public static RouteModel AsModel(this Routes Route)
+    public static RouteModel AsModel(this Routes route)
     {
         return new RouteModel
         {
-            Id = Route.Id,
-            Grade = Route.Grade.AsModel(),
-            ClimbLocation = Route.ClimbLocation.AsModel(),
-            Name = Route.Name,
-            PosX = Route.PosX,
-            PosY = Route.PosY,
-            CreateAt = Route.CreateAt ?? throw new NullReferenceException()
+            Id = route.Id,
+            Grade = route.Grade.AsModel(),
+            ClimbLocation = route.ClimbLocation.AsModel(),
+            Name = route.Name,
+            PosX = route.PosX,
+            PosY = route.PosY,
+            CreateAt = route.CreateAt ?? throw new NullReferenceException()
         };
     }
 
-    public static Routes AsEntity(this RouteModel RouteModel)
+    public static Routes AsEntity(this RouteModel routeModel)
     {
         return new Routes
         {
-            Id = RouteModel.Id ?? 0,
-            Grade = RouteModel.Grade.AsEntity(),
-            ClimbLocation = RouteModel.ClimbLocation.AsEntity(),
-            Name = RouteModel.Name,
-            PosX = RouteModel.PosX,
-            PosY = RouteModel.PosY,
-            CreateAt = RouteModel.CreateAt
+            Id = routeModel.Id ?? 0,
+            Grade = routeModel.Grade.AsEntity(),
+            ClimbLocation = routeModel.ClimbLocation.AsEntity(),
+            Name = routeModel.Name,
+            PosX = routeModel.PosX,
+            PosY = routeModel.PosY,
+            CreateAt = routeModel.CreateAt
         };
     }
 }

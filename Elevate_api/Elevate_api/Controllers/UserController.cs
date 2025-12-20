@@ -4,7 +4,7 @@ using Elevate.api.Contracts.Requests;
 using Elevate.api.Contracts.Reponses;
 using Elevate.Domain.Interfaces;
 
-namespace Elevate_api.Controllers
+namespace Elevate.Api.Controllers
 {
     [Route("user")]
     [ApiController]

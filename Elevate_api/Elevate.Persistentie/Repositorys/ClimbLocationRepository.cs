@@ -6,11 +6,11 @@ namespace Elevate.Persistentie.Repositorys;
 
 public class ClimbLocationRepository(ElevateContext dbContext) : IClimbLocationRepository
 {
-    public ClimbLocation CreateClimbLocation(ClimbLocation ClimbLocation)
+    public ClimbLocation CreateClimbLocation(ClimbLocation climbLocation)
     {
-        dbContext.ClimbLocation.Add(ClimbLocation);
+        dbContext.ClimbLocation.Add(climbLocation);
         dbContext.SaveChanges();
-        return ClimbLocation;
+        return climbLocation;
     }
 
     public List<ClimbLocation> GetAllClimbLocations()

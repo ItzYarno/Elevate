@@ -27,7 +27,7 @@ public static class UserMapping
         {
             FirstName = userRequest.FirstName,
             LastName = userRequest.LastName,
-            Password = userRequest.Wachtwoord,
+            Password = userRequest.Password,
             DisplayName = userRequest.DisplayName,
             Email = userRequest.Email,
         };

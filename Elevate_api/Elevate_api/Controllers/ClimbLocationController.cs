@@ -1,8 +1,6 @@
 using Elevate.api.Contracts.Reponses;
 using Elevate.api.Contracts.Requests;
 using Elevate.Domain.Interfaces;
-using Elevate.Domain.Services;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Elevate.Api.Controllers
@@ -11,36 +9,36 @@ namespace Elevate.Api.Controllers
     [ApiController]
     public class ClimbLocationController(IClimbLocationService climbLocationService) : ControllerBase
     {
-        [HttpGet("{climblocationId}")]
-        public ActionResult<ClimbLocationResponseContract> GetClimblocation([FromRoute] int climblocationId)
+        [HttpGet("{climbLocationId}")]
+        public ActionResult<ClimbLocationResponseContract> GetClimbLocation([FromRoute] int climbLocationId)
         {
-            var climblocation = climbLocationService.GetClimbLocation(climblocationId);
-            if (climblocation is null) return NotFound();
-            return Ok(climblocation);
+            var climbLocation = climbLocationService.GetClimbLocation(climbLocationId);
+            if (climbLocation is null) return NotFound();
+            return Ok(climbLocation);
         }
 
         [HttpGet]
-        public ActionResult<ClimbLocationResponseContract> GetAllClimblocations()
+        public ActionResult<ClimbLocationResponseContract> GetAllClimbLocations()
         {
-            var Climblocations = climbLocationService.GetAllClimbLocations();
-            if (Climblocations is null) return NotFound();
-            return Ok(Climblocations);
+            var climbLocations = climbLocationService.GetAllClimbLocations();
+            if (climbLocations is null) return NotFound();
+            return Ok(climbLocations);
         }
 
         [HttpPost]
-        public ActionResult<ClimbLocationResponseContract> CreateClimblocation([FromBody] ClimbLocationRequestContract climbLocationRequest)
+        public ActionResult<ClimbLocationResponseContract> CreateClimbLocation([FromBody] ClimbLocationRequestContract climbLocationRequest)
         {
-            var Climblocation = climbLocationService.CreateClimbLocation(climbLocationRequest);
-            return CreatedAtAction(nameof(GetClimblocation), new { ClimblocationId = Climblocation.Id }, Climblocation);
+            var climbLocation = climbLocationService.CreateClimbLocation(climbLocationRequest);
+            return CreatedAtAction(nameof(GetClimbLocation), new { climbLocationId = climbLocation.Id }, climbLocation);
         }
 
-        [HttpPut("{climblocationId}")]
-        public ActionResult<ClimbLocationResponseContract> UpdateClimblocation([FromRoute] int climblocationId, [FromBody] ClimbLocationRequestContract climbLocationRequest)
+        [HttpPut("{climbLocationId}")]
+        public ActionResult<ClimbLocationResponseContract> UpdateClimbLocation([FromRoute] int climbLocationId, [FromBody] ClimbLocationRequestContract climbLocationRequest)
         {
             try
             {
-                var updatedClimblocation = climbLocationService.UpdateClimbLocation(climblocationId, climbLocationRequest);
-                return Ok(updatedClimblocation);
+                var updatedClimbLocation = climbLocationService.UpdateClimbLocation(climbLocationId, climbLocationRequest);
+                return Ok(updatedClimbLocation);
             }
             catch (KeyNotFoundException)
             {
@@ -48,12 +46,12 @@ namespace Elevate.Api.Controllers
             }
         }
 
-        [HttpDelete("{climblocationId}")]
-        public ActionResult DeleteClimblocation([FromRoute] int climblocationId)
+        [HttpDelete("{climbLocationId}")]
+        public ActionResult DeleteClimbLocation([FromRoute] int climbLocationId)
         {
             try
             {
-                climbLocationService.DeleteClimbLocation(climblocationId);
+                climbLocationService.DeleteClimbLocation(climbLocationId);
                 return NoContent();
             }
             catch (KeyNotFoundException)

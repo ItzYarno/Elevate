@@ -7,46 +7,46 @@ namespace Elevate.Domain.Mapping;
 
 public static class ClimbLocationMapping
 {
-    public static ClimbLocationResponseContract AsResponseC(this ClimbLocationModel ClimbLocationModel)
+    public static ClimbLocationResponseContract AsResponseC(this ClimbLocationModel climbLocationModel)
     {
         return new ClimbLocationResponseContract
         {
-            Id = ClimbLocationModel.Id ?? 0,
-            Name = ClimbLocationModel.Name,
-            Adres = ClimbLocationModel.Adres,
-            Type = ClimbLocationModel.Type
+            Id = climbLocationModel.Id ?? 0,
+            Name = climbLocationModel.Name,
+            Adres = climbLocationModel.Adres,
+            Type = climbLocationModel.Type
         };
     }
 
-    public static ClimbLocationModel AsModel(this ClimbLocationRequestContract ClimbLocationRequest)
+    public static ClimbLocationModel AsModel(this ClimbLocationRequestContract climbLocationRequest)
     {
         return new ClimbLocationModel
         {
-            Name = ClimbLocationRequest.Name,
-            Adres = ClimbLocationRequest.Adres,
-            Type = ClimbLocationRequest.Type
+            Name = climbLocationRequest.Name,
+            Adres = climbLocationRequest.Adres,
+            Type = climbLocationRequest.Type
         };
     }
 
-    public static ClimbLocationModel AsModel(this ClimbLocation ClimbLocation)
+    public static ClimbLocationModel AsModel(this ClimbLocation climbLocation)
     {
         return new ClimbLocationModel
         {
-            Id = ClimbLocation.Id,
-            Name = ClimbLocation.Name,
-            Adres = ClimbLocation.Address,
-            Type = ClimbLocation.Type
+            Id = climbLocation.Id,
+            Name = climbLocation.Name,
+            Adres = climbLocation.Address,
+            Type = climbLocation.Type
         };
     }
 
-    public static ClimbLocation AsEntity(this ClimbLocationModel ClimbLocationModel)
+    public static ClimbLocation AsEntity(this ClimbLocationModel climbLocationModel)
     {
         return new ClimbLocation
         {
-            Id = ClimbLocationModel.Id ?? 0,
-            Name = ClimbLocationModel.Name,
-            Address = ClimbLocationModel.Adres,
-            Type = ClimbLocationModel.Type
+            Id = climbLocationModel.Id ?? 0,
+            Name = climbLocationModel.Name,
+            Address = climbLocationModel.Adres,
+            Type = climbLocationModel.Type
         };
     }
 }

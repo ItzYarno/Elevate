@@ -7,49 +7,49 @@ using Elevate.Persistentie.Interfaces;
 
 namespace Elevate.Domain.Services;
 
-public class ClimbLocationService(IClimbLocationRepository ClimbLocationRepository) : IClimbLocationService
+public class ClimbLocationService(IClimbLocationRepository climbLocationRepository) : IClimbLocationService
 {
     public List<ClimbLocationResponseContract> GetAllClimbLocations()
     {
-        return ClimbLocationRepository.GetAllClimbLocations().Select(f => f.AsModel().AsResponseC()).ToList();
+        return climbLocationRepository.GetAllClimbLocations().Select(f => f.AsModel().AsResponseC()).ToList();
     }
 
     public ClimbLocationResponseContract? GetClimbLocation(int id)
     {
-        var ClimbLocation = ClimbLocationRepository.GetClimbLocation(id);
-        return ClimbLocation?.AsModel().AsResponseC();
+        var climbLocation = climbLocationRepository.GetClimbLocation(id);
+        return climbLocation?.AsModel().AsResponseC();
     }
 
-    public ClimbLocationResponseContract CreateClimbLocation(ClimbLocationRequestContract ClimbLocationRequest)
+    public ClimbLocationResponseContract CreateClimbLocation(ClimbLocationRequestContract climbLocationRequest)
     {
-        var ClimbLocationModel = ClimbLocationRequest.AsModel();
-        var ClimbLocationEntity = ClimbLocationModel.AsEntity();
-        var createdClimbLocation = ClimbLocationRepository.CreateClimbLocation(ClimbLocationEntity);
+        var climbLocationModel = climbLocationRequest.AsModel();
+        var climbLocationEntity = climbLocationModel.AsEntity();
+        var createdClimbLocation = climbLocationRepository.CreateClimbLocation(climbLocationEntity);
         return createdClimbLocation.AsModel().AsResponseC();
     }
 
-    public ClimbLocationResponseContract UpdateClimbLocation(int id, ClimbLocationRequestContract ClimbLocationRequest)
+    public ClimbLocationResponseContract UpdateClimbLocation(int id, ClimbLocationRequestContract climbLocationRequest)
     {
-        var existingClimbLocation = ClimbLocationRepository.GetClimbLocation(id);
+        var existingClimbLocation = climbLocationRepository.GetClimbLocation(id);
         if (existingClimbLocation == null)
         {
             throw new KeyNotFoundException($"ClimbLocation with id {id} not found");
         }
 
-        var ClimbLocationModel = ClimbLocationRequest.AsModel();
-        var ClimbLocationEntity = ClimbLocationModel.AsEntity();
-        var updatedClimbLocation = ClimbLocationRepository.UpdateClimbLocation(id, ClimbLocationEntity);
+        var climbLocationModel = climbLocationRequest.AsModel();
+        var climbLocationEntity = climbLocationModel.AsEntity();
+        var updatedClimbLocation = climbLocationRepository.UpdateClimbLocation(id, climbLocationEntity);
         return updatedClimbLocation.AsModel().AsResponseC();
     }
 
     public void DeleteClimbLocation(int id)
     {
-        var existingClimbLocation = ClimbLocationRepository.GetClimbLocation(id);
+        var existingClimbLocation = climbLocationRepository.GetClimbLocation(id);
         if (existingClimbLocation == null)
         {
             throw new KeyNotFoundException($"ClimbLocation with id {id} not found");
         }
 
-        ClimbLocationRepository.DeleteClimbLocation(id);
+        climbLocationRepository.DeleteClimbLocation(id);
     }
 }
