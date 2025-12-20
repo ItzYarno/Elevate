@@ -33,5 +33,33 @@ namespace Elevate.Api.Controllers
             var Climblocation = climbLocationService.CreateClimbLocation(climbLocationRequest);
             return CreatedAtAction(nameof(GetClimblocation), new { ClimblocationId = Climblocation.Id }, Climblocation);
         }
+
+        [HttpPut("{climblocationId}")]
+        public ActionResult<ClimbLocationResponseContract> UpdateClimblocation([FromRoute] int climblocationId, [FromBody] ClimbLocationRequestContract climbLocationRequest)
+        {
+            try
+            {
+                var updatedClimblocation = climbLocationService.UpdateClimbLocation(climblocationId, climbLocationRequest);
+                return Ok(updatedClimblocation);
+            }
+            catch (KeyNotFoundException)
+            {
+                return NotFound();
+            }
+        }
+
+        [HttpDelete("{climblocationId}")]
+        public ActionResult DeleteClimblocation([FromRoute] int climblocationId)
+        {
+            try
+            {
+                climbLocationService.DeleteClimbLocation(climblocationId);
+                return NoContent();
+            }
+            catch (KeyNotFoundException)
+            {
+                return NotFound();
+            }
+        }
     }
 }

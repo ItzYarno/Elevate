@@ -27,4 +27,29 @@ public class ClimbLocationService(IClimbLocationRepository ClimbLocationReposito
         var createdClimbLocation = ClimbLocationRepository.CreateClimbLocation(ClimbLocationEntity);
         return createdClimbLocation.AsModel().AsResponseC();
     }
+
+    public ClimbLocationResponseContract UpdateClimbLocation(int id, ClimbLocationRequestContract ClimbLocationRequest)
+    {
+        var existingClimbLocation = ClimbLocationRepository.GetClimbLocation(id);
+        if (existingClimbLocation == null)
+        {
+            throw new KeyNotFoundException($"ClimbLocation with id {id} not found");
+        }
+
+        var ClimbLocationModel = ClimbLocationRequest.AsModel();
+        var ClimbLocationEntity = ClimbLocationModel.AsEntity();
+        var updatedClimbLocation = ClimbLocationRepository.UpdateClimbLocation(id, ClimbLocationEntity);
+        return updatedClimbLocation.AsModel().AsResponseC();
+    }
+
+    public void DeleteClimbLocation(int id)
+    {
+        var existingClimbLocation = ClimbLocationRepository.GetClimbLocation(id);
+        if (existingClimbLocation == null)
+        {
+            throw new KeyNotFoundException($"ClimbLocation with id {id} not found");
+        }
+
+        ClimbLocationRepository.DeleteClimbLocation(id);
+    }
 }
