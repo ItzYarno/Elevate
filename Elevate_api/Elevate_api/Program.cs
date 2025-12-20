@@ -19,12 +19,14 @@ builder.Services.AddScoped<IGradeService, GradeService>();
 builder.Services.AddScoped<IClimbLocationService, ClimbLocationService>();
 builder.Services.AddScoped<IRouteService, RouteService>();
 builder.Services.AddScoped<IProjectService, ProjectService>();
+builder.Services.AddScoped<ISessionService, SessionService>();
 
 builder.Services.AddScoped<IClimbLocationRepository, ClimbLocationRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IGradeRepository, GradeRepository>();
 builder.Services.AddScoped<IRouteRepository, RouteRepository>();
 builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
+builder.Services.AddScoped<ISessionRepository, SessionRepository>();
 
 builder.Services.AddControllers()
     .AddJsonOptions(options =>

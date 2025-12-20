@@ -18,17 +18,17 @@ public class RouteService(IRouteRepository routeRepository) : IRouteService
         }
         var routeEntity = RouteRequest.AsEntity();
         var createdRoute = routeRepository.CreateRoutes(routeEntity);
-        return createdRoute.AsModel().AsReponseC();
+        return createdRoute.AsModel().AsResponseC();
     }
 
     public List<RouteResponseContract> GetAllRoutes()
     {
-        return routeRepository.GetAllRoutes().Select(r => r.AsModel().AsReponseC()).ToList();
+        return routeRepository.GetAllRoutes().Select(r => r.AsModel().AsResponseC()).ToList();
     }
 
     public RouteResponseContract? GetRoute(int id)
     {
         var route = routeRepository.GetRoutes(id);
-        return route?.AsModel().AsReponseC();
+        return route?.AsModel().AsResponseC();
     }
 }
