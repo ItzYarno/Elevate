@@ -8,7 +8,7 @@ namespace Elevate.Domain.Mapping;
 
 public static class RouteMapping
 {
-    public static RouteResponseContract AsReponseC(this RouteModel RouteModel)
+    public static RouteResponseContract AsResponseC(this RouteModel RouteModel)
     {
         return new RouteResponseContract
         {
