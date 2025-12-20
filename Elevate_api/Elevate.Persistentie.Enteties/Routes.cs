@@ -8,6 +8,7 @@ public class Routes
     public int GradeId { get; set; }
     public DateTime? CreateAt { get; set; }
     public int ClimbLocationId { get; set; }
+    public string Name { get; set; } = string.Empty;
     public double PosX { get; set; }
     public double PosY { get; set; }
 

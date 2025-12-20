@@ -54,43 +54,43 @@ INSERT INTO ClimbLocation (Name, Address, Type) VALUES
 -- 4. ROUTES
 -- ==========================================
 -- Routes for Bleau Gent (Location 1)
-INSERT INTO Route (GradeId, CreateAt, ClimbLocationId, PosX, PosY) VALUES
-(1, '2024-11-01', 1, 2.5, 1.8),   -- Green route
-(1, '2024-11-01', 1, 3.2, 2.1),   -- Green route
-(2, '2024-11-05', 1, 5.0, 2.5),   -- Blue route
-(2, '2024-11-05', 1, 6.3, 3.0),   -- Blue route
-(3, '2024-11-10', 1, 8.5, 2.8),   -- Orange route
-(4, '2024-11-15', 1, 10.2, 3.5),  -- Red route
-(4, '2024-11-20', 1, 12.0, 4.0);  -- Red route
+INSERT INTO Route (GradeId, CreateAt, ClimbLocationId, Name, PosX, PosY) VALUES
+(1, '2024-11-01', 1, 'Easy Corner', 2.5, 1.8),
+(1, '2024-11-01', 1, 'Beginner Slab', 3.2, 2.1),
+(2, '2024-11-05', 1, 'Blue Overhang', 5.0, 2.5),
+(2, '2024-11-05', 1, 'Side Pull Challenge', 6.3, 3.0),
+(3, '2024-11-10', 1, 'Orange Crux', 8.5, 2.8),
+(4, '2024-11-15', 1, 'Red Crimps', 10.2, 3.5),
+(4, '2024-11-20', 1, 'Power Route', 12.0, 4.0);
 
 -- Routes for The Rock Antwerpen (Location 2)
-INSERT INTO Route (GradeId, CreateAt, ClimbLocationId, PosX, PosY) VALUES
-(1, '2024-10-15', 2, 1.8, 1.5),   -- Green route
-(2, '2024-10-20', 2, 4.2, 2.0),   -- Blue route
-(2, '2024-10-25', 2, 5.8, 2.8),   -- Blue route
-(3, '2024-11-01', 2, 7.5, 3.2),   -- Orange route
-(4, '2024-11-05', 2, 9.8, 3.8);   -- Red route
+INSERT INTO Route (GradeId, CreateAt, ClimbLocationId, Name, PosX, PosY) VALUES
+(1, '2024-10-15', 2, 'Starter Wall', 1.8, 1.5),
+(2, '2024-10-20', 2, 'Vertical Challenge', 4.2, 2.0),
+(2, '2024-10-25', 2, 'Dynamic Moves', 5.8, 2.8),
+(3, '2024-11-01', 2, 'Roof Problem', 7.5, 3.2),
+(4, '2024-11-05', 2, 'Crimpy Nightmare', 9.8, 3.8);
 
 -- Routes for Monk Boulder Leuven (Location 3)
-INSERT INTO Route (GradeId, CreateAt, ClimbLocationId, PosX, PosY) VALUES
-(1, '2024-11-12', 3, 2.0, 1.6),   -- Green route
-(2, '2024-11-12', 3, 4.5, 2.3),   -- Blue route
-(3, '2024-11-18', 3, 6.8, 2.9),   -- Orange route
-(3, '2024-11-18', 3, 8.2, 3.4),   -- Orange route
-(5, '2024-11-25', 3, 11.5, 4.5);  -- Black route (elite)
+INSERT INTO Route (GradeId, CreateAt, ClimbLocationId, Name, PosX, PosY) VALUES
+(1, '2024-11-12', 3, 'Warm-up Traverse', 2.0, 1.6),
+(2, '2024-11-12', 3, 'Jug Haul', 4.5, 2.3),
+(3, '2024-11-18', 3, 'Technical Face', 6.8, 2.9),
+(3, '2024-11-18', 3, 'Pinch Master', 8.2, 3.4),
+(5, '2024-11-25', 3, 'The Beast', 11.5, 4.5);
 
 -- Routes for Fontainebleau (Location 4)
-INSERT INTO Route (GradeId, CreateAt, ClimbLocationId, PosX, PosY) VALUES
-(2, '2024-01-01', 4, 3.5, 2.0),   -- Blue route
-(3, '2024-01-01', 4, 6.0, 2.5),   -- Orange route
-(4, '2024-01-01', 4, 9.0, 3.5),   -- Red route
-(5, '2024-01-01', 4, 12.5, 4.2);  -- Black route
+INSERT INTO Route (GradeId, CreateAt, ClimbLocationId, Name, PosX, PosY) VALUES
+(2, '2024-01-01', 4, 'Forest Slab', 3.5, 2.0),
+(3, '2024-01-01', 4, 'La Marie-Rose', 6.0, 2.5),
+(4, '2024-01-01', 4, 'L''Elephant', 9.0, 3.5),
+(5, '2024-01-01', 4, 'La Dalle des Chèvres', 12.5, 4.2);
 
 -- Routes for Bleau Mechelen (Location 5)
-INSERT INTO Route (GradeId, CreateAt, ClimbLocationId, PosX, PosY) VALUES
-(1, '2024-12-01', 5, 2.8, 1.9),   -- Green route
-(2, '2024-12-01', 5, 5.2, 2.6),   -- Blue route
-(3, '2024-12-05', 5, 7.8, 3.1);   -- Orange route
+INSERT INTO Route (GradeId, CreateAt, ClimbLocationId, Name, PosX, PosY) VALUES
+(1, '2024-12-01', 5, 'Gentle Slope', 2.8, 1.9),
+(2, '2024-12-01', 5, 'Balance Beam', 5.2, 2.6),
+(3, '2024-12-05', 5, 'Mechelen Mantle', 7.8, 3.1);
 
 -- ==========================================
 -- 5. USER_LOCATIONS (Which user visits which location)
