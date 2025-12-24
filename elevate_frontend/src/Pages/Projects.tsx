@@ -12,8 +12,10 @@ const getLocations = async (): Promise<ClimbLocationResponse[]> => {
 
 const Projects = () => {
     const [locations, setLocations] = useState<ClimbLocationResponse[]>([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
+    const [loadingLocation, setLoadingLocation] = useState(true);
+    const [errorLocation, setErrorLocation] = useState<string | null>(null);
+    const [loadingRoute, setLoadingRoute] = useState(true);
+    const [errorRoute, setErrorRoute] = useState<string | null>(null);
 
     useEffect(() => {
         const fetchLocations = async () => {
@@ -23,30 +25,36 @@ const Projects = () => {
                 setLocations(data);
             } catch (err) {
                 console.error('Error fetching locations:', err);
-                setError(err instanceof Error ? err.message : 'An error occurred');
+                setErrorLocation(err instanceof Error ? err.message : 'An error occurred');
             } finally {
-                setLoading(false);
+                setLoadingLocation(false);
             }
         };
+
+        // const fetchRoute = async () => {
+        //     try {
+        //         const data = wait getRouteFromLocation
+        //     }
+        // }
 
         fetchLocations();
     }, []);
 
-    const HandleLocationChange = (locationId) => {
-        
-    }
+    // const HandleLocationChange = (locationId) => {
+
+    // }
 
     return (
         <div className="p-6 h-full">
             <h1 className="text-2xl text-white font-bold mb-6">Mijn projects</h1>
             <div className=''>
-                <p className="text-3xl text-white font-bold mb-6">Mijn Zale </p>
+                <p className="text-3xl text-white font-bold mb-6">Mijn zallen </p>
                 <div className='flex flex-row gap-2'>
-                    {loading && <div className="text-white">Loading...</div>}
-                    {error && <div className="text-red-500">Error: {error}</div>}
-                    {!loading && !error && locations.map((location) => (
+                    {loadingLocation && <div className="text-white">Loading...</div>}
+                    {errorLocation && <div className="text-red-500">Error: {errorLocation}</div>}
+                    {!loadingLocation && !errorLocation && locations.map((location) => (
                         <div key={location.id} className="text-white mb-2">
-                            <LocationBox location={location} onClick={}/>
+                            <LocationBox location={location}/>
                         </div>
                     ))}
                 </div>
