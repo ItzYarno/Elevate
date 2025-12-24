@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Elevate.api.Contracts.Requests;
@@ -6,6 +7,7 @@ using Elevate.Domain.Interfaces;
 
 namespace Elevate.Api.Controllers
 {
+    [Authorize]
     [Route("user")]
     [ApiController]
     public class UserController(IUserService userService) : ControllerBase

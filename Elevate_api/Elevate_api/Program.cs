@@ -57,4 +57,13 @@ using (var scope = app.Services.CreateScope())
 	db.Database.Migrate();
 }
 
+builder.Services.AddAuthentication()
+    .AddJwtBearer(options => 
+    {
+        options.Authority = "https://localhost:5001"; 
+        options.TokenValidationParameters.ValidateAudience = false; 
+    });
+
+builder.Services.AddAuthorization();
+
 app.Run();

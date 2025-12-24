@@ -1,4 +1,5 @@
-﻿using Duende.IdentityServer.Models;
+﻿using Duende.IdentityServer;
+using Duende.IdentityServer.Models;
 
 namespace Elevate_IdentityServer;
 
@@ -48,5 +49,17 @@ public static class Config
                 AllowOfflineAccess = true,
                 AllowedScopes = { "openid", "profile", "scope2" }
             },
+new Client {
+    ClientId = "webapp-client",
+    ClientSecrets = {new Secret("webapp-secret".Sha256())},
+    AllowedGrantTypes = GrantTypes.Code,
+    AllowedScopes = {
+        IdentityServerConstants.StandardScopes.OpenId,
+        IdentityServerConstants.StandardScopes.Profile,
+    },
+    RedirectUris = { "http://localhost:5173/" },
+    PostLogoutRedirectUris = { "http://localhost:5173/" },
+    AllowedCorsOrigins = ["http://localhost:5173"],
+}
         };
 }

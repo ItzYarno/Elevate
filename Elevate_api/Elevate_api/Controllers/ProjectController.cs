@@ -1,10 +1,12 @@
 using Elevate.api.Contracts.Reponses;
 using Elevate.api.Contracts.Requests;
 using Elevate.Domain.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Elevate.Api.Controllers
 {
+    [Authorize]
     [Route("project")]
     [ApiController]
     public class ProjectController(IProjectService projectService) : ControllerBase
