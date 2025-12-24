@@ -14,9 +14,9 @@ const Navbar = () => {
                 <img src={loogooo} className="p-5" />
                 <hr className="mx-3 border-tertiary-foreground border-2" />
                 <div className="space-y-2 mt-5 justify-items-center">
-                    <Navitem isActive={true} icon={image8} />
-                    <Navitem isActive={false} icon={naamloos} />
-                    <Navitem isActive={false} icon={naamloos2} />
+                    <Navitem destination="" isActive={true} icon={image8} />
+                    <Navitem destination="projects" isActive={false} icon={naamloos} />
+                    <Navitem destination="Locations" isActive={false} icon={naamloos2} />
                 </div>
             </div>
             <div className="justify-items-center mb-4">
