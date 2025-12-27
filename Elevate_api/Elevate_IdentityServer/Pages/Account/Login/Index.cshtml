@@ -4,12 +4,6 @@
 <div class="login-page">
     <img src="~/elevate-logo.png" alt="Elevate" class="elevate-logo" />
     
-    <div class="theme-switcher">
-        <button class="theme-btn" onclick="setTheme('light')">Light</button>
-        <button class="theme-btn" onclick="setTheme('dark')">Dark</button>
-        <button class="theme-btn active" onclick="setTheme('topographic')">Topographic</button>
-    </div>
-    
     <div class="lead">
         <h1>Login</h1>
         <p>Choose how to login</p>
@@ -94,25 +88,6 @@
 </div>
 
 <script>
-    function setTheme(theme) {
-        // Remove all theme classes
-        document.body.classList.remove('theme-light', 'theme-dark', 'theme-topographic');
-        
-        // Add new theme class
-        if (theme !== 'topographic') {
-            document.body.classList.add('theme-' + theme);
-        }
-        
-        // Update active button
-        document.querySelectorAll('.theme-btn').forEach(btn => {
-            btn.classList.remove('active');
-        });
-        event.target.classList.add('active');
-        
-        // Save preference
-        localStorage.setItem('theme', theme);
-    }
-    
     // Load saved theme on page load
     window.addEventListener('DOMContentLoaded', function() {
         const savedTheme = localStorage.getItem('theme') || 'topographic';

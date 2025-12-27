@@ -8,10 +8,9 @@ using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
-var connectionString = builder.Configuration.GetConnectionString("ElevateDb");
-var serverVersion = ServerVersion.AutoDetect(connectionString);
+var connectionString = builder.Configuration.GetConnectionString("ConnectionString");
 
-builder.Services.AddDbContext<ElevateContext>(options => options.UseMySql(connectionString, serverVersion));
+builder.Services.AddDbContext<ElevateContext>(options => options.UseSqlServer(connectionString));
 
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IGradeService, GradeService>();
@@ -57,7 +56,8 @@ builder.Services.AddAuthorization();
 var app = builder.Build();
 
 app.UseCors("AllowFrontend");
-
+app.UseAuthentication();
+app.UseAuthorization();
 app.MapControllers();
 
 using (var scope = app.Services.CreateScope())

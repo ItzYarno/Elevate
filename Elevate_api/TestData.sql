@@ -1,28 +1,34 @@
--- Test Data Script for Elevate Database
+-- Test Data Script for Elevate Database (Azure SQL / SQL Server)
 -- Climbing application with users, locations, routes, sessions and attempts
 
 USE Elevate;
+GO
 
--- Disable foreign key checks to use TRUNCATE
-SET FOREIGN_KEY_CHECKS = 0;
+-- Delete all data from tables (respecting foreign key constraints - delete in correct order)
+DELETE FROM Attempt;
+DELETE FROM Project;
+DELETE FROM Session;
+DELETE FROM UserLocation;
+DELETE FROM Route;
+DELETE FROM Grade;
+DELETE FROM ClimbLocation;
+DELETE FROM [User];
 
--- Truncate all tables (removes data AND resets auto-increment)
-TRUNCATE TABLE Attempt;
-TRUNCATE TABLE Project;
-TRUNCATE TABLE Session;
-TRUNCATE TABLE UserLocation;
-TRUNCATE TABLE Route;
-TRUNCATE TABLE Grade;
-TRUNCATE TABLE ClimbLocation;
-TRUNCATE TABLE User;
-
--- Re-enable foreign key checks
-SET FOREIGN_KEY_CHECKS = 1;
+-- Reset identity columns
+DBCC CHECKIDENT ('Attempt', RESEED, 0);
+DBCC CHECKIDENT ('Project', RESEED, 0);
+DBCC CHECKIDENT ('Session', RESEED, 0);
+DBCC CHECKIDENT ('UserLocation', RESEED, 0);
+DBCC CHECKIDENT ('Route', RESEED, 0);
+DBCC CHECKIDENT ('Grade', RESEED, 0);
+DBCC CHECKIDENT ('ClimbLocation', RESEED, 0);
+DBCC CHECKIDENT ('[User]', RESEED, 0);
+GO
 
 -- ==========================================
 -- 1. USERS
 -- ==========================================
-INSERT INTO User (FirstName, LastName, Email, DisplayName, Password, CreatedAt) VALUES
+INSERT INTO [User] (FirstName, LastName, Email, DisplayName, Password, CreatedAt) VALUES
 ('Jan', 'Jansen', 'jan.jansen@email.com', 'JanTheClimber', 'password123', '2024-01-15 10:30:00'),
 ('Emma', 'Vermeulen', 'emma.v@email.com', 'EmmaClimbs', 'secure456', '2024-02-20 14:15:00'),
 ('Thomas', 'De Smet', 'thomas.ds@email.com', 'TomBoulder', 'pass789', '2024-03-10 09:00:00'),
@@ -237,7 +243,7 @@ INSERT INTO Attempt (SessionId, ProjectId, Results) VALUES
 -- ==========================================
 -- Verification queries
 -- ==========================================
--- SELECT 'Users' as TableName, COUNT(*) as Count FROM User
+-- SELECT 'Users' as TableName, COUNT(*) as Count FROM [User]
 -- UNION ALL
 -- SELECT 'Grades', COUNT(*) FROM Grade
 -- UNION ALL
@@ -259,7 +265,7 @@ INSERT INTO Attempt (SessionId, ProjectId, Results) VALUES
 -- SELECT u.DisplayName, l.Name as Location, lv.Name as Grade, p.DateStarted, p.DateFinished,
 --        CASE WHEN p.DateFinished IS NULL THEN 'In Progress' ELSE 'Completed' END as Status
 -- FROM Project p
--- JOIN User u ON p.UserId = u.Id
+-- JOIN [User] u ON p.UserId = u.Id
 -- JOIN Route r ON p.RouteId = r.Id
 -- JOIN ClimbLocation l ON r.ClimbLocationId = l.Id
 -- JOIN Grade lv ON r.GradeId = lv.Id
@@ -276,6 +282,6 @@ INSERT INTO Attempt (SessionId, ProjectId, Results) VALUES
 --        END as Result
 -- FROM Attempt a
 -- JOIN Session s ON a.SessionId = s.Id
--- JOIN User u ON s.UserId = u.Id
+-- JOIN [User] u ON s.UserId = u.Id
 -- JOIN ClimbLocation l ON s.ClimbLocationId = l.Id
 -- ORDER BY u.DisplayName, s.StartSession;

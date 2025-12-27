@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Design;
 
 namespace Elevate.Persistentie.Entities
 {
@@ -13,18 +14,44 @@ namespace Elevate.Persistentie.Entities
         public DbSet<Project> Project { get; set; }
         public DbSet<Attempt> Attempt { get; set; }
 
-        private string connectionString = "server=127.0.0.1;port=3306;database=Elevate;user=root;password=root";
+        private string connectionString = "Server=tcp:elevate-db.database.windows.net,1433;Initial Catalog=elevate-BackE;Persist Security Info=False;User ID=elevateAdmin;Password=Pass123$;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;";
+
         protected override void OnConfiguring(DbContextOptionsBuilder options)
         {
-            options.UseMySql(
-                connectionString,
-                new MySqlServerVersion(ServerVersion.AutoDetect(connectionString))
-            );
+            options.UseSqlServer(connectionString);
         }
-        
+
         public ElevateContext(DbContextOptions<ElevateContext> options)
                 : base(options)
         {
+        }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            // Configure cascade delete behavior to avoid cycles
+            modelBuilder.Entity<Attempt>()
+                .HasOne(a => a.Session)
+                .WithMany(s => s.Attempts)
+                .HasForeignKey(a => a.SessionId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Attempt>()
+                .HasOne(a => a.Project)
+                .WithMany(p => p.Attempts)
+                .HasForeignKey(a => a.ProjectId)
+                .OnDelete(DeleteBehavior.Restrict);
+        }
+    }
+
+    public class ElevateContextFactory : IDesignTimeDbContextFactory<ElevateContext>
+    {
+        public ElevateContext CreateDbContext(string[] args)
+        {
+            var optionsBuilder = new DbContextOptionsBuilder<ElevateContext>();
+            optionsBuilder.UseSqlServer("Server=tcp:elevate-db.database.windows.net,1433;Initial Catalog=elevate-BackE;Persist Security Info=False;User ID=elevateAdmin;Password=Pass123$;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;");
+            return new ElevateContext(optionsBuilder.Options);
         }
     }
 }
