@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Elevate.api.Contracts")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e0e7d6ede67406810f837aede349704f2260d23e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+422eebf4a9d0c2df907a10c8f67ac65d825bfdf3")]
 [assembly: System.Reflection.AssemblyProductAttribute("Elevate.api.Contracts")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Elevate.api.Contracts")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
