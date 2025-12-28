@@ -5,7 +5,6 @@ namespace Elevate.Persistentie.Entities
 {
     public partial class ElevateContext : DbContext
     {
-        public DbSet<User> User { get; set; }
         public DbSet<ClimbLocation> ClimbLocation { get; set; }
         public DbSet<Grade> Grade { get; set; }
         public DbSet<Routes> Route { get; set; }
@@ -42,6 +41,15 @@ namespace Elevate.Persistentie.Entities
                 .WithMany(p => p.Attempts)
                 .HasForeignKey(a => a.ProjectId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            // Ensure UserId is mapped as string (nvarchar(450)) for IdentityServer GUIDs
+            modelBuilder.Entity<Project>()
+                .Property(p => p.UserId)
+                .HasColumnType("nvarchar(450)");
+
+            modelBuilder.Entity<Session>()
+                .Property(s => s.UserId)
+                .HasColumnType("nvarchar(450)");
         }
     }
 
