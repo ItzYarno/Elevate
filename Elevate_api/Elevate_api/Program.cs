@@ -12,7 +12,6 @@ var connectionString = builder.Configuration.GetConnectionString("ConnectionStri
 
 builder.Services.AddDbContext<ElevateContext>(options => options.UseSqlServer(connectionString));
 
-builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IGradeService, GradeService>();
 builder.Services.AddScoped<IClimbLocationService, ClimbLocationService>();
 builder.Services.AddScoped<IRouteService, RouteService>();
@@ -21,7 +20,6 @@ builder.Services.AddScoped<ISessionService, SessionService>();
 builder.Services.AddScoped<IAttemptService, AttemptService>();
 
 builder.Services.AddScoped<IClimbLocationRepository, ClimbLocationRepository>();
-builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IGradeRepository, GradeRepository>();
 builder.Services.AddScoped<IRouteRepository, RouteRepository>();
 builder.Services.AddScoped<IProjectRepository, ProjectRepository>();

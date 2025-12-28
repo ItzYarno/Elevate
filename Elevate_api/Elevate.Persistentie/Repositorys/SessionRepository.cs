@@ -13,7 +13,6 @@ public class SessionRepository(ElevateContext dbContext) : ISessionRepository
         
         // Reload the session with its related entities
         return dbContext.Session
-            .Include(s => s.User)
             .Include(s => s.ClimbLocation)
             .First(s => s.Id == session.Id);
     }
@@ -21,7 +20,6 @@ public class SessionRepository(ElevateContext dbContext) : ISessionRepository
     public List<Session> GetAllSessions()
     {
         return dbContext.Session
-            .Include(s => s.User)
             .Include(s => s.ClimbLocation)
             .ToList();
     }
@@ -29,7 +27,6 @@ public class SessionRepository(ElevateContext dbContext) : ISessionRepository
     public Session? GetSession(int id)
     {
         return dbContext.Session
-            .Include(s => s.User)
             .Include(s => s.ClimbLocation)
             .FirstOrDefault(s => s.Id == id);
     }
@@ -37,16 +34,13 @@ public class SessionRepository(ElevateContext dbContext) : ISessionRepository
     public List<Session> GetSessionsByUserId(int userId)
     {
         return dbContext.Session
-            .Include(s => s.User)
             .Include(s => s.ClimbLocation)
-            .Where(s => s.UserId == userId)
             .ToList();
     }
 
     public List<Session> GetSessionsByClimbLocationId(int climbLocationId)
     {
         return dbContext.Session
-            .Include(s => s.User)
             .Include(s => s.ClimbLocation)
             .Where(s => s.ClimbLocationId == climbLocationId)
             .ToList();
@@ -58,7 +52,6 @@ public class SessionRepository(ElevateContext dbContext) : ISessionRepository
         dbContext.SaveChanges();
         
         return dbContext.Session
-            .Include(s => s.User)
             .Include(s => s.ClimbLocation)
             .First(s => s.Id == session.Id);
     }

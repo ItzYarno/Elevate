@@ -14,7 +14,6 @@ public class AttemptRepository(ElevateContext dbContext) : IAttemptRepository
         // Reload the attempt with its related entities
         return dbContext.Attempt
             .Include(a => a.Project)
-                .ThenInclude(p => p.User)
             .Include(a => a.Project)
                 .ThenInclude(p => p.Route)
                     .ThenInclude(r => r.ClimbLocation)
@@ -22,7 +21,6 @@ public class AttemptRepository(ElevateContext dbContext) : IAttemptRepository
                 .ThenInclude(p => p.Route)
                     .ThenInclude(r => r.Grade)
             .Include(a => a.Session)
-                .ThenInclude(s => s.User)
             .Include(a => a.Session)
                 .ThenInclude(s => s.ClimbLocation)
             .First(a => a.Id == attempt.Id);
@@ -32,7 +30,6 @@ public class AttemptRepository(ElevateContext dbContext) : IAttemptRepository
     {
         return dbContext.Attempt
             .Include(a => a.Project)
-                .ThenInclude(p => p.User)
             .Include(a => a.Project)
                 .ThenInclude(p => p.Route)
                     .ThenInclude(r => r.ClimbLocation)
@@ -40,7 +37,6 @@ public class AttemptRepository(ElevateContext dbContext) : IAttemptRepository
                 .ThenInclude(p => p.Route)
                     .ThenInclude(r => r.Grade)
             .Include(a => a.Session)
-                .ThenInclude(s => s.User)
             .Include(a => a.Session)
                 .ThenInclude(s => s.ClimbLocation)
             .ToList();
@@ -50,7 +46,6 @@ public class AttemptRepository(ElevateContext dbContext) : IAttemptRepository
     {
         return dbContext.Attempt
             .Include(a => a.Project)
-                .ThenInclude(p => p.User)
             .Include(a => a.Project)
                 .ThenInclude(p => p.Route)
                     .ThenInclude(r => r.ClimbLocation)
@@ -58,7 +53,6 @@ public class AttemptRepository(ElevateContext dbContext) : IAttemptRepository
                 .ThenInclude(p => p.Route)
                     .ThenInclude(r => r.Grade)
             .Include(a => a.Session)
-                .ThenInclude(s => s.User)
             .Include(a => a.Session)
                 .ThenInclude(s => s.ClimbLocation)
             .FirstOrDefault(a => a.Id == id);
@@ -68,7 +62,6 @@ public class AttemptRepository(ElevateContext dbContext) : IAttemptRepository
     {
         return dbContext.Attempt
             .Include(a => a.Project)
-                .ThenInclude(p => p.User)
             .Include(a => a.Project)
                 .ThenInclude(p => p.Route)
                     .ThenInclude(r => r.ClimbLocation)
@@ -76,7 +69,6 @@ public class AttemptRepository(ElevateContext dbContext) : IAttemptRepository
                 .ThenInclude(p => p.Route)
                     .ThenInclude(r => r.Grade)
             .Include(a => a.Session)
-                .ThenInclude(s => s.User)
             .Include(a => a.Session)
                 .ThenInclude(s => s.ClimbLocation)
             .Where(a => a.ProjectId == projectId)
@@ -87,7 +79,6 @@ public class AttemptRepository(ElevateContext dbContext) : IAttemptRepository
     {
         return dbContext.Attempt
             .Include(a => a.Project)
-                .ThenInclude(p => p.User)
             .Include(a => a.Project)
                 .ThenInclude(p => p.Route)
                     .ThenInclude(r => r.ClimbLocation)
@@ -95,7 +86,6 @@ public class AttemptRepository(ElevateContext dbContext) : IAttemptRepository
                 .ThenInclude(p => p.Route)
                     .ThenInclude(r => r.Grade)
             .Include(a => a.Session)
-                .ThenInclude(s => s.User)
             .Include(a => a.Session)
                 .ThenInclude(s => s.ClimbLocation)
             .Where(a => a.SessionId == sessionId)
@@ -110,7 +100,6 @@ public class AttemptRepository(ElevateContext dbContext) : IAttemptRepository
         // Reload the attempt with its related entities
         return dbContext.Attempt
             .Include(a => a.Project)
-                .ThenInclude(p => p.User)
             .Include(a => a.Project)
                 .ThenInclude(p => p.Route)
                     .ThenInclude(r => r.ClimbLocation)
@@ -118,7 +107,6 @@ public class AttemptRepository(ElevateContext dbContext) : IAttemptRepository
                 .ThenInclude(p => p.Route)
                     .ThenInclude(r => r.Grade)
             .Include(a => a.Session)
-                .ThenInclude(s => s.User)
             .Include(a => a.Session)
                 .ThenInclude(s => s.ClimbLocation)
             .First(a => a.Id == attempt.Id);

@@ -7,6 +7,5 @@ public class ProjectModel
     public DateTime? DateFinished { get; set; }
     public string UserId { get; set; }
     public int RouteId { get; set; }
-    public UserModel User { get; set; }
     public RouteModel Route { get; set; }
 }

@@ -17,7 +17,6 @@ public static class ProjectMapping
             DateFinished = projectModel.DateFinished,
             UserId = projectModel.UserId,
             RouteId = projectModel.RouteId,
-            User = projectModel.User.AsResponseC(),
             Route = projectModel.Route.AsResponseC()
         };
     }
@@ -42,7 +41,6 @@ public static class ProjectMapping
             DateFinished = project.DateFinished,
             UserId = project.UserId,
             RouteId = project.RouteId,
-            User = project.User.AsModel(),
             Route = project.Route.AsModel()
         };
     }
@@ -56,7 +54,6 @@ public static class ProjectMapping
             DateFinished = projectModel.DateFinished,
             UserId = projectModel.UserId,
             RouteId = projectModel.RouteId,
-            User = projectModel.User.AsEntity(),
             Route = projectModel.Route.AsEntity()
         };
     }

@@ -7,6 +7,5 @@ public class ProjectResponseContract
     public DateTime? DateFinished { get; set; }
     public required string UserId { get; set; }
     public required int RouteId { get; set; }
-    public required UserResponseContract User { get; set; }
     public required RouteResponseContract Route { get; set; }
 }

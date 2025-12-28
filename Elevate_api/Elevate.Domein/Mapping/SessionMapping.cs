@@ -17,7 +17,6 @@ public static class SessionMapping
             EndSession = sessionModel.EndSession,
             UserId = sessionModel.UserId,
             ClimbLocationId = sessionModel.ClimbLocationId,
-            User = sessionModel.User.AsResponseC(),
             ClimbLocation = sessionModel.ClimbLocation.AsResponseC()
         };
     }
@@ -42,7 +41,6 @@ public static class SessionMapping
             EndSession = session.EndSession,
             UserId = session.UserId,
             ClimbLocationId = session.ClimbLocationId,
-            User = session.User.AsModel(),
             ClimbLocation = session.ClimbLocation.AsModel()
         };
     }
