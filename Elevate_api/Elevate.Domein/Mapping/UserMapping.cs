@@ -12,11 +12,11 @@ public static class UserMapping
     {
         return new UserResponseContract
         {
-            Id = userModel.Id ?? 0,
+            Id = userModel.Id ?? string.Empty,
             FirstName = userModel.FirstName,
             LastName = userModel.LastName,
             DisplayName = userModel.DisplayName,
-            CreatedAt = (DateTime)userModel.CreatedAt,
+            CreatedAt = (DateTime)userModel.CreatedAt!,
             Email = userModel.Email,
         };
     }
@@ -50,7 +50,7 @@ public static class UserMapping
     {
         return new User
         {
-            Id = userModel.Id ?? 0,
+            Id = userModel.Id ?? string.Empty,
             FirstName = userModel.FirstName,
             LastName = userModel.LastName,
             Email = userModel.Email,

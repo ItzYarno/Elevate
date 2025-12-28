@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Elevate.Persistentie.Entities.Migrations
 {
     /// <inheritdoc />
-    public partial class initial : Migration
+    public partial class initialize : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -41,21 +41,25 @@ namespace Elevate.Persistentie.Entities.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "User",
+                name: "Session",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    FirstName = table.Column<string>(type: "nvarchar(2000)", maxLength: 2000, nullable: false),
-                    LastName = table.Column<string>(type: "nvarchar(2000)", maxLength: 2000, nullable: false),
-                    Email = table.Column<string>(type: "nvarchar(2000)", maxLength: 2000, nullable: false),
-                    Password = table.Column<string>(type: "nvarchar(2000)", maxLength: 2000, nullable: false),
-                    DisplayName = table.Column<string>(type: "nvarchar(2000)", maxLength: 2000, nullable: true),
-                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false)
+                    StartSession = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    EndSession = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    UserId = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    ClimbLocationId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_User", x => x.Id);
+                    table.PrimaryKey("PK_Session", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Session_ClimbLocation_ClimbLocationId",
+                        column: x => x.ClimbLocationId,
+                        principalTable: "ClimbLocation",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -89,40 +93,12 @@ namespace Elevate.Persistentie.Entities.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Session",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    StartSession = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    EndSession = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    UserId = table.Column<int>(type: "int", nullable: false),
-                    ClimbLocationId = table.Column<int>(type: "int", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Session", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_Session_ClimbLocation_ClimbLocationId",
-                        column: x => x.ClimbLocationId,
-                        principalTable: "ClimbLocation",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_Session_User_UserId",
-                        column: x => x.UserId,
-                        principalTable: "User",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.CreateTable(
                 name: "UserLocation",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    UserId = table.Column<int>(type: "int", nullable: false),
+                    UserId = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     ClimbLocationId = table.Column<int>(type: "int", nullable: false),
                     Main = table.Column<bool>(type: "bit", nullable: false),
                     LastVisited = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -143,12 +119,6 @@ namespace Elevate.Persistentie.Entities.Migrations
                         principalTable: "Grade",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_UserLocation_User_UserId",
-                        column: x => x.UserId,
-                        principalTable: "User",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -159,7 +129,7 @@ namespace Elevate.Persistentie.Entities.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     DateStarted = table.Column<DateTime>(type: "datetime2", nullable: false),
                     DateFinished = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    UserId = table.Column<int>(type: "int", nullable: false),
+                    UserId = table.Column<string>(type: "nvarchar(450)", nullable: false),
                     RouteId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
@@ -169,12 +139,6 @@ namespace Elevate.Persistentie.Entities.Migrations
                         name: "FK_Project_Route_RouteId",
                         column: x => x.RouteId,
                         principalTable: "Route",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_Project_User_UserId",
-                        column: x => x.UserId,
-                        principalTable: "User",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -222,11 +186,6 @@ namespace Elevate.Persistentie.Entities.Migrations
                 column: "RouteId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Project_UserId",
-                table: "Project",
-                column: "UserId");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_Route_ClimbLocationId",
                 table: "Route",
                 column: "ClimbLocationId");
@@ -242,11 +201,6 @@ namespace Elevate.Persistentie.Entities.Migrations
                 column: "ClimbLocationId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Session_UserId",
-                table: "Session",
-                column: "UserId");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_UserLocation_ClimbLocationId",
                 table: "UserLocation",
                 column: "ClimbLocationId");
@@ -255,11 +209,6 @@ namespace Elevate.Persistentie.Entities.Migrations
                 name: "IX_UserLocation_GradeId",
                 table: "UserLocation",
                 column: "GradeId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_UserLocation_UserId",
-                table: "UserLocation",
-                column: "UserId");
         }
 
         /// <inheritdoc />
@@ -279,9 +228,6 @@ namespace Elevate.Persistentie.Entities.Migrations
 
             migrationBuilder.DropTable(
                 name: "Route");
-
-            migrationBuilder.DropTable(
-                name: "User");
 
             migrationBuilder.DropTable(
                 name: "ClimbLocation");

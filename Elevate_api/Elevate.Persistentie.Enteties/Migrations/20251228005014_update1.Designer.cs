@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Elevate.Persistentie.Entities.Migrations
 {
     [DbContext(typeof(ElevateContext))]
-    [Migration("20251227183052_initial")]
-    partial class initial
+    [Migration("20251228005014_update1")]
+    partial class update1
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -113,14 +113,13 @@ namespace Elevate.Persistentie.Entities.Migrations
                     b.Property<int>("RouteId")
                         .HasColumnType("int");
 
-                    b.Property<int>("UserId")
-                        .HasColumnType("int");
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
 
                     b.HasIndex("RouteId");
-
-                    b.HasIndex("UserId");
 
                     b.ToTable("Project");
                 });
@@ -178,56 +177,15 @@ namespace Elevate.Persistentie.Entities.Migrations
                     b.Property<DateTime?>("StartSession")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("UserId")
-                        .HasColumnType("int");
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
 
                     b.HasIndex("ClimbLocationId");
 
-                    b.HasIndex("UserId");
-
                     b.ToTable("Session");
-                });
-
-            modelBuilder.Entity("Elevate.Persistentie.Entities.User", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("DisplayName")
-                        .HasMaxLength(2000)
-                        .HasColumnType("nvarchar(2000)");
-
-                    b.Property<string>("Email")
-                        .IsRequired()
-                        .HasMaxLength(2000)
-                        .HasColumnType("nvarchar(2000)");
-
-                    b.Property<string>("FirstName")
-                        .IsRequired()
-                        .HasMaxLength(2000)
-                        .HasColumnType("nvarchar(2000)");
-
-                    b.Property<string>("LastName")
-                        .IsRequired()
-                        .HasMaxLength(2000)
-                        .HasColumnType("nvarchar(2000)");
-
-                    b.Property<string>("Password")
-                        .IsRequired()
-                        .HasMaxLength(2000)
-                        .HasColumnType("nvarchar(2000)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("User");
                 });
 
             modelBuilder.Entity("Elevate.Persistentie.Entities.UserLocation", b =>
@@ -250,16 +208,15 @@ namespace Elevate.Persistentie.Entities.Migrations
                     b.Property<bool>("Main")
                         .HasColumnType("bit");
 
-                    b.Property<int>("UserId")
-                        .HasColumnType("int");
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
                     b.HasIndex("ClimbLocationId");
 
                     b.HasIndex("GradeId");
-
-                    b.HasIndex("UserId");
 
                     b.ToTable("UserLocation");
                 });
@@ -291,15 +248,7 @@ namespace Elevate.Persistentie.Entities.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Elevate.Persistentie.Entities.User", "User")
-                        .WithMany("Projects")
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.Navigation("Route");
-
-                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Elevate.Persistentie.Entities.Routes", b =>
@@ -329,15 +278,7 @@ namespace Elevate.Persistentie.Entities.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Elevate.Persistentie.Entities.User", "User")
-                        .WithMany("Sessions")
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.Navigation("ClimbLocation");
-
-                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Elevate.Persistentie.Entities.UserLocation", b =>
@@ -354,17 +295,9 @@ namespace Elevate.Persistentie.Entities.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Elevate.Persistentie.Entities.User", "User")
-                        .WithMany("UserLocations")
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.Navigation("ClimbLocation");
 
                     b.Navigation("Grade");
-
-                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Elevate.Persistentie.Entities.ClimbLocation", b =>
@@ -396,15 +329,6 @@ namespace Elevate.Persistentie.Entities.Migrations
             modelBuilder.Entity("Elevate.Persistentie.Entities.Session", b =>
                 {
                     b.Navigation("Attempts");
-                });
-
-            modelBuilder.Entity("Elevate.Persistentie.Entities.User", b =>
-                {
-                    b.Navigation("Projects");
-
-                    b.Navigation("Sessions");
-
-                    b.Navigation("UserLocations");
                 });
 #pragma warning restore 612, 618
         }

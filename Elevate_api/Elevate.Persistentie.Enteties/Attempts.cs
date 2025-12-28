@@ -9,7 +9,6 @@ public class Attempt
     public int ProjectId { get; set; }
     public int SessionId { get; set; }
     public Results Results { get; set; }
-
     public Project Project { get; set; } = null!;
     public Session Session { get; set; } = null!;
 }
