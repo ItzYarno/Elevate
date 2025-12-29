@@ -13,7 +13,7 @@ public class AttemptService(IAttemptRepository attemptRepository, IProjectServic
     public AttemptResponseContract CreateAttempt(AttemptRequestContract attemptRequest, string UserId)
     {
 
-        var project = projectService.GetProject(attemptRequest.ProjectId);
+        var project = projectService.GetProject(attemptRequest.ProjectId, UserId);
         if (project == null || project.UserId != UserId)
         {
             throw new UnauthorizedAccessException("You do not have permission to create an attempt for this project.");

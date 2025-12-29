@@ -6,11 +6,11 @@ namespace Elevate.Domain.Interfaces;
 
 public interface IProjectService
 {
-    ProjectResponseContract CreateProject(ProjectRequestContract projectRequest);
-    ProjectResponseContract? GetProject(int id);
-    List<ProjectResponseContract> GetAllProjects();
+    ProjectResponseContract CreateProject(ProjectRequestContract projectRequest, string userId);
+    ProjectResponseContract? GetProject(int id, string userId);
+    List<ProjectResponseContract> GetAllProjects(string userId);
     List<ProjectResponseContract> GetProjectsByUserId(int userId);
-    List<ProjectResponseContract> GetProjectsByRouteId(int routeId);
-    ProjectResponseContract UpdateProject(int id, ProjectRequestContract projectRequest);
-    void DeleteProject(int id);
+    List<ProjectResponseContract> GetProjectsByRouteId(int routeId, string userId);
+    ProjectResponseContract UpdateProject(int id, ProjectRequestContract projectRequest, string userId);
+    void DeleteProject(int id, string userId);
 }
