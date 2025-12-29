@@ -6,53 +6,71 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Elevate.Api.Controllers
 {
-    [Authorize]
+    [Authorize] // Ensures all endpoints in this controller require authentication
     [Route("project")]
     [ApiController]
     public class ProjectController(IProjectService projectService) : ControllerBase
     {
+
         [HttpGet("{projectId}")]
         public ActionResult<ProjectResponseContract> GetProject([FromRoute] int projectId)
         {
-            var project = projectService.GetProject(projectId);
+            var userId = User.FindFirst("sub")?.Value;
+            if (userId == null) return Forbid();
+            var project = projectService.GetProject(projectId, userId);
             if (project is null) return NotFound();
             return Ok(project);
         }
 
+
         [HttpGet]
         public ActionResult<List<ProjectResponseContract>> GetAllProjects()
         {
-            var projects = projectService.GetAllProjects();
+            var userId = User.FindFirst("sub")?.Value;
+            if (userId == null) return Forbid();
+            var projects = projectService.GetAllProjects(userId);
             return Ok(projects);
         }
 
-        [HttpGet("user/{userId}")]
-        public ActionResult<List<ProjectResponseContract>> GetProjectsByUserId([FromRoute] int userId)
+
+        [HttpGet("user/me")]
+        public ActionResult<List<ProjectResponseContract>> GetProjectsByUserId()
         {
-            var projects = projectService.GetProjectsByUserId(userId);
+            var userId = User.FindFirst("sub")?.Value;
+            if (userId == null) return Forbid();
+            var projects = projectService.GetProjectsByUserId(int.Parse(userId));
             return Ok(projects);
         }
+
 
         [HttpGet("route/{routeId}")]
         public ActionResult<List<ProjectResponseContract>> GetProjectsByRouteId([FromRoute] int routeId)
         {
-            var projects = projectService.GetProjectsByRouteId(routeId);
+            var userId = User.FindFirst("sub")?.Value;
+            if (userId == null) return Forbid();
+            var projects = projectService.GetProjectsByRouteId(routeId, userId);
             return Ok(projects);
         }
+
 
         [HttpPost]
         public ActionResult<ProjectResponseContract> CreateProject([FromBody] ProjectRequestContract projectRequest)
         {
-            var project = projectService.CreateProject(projectRequest);
+            var userId = User.FindFirst("sub")?.Value;
+            if (userId == null) return Forbid();
+            var project = projectService.CreateProject(projectRequest, userId);
             return CreatedAtAction(nameof(GetProject), new { projectId = project.Id }, project);
         }
+
 
         [HttpPut("{projectId}")]
         public ActionResult<ProjectResponseContract> UpdateProject([FromRoute] int projectId, [FromBody] ProjectRequestContract projectRequest)
         {
+            var userId = User.FindFirst("sub")?.Value;
+            if (userId == null) return Forbid();
             try
             {
-                var project = projectService.UpdateProject(projectId, projectRequest);
+                var project = projectService.UpdateProject(projectId, projectRequest, userId);
                 return Ok(project);
             }
             catch (KeyNotFoundException)
@@ -61,12 +79,15 @@ namespace Elevate.Api.Controllers
             }
         }
 
+
         [HttpDelete("{projectId}")]
         public ActionResult DeleteProject([FromRoute] int projectId)
         {
+            var userId = User.FindFirst("sub")?.Value;
+            if (userId == null) return Forbid();
             try
             {
-                projectService.DeleteProject(projectId);
+                projectService.DeleteProject(projectId, userId);
                 return NoContent();
             }
             catch (KeyNotFoundException)
