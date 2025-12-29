@@ -6,11 +6,11 @@ namespace Elevate.Domain.Interfaces;
 
 public interface ISessionService
 {
-    SessionResponseContract CreateSession(SessionRequestContract sessionRequest);
-    SessionResponseContract? GetSession(int id);
-    List<SessionResponseContract> GetAllSessions();
-    List<SessionResponseContract> GetSessionsByUserId(int userId);
-    List<SessionResponseContract> GetSessionsByClimbLocationId(int climbLocationId);
-    SessionResponseContract UpdateSession(int id, SessionRequestContract sessionRequest);
-    void DeleteSession(int id);
+    SessionResponseContract CreateSession(SessionRequestContract sessionRequest, string userId);
+    SessionResponseContract? GetSession(int id, string userId);
+    List<SessionResponseContract> GetAllSessions(string userId);
+    List<SessionResponseContract> GetSessionsByUserId(string userId);
+    List<SessionResponseContract> GetSessionsByClimbLocationId(int climbLocationId, string userId);
+    SessionResponseContract UpdateSession(int id, SessionRequestContract sessionRequest, string userId);
+    void DeleteSession(int id, string userId);
 }

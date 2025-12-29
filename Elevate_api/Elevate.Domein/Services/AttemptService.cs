@@ -19,7 +19,7 @@ public class AttemptService(IAttemptRepository attemptRepository, IProjectServic
             throw new UnauthorizedAccessException("You do not have permission to create an attempt for this project.");
         }
 
-        var session = sessionService.GetSession(attemptRequest.SessionId);
+        var session = sessionService.GetSession(attemptRequest.SessionId, UserId);
         if (session == null || session.UserId != UserId)
         {
             throw new UnauthorizedAccessException("You do not have permission to create an attempt for this session.");

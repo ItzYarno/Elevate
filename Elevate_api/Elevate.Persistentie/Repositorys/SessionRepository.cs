@@ -10,55 +10,56 @@ public class SessionRepository(ElevateContext dbContext) : ISessionRepository
     {
         dbContext.Session.Add(session);
         dbContext.SaveChanges();
-        
-        // Reload the session with its related entities
         return dbContext.Session
             .Include(s => s.ClimbLocation)
-            .First(s => s.Id == session.Id);
+            .First(s => s.Id == session.Id && s.UserId == session.UserId);
     }
 
-    public List<Session> GetAllSessions()
+    public List<Session> GetAllSessions(string userId)
     {
         return dbContext.Session
             .Include(s => s.ClimbLocation)
+            .Where(s => s.UserId == userId)
             .ToList();
     }
 
-    public Session? GetSession(int id)
+    public Session? GetSession(int id, string userId)
     {
         return dbContext.Session
             .Include(s => s.ClimbLocation)
-            .FirstOrDefault(s => s.Id == id);
+            .FirstOrDefault(s => s.Id == id && s.UserId == userId);
     }
 
-    public List<Session> GetSessionsByUserId(int userId)
+    public List<Session> GetSessionsByUserId(string userId)
     {
         return dbContext.Session
             .Include(s => s.ClimbLocation)
+            .Where(s => s.UserId == userId)
             .ToList();
     }
 
-    public List<Session> GetSessionsByClimbLocationId(int climbLocationId)
+    public List<Session> GetSessionsByClimbLocationId(int climbLocationId, string userId)
     {
         return dbContext.Session
             .Include(s => s.ClimbLocation)
-            .Where(s => s.ClimbLocationId == climbLocationId)
+            .Where(s => s.ClimbLocationId == climbLocationId && s.UserId == userId)
             .ToList();
     }
 
-    public Session UpdateSession(Session session)
+    public Session UpdateSession(Session session, string userId)
     {
-        dbContext.Session.Update(session);
+        var existing = dbContext.Session.FirstOrDefault(s => s.Id == session.Id && s.UserId == userId);
+        if (existing == null) throw new KeyNotFoundException();
+        dbContext.Entry(existing).CurrentValues.SetValues(session);
         dbContext.SaveChanges();
-        
         return dbContext.Session
             .Include(s => s.ClimbLocation)
-            .First(s => s.Id == session.Id);
+            .First(s => s.Id == session.Id && s.UserId == userId);
     }
 
-    public void DeleteSession(int id)
+    public void DeleteSession(int id, string userId)
     {
-        var session = dbContext.Session.Find(id);
+        var session = dbContext.Session.FirstOrDefault(s => s.Id == id && s.UserId == userId);
         if (session != null)
         {
             dbContext.Session.Remove(session);

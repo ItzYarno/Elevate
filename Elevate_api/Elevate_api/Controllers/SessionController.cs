@@ -14,7 +14,9 @@ namespace Elevate.Api.Controllers
         [HttpGet("{sessionId}")]
         public ActionResult<SessionResponseContract> GetSession([FromRoute] int sessionId)
         {
-            var session = sessionService.GetSession(sessionId);
+            var userId = User.FindFirst("sub")?.Value;
+            if (userId == null) return Forbid();
+            var session = sessionService.GetSession(sessionId, userId);
             if (session is null) return NotFound();
             return Ok(session);
         }
@@ -22,28 +24,36 @@ namespace Elevate.Api.Controllers
         [HttpGet]
         public ActionResult<List<SessionResponseContract>> GetAllSessions()
         {
-            var sessions = sessionService.GetAllSessions();
+            var userId = User.FindFirst("sub")?.Value;
+            if (userId == null) return Forbid();
+            var sessions = sessionService.GetAllSessions(userId);
             return Ok(sessions);
         }
 
-        [HttpGet("user/{userId}")]
-        public ActionResult<List<SessionResponseContract>> GetSessionsByUserId([FromRoute] int userId)
+        [HttpGet("user/me")]
+        public ActionResult<List<SessionResponseContract>> GetSessionsByUserId()
         {
-            var sessions = sessionService.GetSessionsByUserId(userId);
+            var userId = User.FindFirst("sub")?.Value;
+            if (userId == null) return Forbid();
+            var sessions = sessionService.GetSessionsByUserId(int.Parse(userId));
             return Ok(sessions);
         }
 
         [HttpGet("location/{climbLocationId}")]
         public ActionResult<List<SessionResponseContract>> GetSessionsByClimbLocationId([FromRoute] int climbLocationId)
         {
-            var sessions = sessionService.GetSessionsByClimbLocationId(climbLocationId);
+            var userId = User.FindFirst("sub")?.Value;
+            if (userId == null) return Forbid();
+            var sessions = sessionService.GetSessionsByClimbLocationId(climbLocationId, userId);
             return Ok(sessions);
         }
 
         [HttpPost]
         public ActionResult<SessionResponseContract> CreateSession([FromBody] SessionRequestContract sessionRequest)
         {
-            var session = sessionService.CreateSession(sessionRequest);
+            var userId = User.FindFirst("sub")?.Value;
+            if (userId == null) return Forbid();
+            var session = sessionService.CreateSession(sessionRequest, userId);
             return CreatedAtAction(nameof(GetSession), new { sessionId = session.Id }, session);
         }
 
@@ -52,7 +62,9 @@ namespace Elevate.Api.Controllers
         {
             try
             {
-                var session = sessionService.UpdateSession(sessionId, sessionRequest);
+                var userId = User.FindFirst("sub")?.Value;
+                if (userId == null) return Forbid();
+                var session = sessionService.UpdateSession(sessionId, sessionRequest, userId);
                 return Ok(session);
             }
             catch (KeyNotFoundException)
@@ -66,7 +78,9 @@ namespace Elevate.Api.Controllers
         {
             try
             {
-                sessionService.DeleteSession(sessionId);
+                var userId = User.FindFirst("sub")?.Value;
+                if (userId == null) return Forbid();
+                sessionService.DeleteSession(sessionId, userId);
                 return NoContent();
             }
             catch (KeyNotFoundException)
