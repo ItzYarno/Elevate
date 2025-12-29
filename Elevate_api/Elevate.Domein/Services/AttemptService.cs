@@ -8,50 +8,70 @@ using Elevate.api.Contracts.Requests;
 
 namespace Elevate.Domain.Services;
 
-public class AttemptService(IAttemptRepository attemptRepository) : IAttemptService
+public class AttemptService(IAttemptRepository attemptRepository, IProjectService projectService, ISessionService sessionService) : IAttemptService
 {
-    public AttemptResponseContract CreateAttempt(AttemptRequestContract attemptRequest)
+    public AttemptResponseContract CreateAttempt(AttemptRequestContract attemptRequest, string UserId)
     {
+
+        var project = projectService.GetProject(attemptRequest.ProjectId);
+        if (project == null || project.UserId != UserId)
+        {
+            throw new UnauthorizedAccessException("You do not have permission to create an attempt for this project.");
+        }
+
+        var session = sessionService.GetSession(attemptRequest.SessionId);
+        if (session == null || session.UserId != UserId)
+        {
+            throw new UnauthorizedAccessException("You do not have permission to create an attempt for this session.");
+        }
         var attemptEntity = attemptRequest.AsEntity();
         var createdAttempt = attemptRepository.CreateAttempt(attemptEntity);
         return createdAttempt.AsModel().AsResponseC();
     }
 
-    public List<AttemptResponseContract> GetAllAttempts()
+    public List<AttemptResponseContract> GetAllAttempts(string UserId)
     {
         return attemptRepository.GetAllAttempts()
+            .Where(a => a.Project.UserId == UserId || a.Session.UserId == UserId)
             .Select(a => a.AsModel().AsResponseC())
             .ToList();
     }
 
-    public AttemptResponseContract? GetAttempt(int id)
+    public AttemptResponseContract? GetAttempt(int id, string UserId)
     {
         var attempt = attemptRepository.GetAttempt(id);
-        return attempt?.AsModel().AsResponseC();
+        if (attempt == null) return null;
+        if (attempt.Project.UserId != UserId && attempt.Session.UserId != UserId) return null;
+        return attempt.AsModel().AsResponseC();
     }
 
-    public List<AttemptResponseContract> GetAttemptsByProjectId(int projectId)
+    public List<AttemptResponseContract> GetAttemptsByProjectId(int projectId, string UserId)
     {
         return attemptRepository.GetAttemptsByProjectId(projectId)
+            .Where(a => a.Project.UserId == UserId)
             .Select(a => a.AsModel().AsResponseC())
             .ToList();
     }
 
-    public List<AttemptResponseContract> GetAttemptsBySessionId(int sessionId)
+    public List<AttemptResponseContract> GetAttemptsBySessionId(int sessionId, string UserId)
     {
         return attemptRepository.GetAttemptsBySessionId(sessionId)
+            .Where(a => a.Session.UserId == UserId)
             .Select(a => a.AsModel().AsResponseC())
             .ToList();
     }
 
-    public AttemptResponseContract UpdateAttempt(int id, AttemptRequestContract attemptRequest)
+    public AttemptResponseContract UpdateAttempt(int id, AttemptRequestContract attemptRequest, string UserId)
     {
         var existingAttempt = attemptRepository.GetAttempt(id);
         if (existingAttempt == null)
         {
             throw new Exception($"Attempt with id {id} not found");
         }
-
+        if (existingAttempt.Project.UserId != UserId && existingAttempt.Session.UserId != UserId)
+        {
+            throw new UnauthorizedAccessException("You do not have permission to update this attempt.");
+        }
         existingAttempt.ProjectId = attemptRequest.ProjectId;
         existingAttempt.SessionId = attemptRequest.SessionId;
         existingAttempt.Results = Enum.Parse<Domain.Model.Results>(attemptRequest.Results);
@@ -60,8 +80,14 @@ public class AttemptService(IAttemptRepository attemptRepository) : IAttemptServ
         return updatedAttempt.AsModel().AsResponseC();
     }
 
-    public void DeleteAttempt(int id)
+    public void DeleteAttempt(int id, string UserId)
     {
+        var attempt = attemptRepository.GetAttempt(id);
+        if (attempt == null) return;
+        if (attempt.Project.UserId != UserId && attempt.Session.UserId != UserId)
+        {
+            throw new UnauthorizedAccessException("You do not have permission to delete this attempt.");
+        }
         attemptRepository.DeleteAttempt(id);
     }
 }
