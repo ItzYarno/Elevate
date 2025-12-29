@@ -10,53 +10,56 @@ namespace Elevate.Domain.Services;
 
 public class SessionService(ISessionRepository sessionRepository) : ISessionService
 {
-    public SessionResponseContract CreateSession(SessionRequestContract sessionRequest)
+    public SessionResponseContract CreateSession(SessionRequestContract sessionRequest, string userId)
     {
         if (sessionRequest.StartSession == null)
         {
             sessionRequest.StartSession = DateTime.Now;
         }
         var sessionEntity = sessionRequest.AsEntity();
+        sessionEntity.UserId = userId;
         var createdSession = sessionRepository.CreateSession(sessionEntity);
         return createdSession.AsModel().AsResponseC();
     }
 
-    public List<SessionResponseContract> GetAllSessions()
+    public List<SessionResponseContract> GetAllSessions(string userId)
     {
-        return sessionRepository.GetAllSessions()
+        return sessionRepository.GetAllSessions(userId)
             .Select(s => s.AsModel().AsResponseC())
             .ToList();
     }
 
-    public SessionResponseContract? GetSession(int id)
+    public SessionResponseContract? GetSession(int id, string userId)
     {
-        var session = sessionRepository.GetSession(id);
+        var session = sessionRepository.GetSession(id, userId);
         return session?.AsModel().AsResponseC();
     }
 
-    public List<SessionResponseContract> GetSessionsByUserId(int userId)
+    public List<SessionResponseContract> GetSessionsByUserId(string userId)
     {
         return sessionRepository.GetSessionsByUserId(userId)
             .Select(s => s.AsModel().AsResponseC())
             .ToList();
     }
 
-    public List<SessionResponseContract> GetSessionsByClimbLocationId(int climbLocationId)
+    public List<SessionResponseContract> GetSessionsByClimbLocationId(int climbLocationId, string userId)
     {
-        return sessionRepository.GetSessionsByClimbLocationId(climbLocationId)
+        return sessionRepository.GetSessionsByClimbLocationId(climbLocationId, userId)
             .Select(s => s.AsModel().AsResponseC())
             .ToList();
     }
 
-    public SessionResponseContract UpdateSession(int id, SessionRequestContract sessionRequest)
+    public SessionResponseContract UpdateSession(int id, SessionRequestContract sessionRequest, string userId)
     {
-        var existingSession = sessionRepository.GetSession(id);
+        var existingSession = sessionRepository.GetSession(id, userId);
         if (existingSession == null)
         {
             throw new KeyNotFoundException($"Session with id {id} not found");
         }
-
-        existingSession.UserId = sessionRequest.UserId;
+        if (existingSession.UserId != userId)
+        {
+            throw new UnauthorizedAccessException();
+        }
         existingSession.ClimbLocationId = sessionRequest.ClimbLocationId;
         if (sessionRequest.StartSession != null)
         {
@@ -64,12 +67,12 @@ public class SessionService(ISessionRepository sessionRepository) : ISessionServ
         }
         existingSession.EndSession = sessionRequest.EndSession;
 
-        var updatedSession = sessionRepository.UpdateSession(existingSession);
+        var updatedSession = sessionRepository.UpdateSession(existingSession, userId);
         return updatedSession.AsModel().AsResponseC();
     }
 
-    public void DeleteSession(int id)
+    public void DeleteSession(int id, string userId)
     {
-        sessionRepository.DeleteSession(id);
+        sessionRepository.DeleteSession(id, userId);
     }
 }
