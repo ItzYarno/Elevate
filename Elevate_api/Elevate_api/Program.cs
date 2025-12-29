@@ -18,6 +18,7 @@ builder.Services.AddScoped<IRouteService, RouteService>();
 builder.Services.AddScoped<IProjectService, ProjectService>();
 builder.Services.AddScoped<ISessionService, SessionService>();
 builder.Services.AddScoped<IAttemptService, AttemptService>();
+builder.Services.AddScoped<IUserLocationService, UserLocationService>();
 
 builder.Services.AddScoped<IClimbLocationRepository, ClimbLocationRepository>();
 builder.Services.AddScoped<IGradeRepository, GradeRepository>();
@@ -25,6 +26,7 @@ builder.Services.AddScoped<IRouteRepository, RouteRepository>();
 builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
 builder.Services.AddScoped<ISessionRepository, SessionRepository>();
 builder.Services.AddScoped<IAttemptRepository, AttemptRepository>();
+builder.Services.AddScoped<IUserLocationRepository, UserLocationRepository>();
 
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
