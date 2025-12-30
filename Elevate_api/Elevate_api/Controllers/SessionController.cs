@@ -11,10 +11,11 @@ namespace Elevate.Api.Controllers
     [ApiController]
     public class SessionController(ISessionService sessionService) : ControllerBase
     {
+        private string? GetUserId() => User.FindFirst("sub")?.Value;
         [HttpGet("{sessionId}")]
         public ActionResult<SessionResponseContract> GetSession([FromRoute] int sessionId)
         {
-            var userId = User.FindFirst("sub")?.Value;
+            var userId = GetUserId();
             if (userId == null) return Forbid();
             var session = sessionService.GetSession(sessionId, userId);
             if (session is null) return NotFound();
@@ -24,25 +25,18 @@ namespace Elevate.Api.Controllers
         [HttpGet]
         public ActionResult<List<SessionResponseContract>> GetAllSessions()
         {
-            var userId = User.FindFirst("sub")?.Value;
+            var userId = GetUserId();
             if (userId == null) return Forbid();
             var sessions = sessionService.GetAllSessions(userId);
             return Ok(sessions);
         }
 
-        [HttpGet("user/me")]
-        public ActionResult<List<SessionResponseContract>> GetSessionsByUserId()
-        {
-            var userId = User.FindFirst("sub")?.Value;
-            if (userId == null) return Forbid();
-            var sessions = sessionService.GetSessionsByUserId(int.Parse(userId));
-            return Ok(sessions);
-        }
+
 
         [HttpGet("location/{climbLocationId}")]
         public ActionResult<List<SessionResponseContract>> GetSessionsByClimbLocationId([FromRoute] int climbLocationId)
         {
-            var userId = User.FindFirst("sub")?.Value;
+            var userId = GetUserId();
             if (userId == null) return Forbid();
             var sessions = sessionService.GetSessionsByClimbLocationId(climbLocationId, userId);
             return Ok(sessions);
@@ -51,7 +45,7 @@ namespace Elevate.Api.Controllers
         [HttpPost]
         public ActionResult<SessionResponseContract> CreateSession([FromBody] SessionRequestContract sessionRequest)
         {
-            var userId = User.FindFirst("sub")?.Value;
+            var userId = GetUserId();
             if (userId == null) return Forbid();
             var session = sessionService.CreateSession(sessionRequest, userId);
             return CreatedAtAction(nameof(GetSession), new { sessionId = session.Id }, session);
@@ -62,7 +56,7 @@ namespace Elevate.Api.Controllers
         {
             try
             {
-                var userId = User.FindFirst("sub")?.Value;
+                var userId = GetUserId();
                 if (userId == null) return Forbid();
                 var session = sessionService.UpdateSession(sessionId, sessionRequest, userId);
                 return Ok(session);
@@ -78,7 +72,7 @@ namespace Elevate.Api.Controllers
         {
             try
             {
-                var userId = User.FindFirst("sub")?.Value;
+                var userId = GetUserId();
                 if (userId == null) return Forbid();
                 sessionService.DeleteSession(sessionId, userId);
                 return NoContent();
