@@ -1,0 +1,59 @@
+using Elevate.api.Contracts.Reponses;
+using Elevate.api.Contracts.Requests;
+using Elevate.Domain.Interfaces;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
+namespace Elevate.Api.Controllers;
+
+[Authorize]
+[Route("userlocations")]
+[ApiController]
+public class UserLocationController(IUserLocationService userLocationService) : ControllerBase
+{
+    [HttpGet]
+    public ActionResult<List<UserLocationResponseContract>> GetUserLocations()
+    {
+        var userId = User.FindFirst("sub")?.Value;
+        if (userId == null) return Forbid();
+        return userLocationService.GetUserLocations(userId);
+    }
+
+    [HttpGet("{id}")]
+    public ActionResult<UserLocationResponseContract> GetUserLocation(int id)
+    {
+        var userId = User.FindFirst("sub")?.Value;
+        if (userId == null) return Forbid();
+        var result = userLocationService.GetUserLocation(id, userId);
+        if (result == null) return NotFound();
+        return result;
+    }
+
+    [HttpPost]
+    public ActionResult<UserLocationResponseContract> CreateUserLocation([FromBody] UserLocationRequestContract request)
+    {
+        var userId = User.FindFirst("sub")?.Value;
+        if (userId == null) return Forbid();
+        request.UserId = userId;
+        var created = userLocationService.CreateUserLocation(request);
+        return CreatedAtAction(nameof(GetUserLocation), new { id = created.Id }, created);
+    }
+
+    [HttpPut("{id}")]
+    public ActionResult<UserLocationResponseContract> UpdateUserLocation(int id, [FromBody] UserLocationRequestContract request)
+    {
+        var userId = User.FindFirst("sub")?.Value;
+        if (userId == null) return Forbid();
+        var updated = userLocationService.UpdateUserLocation(id, request, userId);
+        return Ok(updated);
+    }
+
+    [HttpDelete("{id}")]
+    public IActionResult DeleteUserLocation(int id)
+    {
+        var userId = User.FindFirst("sub")?.Value;
+        if (userId == null) return Forbid();
+        userLocationService.DeleteUserLocation(id, userId);
+        return NoContent();
+    }
+}
