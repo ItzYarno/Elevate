@@ -1,3 +1,7 @@
+import axios from 'axios';
+
+const MediumLevel = axios.get("/")
+
 export default function ClimbingLevel() {
   return (
     <div className="bg-secondary-background rounded-lg p-6">

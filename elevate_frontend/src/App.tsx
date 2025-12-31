@@ -4,6 +4,7 @@ import RootLayout from './Components/Layouts/RootLayout';
 import Home from './Pages/Home';
 import Projects from './Pages/Projects';
 import { useAuth } from 'react-oidc-context';
+import Inlog from './Pages/Inlog';
 
 const browserRouter = createBrowserRouter([
   {
@@ -22,12 +23,12 @@ const browserRouter = createBrowserRouter([
 ]);
 
 export default function App() {
-  const { 
-    isAuthenticated, 
+  const {
+    isAuthenticated,
     isLoading,
     signinRedirect,
-    signoutRedirect, 
-    user 
+    signoutRedirect,
+    user
   } = useAuth();
 
   if (isLoading) {
@@ -37,31 +38,10 @@ export default function App() {
       </div>
     );
   }
-
+git 
   if (!isAuthenticated) {
     return (
-      <div className="flex items-center justify-center h-screen bg-linear-to-br from-indigo-500 to-purple-600">
-        <div className="bg-white rounded-lg shadow-2xl p-8 max-w-md w-full mx-4">
-          <div className="text-center">
-            <h1 className="text-4xl font-bold text-gray-800 mb-2">Elevate</h1>
-            <p className="text-gray-600 mb-8">Track your climbing progress</p>
-            
-            <button
-              className="w-full px-6 py-3 bg-indigo-600 text-white font-semibold rounded-lg
-                       hover:bg-indigo-700 transition-colors shadow-lg
-                       focus:outline-none focus:ring-4 focus:ring-indigo-300
-                       animate-pulse"
-              onClick={() => signinRedirect()}
-            >
-              Sign In to Continue
-            </button>
-            
-            <p className="text-sm text-gray-500 mt-6">
-              Please authenticate to access your climbing projects
-            </p>
-          </div>
-        </div>
-      </div>
+      <Inlog onClick={() => signinRedirect()}/>
     );
   }
 
