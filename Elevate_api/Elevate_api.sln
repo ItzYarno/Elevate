@@ -17,6 +17,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Elevate.Persistentie.Entiti
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Elevate_IdentityServer", "Elevate_IdentityServer\Elevate_IdentityServer.csproj", "{DE5DF045-AA31-4B3E-A0A1-F37E5B7BFD7A}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Elevate_Testing", "Elevate_Testing\Elevate_Testing.csproj", "{37FEF66C-BE0A-4F64-A1AC-D5D5E108734A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -111,6 +113,18 @@ Global
 		{DE5DF045-AA31-4B3E-A0A1-F37E5B7BFD7A}.Release|x64.Build.0 = Release|Any CPU
 		{DE5DF045-AA31-4B3E-A0A1-F37E5B7BFD7A}.Release|x86.ActiveCfg = Release|Any CPU
 		{DE5DF045-AA31-4B3E-A0A1-F37E5B7BFD7A}.Release|x86.Build.0 = Release|Any CPU
+		{37FEF66C-BE0A-4F64-A1AC-D5D5E108734A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{37FEF66C-BE0A-4F64-A1AC-D5D5E108734A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{37FEF66C-BE0A-4F64-A1AC-D5D5E108734A}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{37FEF66C-BE0A-4F64-A1AC-D5D5E108734A}.Debug|x64.Build.0 = Debug|Any CPU
+		{37FEF66C-BE0A-4F64-A1AC-D5D5E108734A}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{37FEF66C-BE0A-4F64-A1AC-D5D5E108734A}.Debug|x86.Build.0 = Debug|Any CPU
+		{37FEF66C-BE0A-4F64-A1AC-D5D5E108734A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{37FEF66C-BE0A-4F64-A1AC-D5D5E108734A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{37FEF66C-BE0A-4F64-A1AC-D5D5E108734A}.Release|x64.ActiveCfg = Release|Any CPU
+		{37FEF66C-BE0A-4F64-A1AC-D5D5E108734A}.Release|x64.Build.0 = Release|Any CPU
+		{37FEF66C-BE0A-4F64-A1AC-D5D5E108734A}.Release|x86.ActiveCfg = Release|Any CPU
+		{37FEF66C-BE0A-4F64-A1AC-D5D5E108734A}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

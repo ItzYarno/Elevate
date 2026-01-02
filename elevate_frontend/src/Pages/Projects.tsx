@@ -60,7 +60,7 @@ const Projects = () => {
         fetchLocations();
     }, [isAuthenticated, user]);
 
-    const HandleLocationChange = (locationId) => {
+    const HandleLocationChange = () => {
         
     }
 

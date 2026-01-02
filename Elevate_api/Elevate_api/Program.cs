@@ -19,6 +19,7 @@ builder.Services.AddScoped<IProjectService, ProjectService>();
 builder.Services.AddScoped<ISessionService, SessionService>();
 builder.Services.AddScoped<IAttemptService, AttemptService>();
 builder.Services.AddScoped<IUserLocationService, UserLocationService>();
+builder.Services.AddScoped<IClimbStatsService, ClimbStatsService>();
 
 builder.Services.AddScoped<IClimbLocationRepository, ClimbLocationRepository>();
 builder.Services.AddScoped<IGradeRepository, GradeRepository>();
