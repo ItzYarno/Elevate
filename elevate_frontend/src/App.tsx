@@ -38,7 +38,7 @@ export default function App() {
       </div>
     );
   }
-git 
+  
   if (!isAuthenticated) {
     return (
       <Inlog onClick={() => signinRedirect()}/>

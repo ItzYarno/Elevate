@@ -1,23 +1,17 @@
 import { useEffect, useState } from 'react';
-import { useApi } from '../hooks/useApi';
 import type { ClimbLocationResponse } from '../Types';
 import LocationBox from '../Components/General/Projects/LocationBox';
+import axios from 'axios';
 
 const Projects = () => {
-    const { get, userName, isAuthenticated } = useApi();
     const [locations, setLocations] = useState<ClimbLocationResponse[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
-        if (!isAuthenticated) {
-            setLoading(false);
-            return;
-        }
-
         const fetchLocations = async () => {
             try {
-                const response = await get<ClimbLocationResponse[]>('/climblocation');
+                const response = await axios.get<ClimbLocationResponse[]>('/climblocation');
                 console.log('Received data:', response.data);
                 setLocations(response.data);
                 setError(null);
@@ -36,28 +30,12 @@ const Projects = () => {
         };
 
         fetchLocations();
-    }, [isAuthenticated, get]);
-
-    if (!isAuthenticated) {
-        return (
-            <div className="p-6 h-full flex items-center justify-center">
-                <div className="text-center">
-                    <h2 className="text-xl text-white font-bold mb-4">Not Authenticated</h2>
-                    <p className="text-gray-300">Please log in to view your projects</p>
-                </div>
-            </div>
-        );
-    }
+    });
 
     return (
         <div className="p-6 h-full">
             <div className="mb-6">
                 <h1 className="text-2xl text-white font-bold mb-2">Mijn projects</h1>
-                {userName && (
-                    <p className="text-gray-300 text-sm">
-                        Ingelogd als: {userName}
-                    </p>
-                )}
             </div>
             
             <div>
