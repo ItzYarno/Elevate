@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using Elevate.api.Contracts.Reponses;
 using Elevate.api.Contracts.Requests;
 using Elevate.Domain.Interfaces;
@@ -15,7 +16,7 @@ namespace Elevate.Api.Controllers
         [HttpGet("{projectId}")]
         public ActionResult<ProjectResponseContract> GetProject([FromRoute] int projectId)
         {
-            var userId = User.FindFirst("sub")?.Value;
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (userId == null) return Forbid();
             var project = projectService.GetProject(projectId, userId);
             if (project is null) return NotFound();
@@ -26,7 +27,7 @@ namespace Elevate.Api.Controllers
         [HttpGet]
         public ActionResult<List<ProjectResponseContract>> GetAllProjects()
         {
-            var userId = User.FindFirst("sub")?.Value;
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (userId == null) return Forbid();
             var projects = projectService.GetAllProjects(userId);
             return Ok(projects);
@@ -36,7 +37,7 @@ namespace Elevate.Api.Controllers
         [HttpGet("user/me")]
         public ActionResult<List<ProjectResponseContract>> GetProjectsByUserId()
         {
-            var userId = User.FindFirst("sub")?.Value;
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (userId == null) return Forbid();
             var projects = projectService.GetProjectsByUserId(int.Parse(userId));
             return Ok(projects);
@@ -46,7 +47,7 @@ namespace Elevate.Api.Controllers
         [HttpGet("route/{routeId}")]
         public ActionResult<List<ProjectResponseContract>> GetProjectsByRouteId([FromRoute] int routeId)
         {
-            var userId = User.FindFirst("sub")?.Value;
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (userId == null) return Forbid();
             var projects = projectService.GetProjectsByRouteId(routeId, userId);
             return Ok(projects);
@@ -56,7 +57,7 @@ namespace Elevate.Api.Controllers
         [HttpPost]
         public ActionResult<ProjectResponseContract> CreateProject([FromBody] ProjectRequestContract projectRequest)
         {
-            var userId = User.FindFirst("sub")?.Value;
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (userId == null) return Forbid();
             var project = projectService.CreateProject(projectRequest, userId);
             return CreatedAtAction(nameof(GetProject), new { projectId = project.Id }, project);
@@ -66,7 +67,7 @@ namespace Elevate.Api.Controllers
         [HttpPut("{projectId}")]
         public ActionResult<ProjectResponseContract> UpdateProject([FromRoute] int projectId, [FromBody] ProjectRequestContract projectRequest)
         {
-            var userId = User.FindFirst("sub")?.Value;
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (userId == null) return Forbid();
             try
             {
@@ -83,7 +84,7 @@ namespace Elevate.Api.Controllers
         [HttpDelete("{projectId}")]
         public ActionResult DeleteProject([FromRoute] int projectId)
         {
-            var userId = User.FindFirst("sub")?.Value;
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (userId == null) return Forbid();
             try
             {

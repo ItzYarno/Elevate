@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { useAuth } from 'react-oidc-context';
-import type { ClimbLocationResponse } from '../Types';
 import LocationBox from '../Components/General/Projects/LocationBox';
 
 const API_BASE_URL = 'http://localhost:5044';
 
 const Projects = () => {
     const { user, isAuthenticated } = useAuth();
-    const [locations, setLocations] = useState<ClimbLocationResponse[]>([]);
+    const [locations, setLocations] = useState<UserLocation[]>([]);
     const [loadingLocation, setLoadingLocation] = useState(true);
     const [errorLocation, setErrorLocation] = useState<string | null>(null);
 
@@ -22,9 +21,8 @@ const Projects = () => {
 
         const fetchLocations = async () => {
             try {
-                // API call with Bearer token
-                const response = await axios.get<ClimbLocationResponse[]>(
-                    `${API_BASE_URL}/climblocation`,
+                const response = await axios.get<UserLocation[]>(
+                    `${API_BASE_URL}/userlocations`,
                     {
                         headers: {
                             'Authorization': `Bearer ${user.access_token}`,
@@ -32,11 +30,11 @@ const Projects = () => {
                         }
                     }
                 );
-                
+
                 console.log('Received data:', response.data);
                 console.log('User ID:', user.profile.sub);
                 console.log('User Name:', user.profile.name || user.profile.email);
-                
+
                 setLocations(response.data);
                 setErrorLocation(null);
             } catch (err) {
@@ -61,10 +59,9 @@ const Projects = () => {
     }, [isAuthenticated, user]);
 
     const HandleLocationChange = () => {
-        
+
     }
 
-    // Show not authenticated message
     if (!isAuthenticated) {
         return (
             <div className="p-6 h-full flex items-center justify-center">
@@ -86,7 +83,7 @@ const Projects = () => {
                     </p>
                 )}
             </div>
-            
+
             <div className=''>
                 <p className="text-3xl text-white font-bold mb-6">Mijn zallen</p>
                 <div className='flex flex-row gap-2'>
@@ -96,22 +93,22 @@ const Projects = () => {
                             Loading locations...
                         </div>
                     )}
-                    
+
                     {errorLocation && (
                         <div className="bg-red-500/20 border border-red-500 text-red-200 p-4 rounded-lg">
                             <strong>Error:</strong> {errorLocation}
                         </div>
                     )}
-                    
+
                     {!loadingLocation && !errorLocation && locations.length === 0 && (
                         <div className="text-gray-300">
                             Geen locaties gevonden. Voeg je eerste climbing locatie toe!
                         </div>
                     )}
-                    
+
                     {!loadingLocation && !errorLocation && locations.map((location) => (
                         <div key={location.id} className="text-white mb-2">
-                            <LocationBox location={location} onClick={HandleLocationChange}/>
+                            <LocationBox location={location} onClick={HandleLocationChange} isActive={location.main} />
                         </div>
                     ))}
                 </div>

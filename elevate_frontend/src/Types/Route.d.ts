@@ -1,19 +1,12 @@
-import { GradeResponse } from './Grade';
-import { ClimbLocationResponse } from './ClimbLocation';
+import { Grade } from './Grade';
+import { ClimbLocation } from './ClimbLocation';
 
-interface RouteResponse {
-  id: number;
-  grade: GradeResponse;
-  climbLocation: ClimbLocationResponse;
-  name: string;
-  createAt?: string;
-  posX: number;
-  posY: number;
-}
-
-export interface RouteRequest {
-  gradeId: number;
-  climbLocationId: number;
+interface Route {
+  id?: number;
+  gradeId?: number;
+  climbLocationId?: number;
+  grade?: Grade;
+  climbLocation?: ClimbLocation;
   name: string;
   createAt?: string;
   posX: number;

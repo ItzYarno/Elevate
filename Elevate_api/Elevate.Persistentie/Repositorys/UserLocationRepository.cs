@@ -23,7 +23,7 @@ public class UserLocationRepository(ElevateContext dbContext) : IUserLocationRep
         return dbContext.UserLocation
             .Include(ul => ul.ClimbLocation)
             .Include(ul => ul.Grade)
-            .Where(ul => ul.UserId == userId)
+            .Where(ul => ul.UserId.Equals(userId))
             .ToList();
     }
 

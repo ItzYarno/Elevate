@@ -1,10 +1,5 @@
-interface GradeResponse {
-  id: number;
-  name: string;
-  color: string;
-}
-
-interface GradeRequest {
+interface Grade {
+  id?: number;
   name: string;
   color: string;
 }

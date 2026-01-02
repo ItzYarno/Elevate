@@ -1,17 +1,11 @@
-import { ProjectResponse } from './Project';
-import { SessionResponse } from './Session';
+import { Project } from './Project';
+import { Session } from './Session';
 
-interface AttemptResponse {
-  id: number;
+interface Attempt {
+  id?: number;
   projectId: number;
   sessionId: number;
   results: string;
-  project: ProjectResponse;
-  session: SessionResponse;
-}
-
-interface AttemptRequest {
-  projectId: number;
-  sessionId: number;
-  results: string;
+  project?: Project;
+  session?: Session;
 }

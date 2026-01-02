@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using Elevate.api.Contracts.Reponses;
 using Elevate.api.Contracts.Requests;
 using Elevate.Domain.Interfaces;
@@ -14,7 +15,7 @@ public class UserLocationController(IUserLocationService userLocationService) : 
     [HttpGet]
     public ActionResult<List<UserLocationResponseContract>> GetUserLocations()
     {
-        var userId = User.FindFirst("sub")?.Value;
+        var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
         if (userId == null) return Forbid();
         return userLocationService.GetUserLocations(userId);
     }
@@ -22,7 +23,7 @@ public class UserLocationController(IUserLocationService userLocationService) : 
     [HttpGet("{id}")]
     public ActionResult<UserLocationResponseContract> GetUserLocation(int id)
     {
-        var userId = User.FindFirst("sub")?.Value;
+        var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
         if (userId == null) return Forbid();
         var result = userLocationService.GetUserLocation(id, userId);
         if (result == null) return NotFound();
@@ -32,7 +33,7 @@ public class UserLocationController(IUserLocationService userLocationService) : 
     [HttpPost]
     public ActionResult<UserLocationResponseContract> CreateUserLocation([FromBody] UserLocationRequestContract request)
     {
-        var userId = User.FindFirst("sub")?.Value;
+        var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
         if (userId == null) return Forbid();
         request.UserId = userId;
         var created = userLocationService.CreateUserLocation(request);
@@ -42,7 +43,7 @@ public class UserLocationController(IUserLocationService userLocationService) : 
     [HttpPut("{id}")]
     public ActionResult<UserLocationResponseContract> UpdateUserLocation(int id, [FromBody] UserLocationRequestContract request)
     {
-        var userId = User.FindFirst("sub")?.Value;
+        var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
         if (userId == null) return Forbid();
         var updated = userLocationService.UpdateUserLocation(id, request, userId);
         return Ok(updated);
@@ -51,7 +52,7 @@ public class UserLocationController(IUserLocationService userLocationService) : 
     [HttpDelete("{id}")]
     public IActionResult DeleteUserLocation(int id)
     {
-        var userId = User.FindFirst("sub")?.Value;
+        var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
         if (userId == null) return Forbid();
         userLocationService.DeleteUserLocation(id, userId);
         return NoContent();

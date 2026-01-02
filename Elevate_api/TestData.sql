@@ -6,6 +6,7 @@ DELETE FROM [Attempt];
 DELETE FROM [Session];
 DELETE FROM [Project];
 DELETE FROM [Route];
+DELETE FROM [UserLocation];
 DELETE FROM [Grade];
 DELETE FROM [ClimbLocation];
 
@@ -26,6 +27,21 @@ INSERT INTO [Grade] (Id, Name, Color) VALUES (3, '5C', 'Blue');
 INSERT INTO [Grade] (Id, Name, Color) VALUES (4, '8A', 'Yellow');
 INSERT INTO [Grade] (Id, Name, Color) VALUES (5, '6C+', 'Purple');
 SET IDENTITY_INSERT [Grade] OFF;
+
+-- User_Locaties data (elke user heeft relaties met ClimbLocations, slechts 1 Main per user)
+SET IDENTITY_INSERT [UserLocation] ON;
+-- User: 0b1669fa-f127-47a1-9437-c4af3c147d3b (eerste user)
+INSERT INTO [UserLocation] (Id, UserId, ClimbLocationId, Main, LastVisited, GradeId) VALUES (1, '0b1669fa-f127-47a1-9437-c4af3c147d3b', 1, 1, '2025-01-15', 1); -- Main location
+INSERT INTO [UserLocation] (Id, UserId, ClimbLocationId, Main, LastVisited, GradeId) VALUES (2, '0b1669fa-f127-47a1-9437-c4af3c147d3b', 2, 0, '2025-01-17', 2);
+INSERT INTO [UserLocation] (Id, UserId, ClimbLocationId, Main, LastVisited, GradeId) VALUES (3, '0b1669fa-f127-47a1-9437-c4af3c147d3b', 4, 0, '2025-01-10', 4);
+
+-- User: fb073faa-068b-4d7d-a0eb-d077bcf96a83 (Alice)
+INSERT INTO [UserLocation] (Id, UserId, ClimbLocationId, Main, LastVisited, GradeId) VALUES (4, 'fb073faa-068b-4d7d-a0eb-d077bcf96a83', 3, 1, '2025-01-16', 3); -- Main location
+INSERT INTO [UserLocation] (Id, UserId, ClimbLocationId, Main, LastVisited, GradeId) VALUES (5, 'fb073faa-068b-4d7d-a0eb-d077bcf96a83', 4, 0, '2025-01-18', 4);
+INSERT INTO [UserLocation] (Id, UserId, ClimbLocationId, Main, LastVisited, GradeId) VALUES (6, 'fb073faa-068b-4d7d-a0eb-d077bcf96a83', 1, 0, '2025-03-02', 1);
+INSERT INTO [UserLocation] (Id, UserId, ClimbLocationId, Main, LastVisited, GradeId) VALUES (7, 'fb073faa-068b-4d7d-a0eb-d077bcf96a83', 2, 0, '2025-03-06', 2);
+INSERT INTO [UserLocation] (Id, UserId, ClimbLocationId, Main, LastVisited, GradeId) VALUES (8, 'fb073faa-068b-4d7d-a0eb-d077bcf96a83', 5, 0, '2025-02-13', 5);
+SET IDENTITY_INSERT [UserLocation] OFF;
 
 SET IDENTITY_INSERT [Route] ON;
 -- Extra routes voor Charlie
@@ -48,37 +64,37 @@ INSERT INTO [Project] (Id, DateStarted, DateFinished, UserId, RouteId) VALUES (1
 INSERT INTO [Project] (Id, DateStarted, DateFinished, UserId, RouteId) VALUES (2, '2025-01-12', NULL, '0b1669fa-f127-47a1-9437-c4af3c147d3b', 6);
 INSERT INTO [Project] (Id, DateStarted, DateFinished, UserId, RouteId) VALUES (3, '2025-01-14', '2025-01-20', '0b1669fa-f127-47a1-9437-c4af3c147d3b', 2);
 -- Alice's projects
-INSERT INTO [Project] (Id, DateStarted, DateFinished, UserId, RouteId) VALUES (4, '2025-01-11', NULL, 'fb073faa-068b-4d7d-a0eb-d077bcf968a3', 3);
-INSERT INTO [Project] (Id, DateStarted, DateFinished, UserId, RouteId) VALUES (5, '2025-01-13', NULL, 'fb073faa-068b-4d7d-a0eb-d077bcf968a3', 7);
-INSERT INTO [Project] (Id, DateStarted, DateFinished, UserId, RouteId) VALUES (6, '2025-01-15', '2025-01-22', 'fb073faa-068b-4d7d-a0eb-d077bcf968a3', 4);
+INSERT INTO [Project] (Id, DateStarted, DateFinished, UserId, RouteId) VALUES (4, '2025-01-11', NULL, 'fb073faa-068b-4d7d-a0eb-d077bcf96a83', 3);
+INSERT INTO [Project] (Id, DateStarted, DateFinished, UserId, RouteId) VALUES (5, '2025-01-13', NULL, 'fb073faa-068b-4d7d-a0eb-d077bcf96a83', 7);
+INSERT INTO [Project] (Id, DateStarted, DateFinished, UserId, RouteId) VALUES (6, '2025-01-15', '2025-01-22', 'fb073faa-068b-4d7d-a0eb-d077bcf96a83', 4);
 
 -- Meer projecten voor Alice
 SET IDENTITY_INSERT [Project] ON;
-INSERT INTO [Project] (Id, DateStarted, DateFinished, UserId, RouteId) VALUES (12, '2025-03-01', NULL, 'fb073faa-068b-4d7d-a0eb-d077bcf968a3', 1);
-INSERT INTO [Project] (Id, DateStarted, DateFinished, UserId, RouteId) VALUES (13, '2025-03-05', '2025-03-10', 'fb073faa-068b-4d7d-a0eb-d077bcf968a3', 2);
-INSERT INTO [Project] (Id, DateStarted, DateFinished, UserId, RouteId) VALUES (14, '2025-03-12', NULL, 'fb073faa-068b-4d7d-a0eb-d077bcf968a3', 3);
-INSERT INTO [Project] (Id, DateStarted, DateFinished, UserId, RouteId) VALUES (15, '2025-03-15', NULL, 'fb073faa-068b-4d7d-a0eb-d077bcf968a3', 4);
-INSERT INTO [Project] (Id, DateStarted, DateFinished, UserId, RouteId) VALUES (9, '2025-02-01', NULL, 'fb073faa-068b-4d7d-a0eb-d077bcf968a3', 8);
-INSERT INTO [Project] (Id, DateStarted, DateFinished, UserId, RouteId) VALUES (10, '2025-02-05', '2025-02-10', 'fb073faa-068b-4d7d-a0eb-d077bcf968a3', 9);
-INSERT INTO [Project] (Id, DateStarted, DateFinished, UserId, RouteId) VALUES (11, '2025-02-12', NULL, 'fb073faa-068b-4d7d-a0eb-d077bcf968a3', 10);
+INSERT INTO [Project] (Id, DateStarted, DateFinished, UserId, RouteId) VALUES (12, '2025-03-01', NULL, 'fb073faa-068b-4d7d-a0eb-d077bcf96a83', 1);
+INSERT INTO [Project] (Id, DateStarted, DateFinished, UserId, RouteId) VALUES (13, '2025-03-05', '2025-03-10', 'fb073faa-068b-4d7d-a0eb-d077bcf96a83', 2);
+INSERT INTO [Project] (Id, DateStarted, DateFinished, UserId, RouteId) VALUES (14, '2025-03-12', NULL, 'fb073faa-068b-4d7d-a0eb-d077bcf96a83', 3);
+INSERT INTO [Project] (Id, DateStarted, DateFinished, UserId, RouteId) VALUES (15, '2025-03-15', NULL, 'fb073faa-068b-4d7d-a0eb-d077bcf96a83', 4);
+INSERT INTO [Project] (Id, DateStarted, DateFinished, UserId, RouteId) VALUES (9, '2025-02-01', NULL, 'fb073faa-068b-4d7d-a0eb-d077bcf96a83', 8);
+INSERT INTO [Project] (Id, DateStarted, DateFinished, UserId, RouteId) VALUES (10, '2025-02-05', '2025-02-10', 'fb073faa-068b-4d7d-a0eb-d077bcf96a83', 9);
+INSERT INTO [Project] (Id, DateStarted, DateFinished, UserId, RouteId) VALUES (11, '2025-02-12', NULL, 'fb073faa-068b-4d7d-a0eb-d077bcf96a83', 10);
 SET IDENTITY_INSERT [Project] OFF;
 
 SET IDENTITY_INSERT [Session] ON;
 INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (1, '2025-01-15 10:00', '2025-01-15 12:00', '0b1669fa-f127-47a1-9437-c4af3c147d3b', 1);
 INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (2, '2025-01-17 14:00', '2025-01-17 16:00', '0b1669fa-f127-47a1-9437-c4af3c147d3b', 2);
 -- Alice's sessions
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (3, '2025-01-16 14:00', '2025-01-16 16:00', 'fb073faa-068b-4d7d-a0eb-d077bcf968a3', 3);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (4, '2025-01-18 15:00', '2025-01-18 17:00', 'fb073faa-068b-4d7d-a0eb-d077bcf968a3', 4);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (3, '2025-01-16 14:00', '2025-01-16 16:00', 'fb073faa-068b-4d7d-a0eb-d077bcf96a83', 3);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (4, '2025-01-18 15:00', '2025-01-18 17:00', 'fb073faa-068b-4d7d-a0eb-d077bcf96a83', 4);
 
 -- Meer sessies voor Alice
 SET IDENTITY_INSERT [Session] ON;
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (10, '2025-03-02 10:00', '2025-03-02 12:00', 'fb073faa-068b-4d7d-a0eb-d077bcf968a3', 1);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (11, '2025-03-06 14:00', '2025-03-06 16:00', 'fb073faa-068b-4d7d-a0eb-d077bcf968a3', 2);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (12, '2025-03-13 15:00', '2025-03-13 17:00', 'fb073faa-068b-4d7d-a0eb-d077bcf968a3', 3);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (13, '2025-03-16 15:00', '2025-03-16 17:00', 'fb073faa-068b-4d7d-a0eb-d077bcf968a3', 4);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (7, '2025-02-02 10:00', '2025-02-02 12:00', 'fb073faa-068b-4d7d-a0eb-d077bcf968a3', 3);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (8, '2025-02-06 14:00', '2025-02-06 16:00', 'fb073faa-068b-4d7d-a0eb-d077bcf968a3', 4);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (9, '2025-02-13 15:00', '2025-02-13 17:00', 'fb073faa-068b-4d7d-a0eb-d077bcf968a3', 5);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (10, '2025-03-02 10:00', '2025-03-02 12:00', 'fb073faa-068b-4d7d-a0eb-d077bcf96a83', 1);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (11, '2025-03-06 14:00', '2025-03-06 16:00', 'fb073faa-068b-4d7d-a0eb-d077bcf96a83', 2);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (12, '2025-03-13 15:00', '2025-03-13 17:00', 'fb073faa-068b-4d7d-a0eb-d077bcf96a83', 3);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (13, '2025-03-16 15:00', '2025-03-16 17:00', 'fb073faa-068b-4d7d-a0eb-d077bcf96a83', 4);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (7, '2025-02-02 10:00', '2025-02-02 12:00', 'fb073faa-068b-4d7d-a0eb-d077bcf96a83', 3);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (8, '2025-02-06 14:00', '2025-02-06 16:00', 'fb073faa-068b-4d7d-a0eb-d077bcf96a83', 4);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (9, '2025-02-13 15:00', '2025-02-13 17:00', 'fb073faa-068b-4d7d-a0eb-d077bcf96a83', 5);
 SET IDENTITY_INSERT [Session] OFF;
 
 SET IDENTITY_INSERT [Attempt] ON;

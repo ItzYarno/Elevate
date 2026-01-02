@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using Elevate.api.Contracts.Reponses;
 using Elevate.api.Contracts.Requests;
 using Elevate.Domain.Interfaces;
@@ -11,7 +12,7 @@ namespace Elevate.Api.Controllers
     [ApiController]
     public class SessionController(ISessionService sessionService) : ControllerBase
     {
-        private string? GetUserId() => User.FindFirst("sub")?.Value;
+        private string? GetUserId() => User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
         [HttpGet("{sessionId}")]
         public ActionResult<SessionResponseContract> GetSession([FromRoute] int sessionId)
         {
