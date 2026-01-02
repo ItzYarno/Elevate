@@ -10,6 +10,7 @@ const Projects = () => {
     const [locations, setLocations] = useState<UserLocation[]>([]);
     const [loadingLocation, setLoadingLocation] = useState(true);
     const [errorLocation, setErrorLocation] = useState<string | null>(null);
+    const [activeLocation, setActiveLocation] = useState<UserLocation>();
 
     useEffect(() => {
         // Only fetch if authenticated
@@ -31,12 +32,14 @@ const Projects = () => {
                     }
                 );
 
-                console.log('Received data:', response.data);
-                console.log('User ID:', user.profile.sub);
-                console.log('User Name:', user.profile.name || user.profile.email);
-
                 setLocations(response.data);
                 setErrorLocation(null);
+
+                // Set the active location to the one with main == true
+                const mainLocation = response.data.find(l => l.main === true);
+                if (mainLocation) {
+                    setActiveLocation(mainLocation);
+                }
             } catch (err) {
                 console.error('Error fetching locations:', err);
                 if (axios.isAxiosError(err)) {
@@ -58,10 +61,6 @@ const Projects = () => {
         fetchLocations();
     }, [isAuthenticated, user]);
 
-    const HandleLocationChange = () => {
-
-    }
-
     if (!isAuthenticated) {
         return (
             <div className="p-6 h-full flex items-center justify-center">
@@ -77,11 +76,6 @@ const Projects = () => {
         <div className="p-6 h-full">
             <div className="mb-6">
                 <h1 className="text-2xl text-white font-bold mb-2">Mijn projects</h1>
-                {user && (
-                    <p className="text-gray-300 text-sm">
-                        Ingelogd als: {user.profile.name || user.profile.email || user.profile.sub}
-                    </p>
-                )}
             </div>
 
             <div className=''>
@@ -108,7 +102,7 @@ const Projects = () => {
 
                     {!loadingLocation && !errorLocation && locations.map((location) => (
                         <div key={location.id} className="text-white mb-2">
-                            <LocationBox location={location} onClick={HandleLocationChange} isActive={location.main} />
+                            <LocationBox location={location} onClick={() => setActiveLocation(location)} isActive={location == activeLocation} />
                         </div>
                     ))}
                 </div>

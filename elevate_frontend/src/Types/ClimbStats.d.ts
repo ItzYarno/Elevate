@@ -1,6 +1,5 @@
 interface ClimbStats {
-  currentLevel: string;
-  routesCompleted: number;
+  climbLevel: string;
+  completedProjects: number;
   activeProjects: number;
-  levelProgress: string;
 }
