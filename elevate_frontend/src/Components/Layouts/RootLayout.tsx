@@ -3,7 +3,7 @@ import Navbar from "../Navigation/Navbar"
 
 export default function RootLayout() {
   return (
-    <div className="min-h-screen w-full flex">
+    <div className="h-screen w-full flex overflow-hidden">
       {/* Sidebar */}
       <Navbar />
       {/* Main content */}
