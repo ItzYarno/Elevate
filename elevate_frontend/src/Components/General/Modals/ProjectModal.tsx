@@ -1,0 +1,148 @@
+import { type Dispatch, type SetStateAction, useState, useEffect } from 'react'
+import Modal from './Modal';
+import axios from 'axios';
+import { useAuth } from 'react-oidc-context';
+
+const API_BASE_URL = 'http://localhost:5044';
+
+interface ProjectModalProps {
+    project: Project;
+    isOpen: boolean;
+    setIsOpen: Dispatch<SetStateAction<boolean>>;
+}
+
+const ProjectModal = ({ project, setIsOpen, isOpen }: ProjectModalProps) => {
+    const { user } = useAuth();
+    const [attempts, setAttempts] = useState<Attempt[]>([]);
+    const [loading, setLoading] = useState(false);
+    const [newAttemptResult, setNewAttemptResult] = useState<string>('');
+    const [sessionId, setSessionId] = useState<number>(1); // Default session, should be dynamic
+    const [submitting, setSubmitting] = useState(false);
+
+    useEffect(() => {
+        if (isOpen && project.id) {
+            fetchAttempts();
+        }
+    }, [isOpen, project.id]);
+
+    const fetchAttempts = async () => {
+        if (!user?.access_token || !project.id) return;
+        
+        setLoading(true);
+        try {
+            const response = await axios.get<Attempt[]>(
+                `${API_BASE_URL}/attempt`,
+                {
+                    headers: {
+                        'Authorization': `Bearer ${user.access_token}`,
+                        'Content-Type': 'application/json',
+                    }
+                }
+            );
+            // Filter attempts for this project
+            const projectAttempts = response.data.filter(a => a.projectId === project.id);
+            setAttempts(projectAttempts);
+        } catch (err) {
+            console.error('Error fetching attempts:', err);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const handleAddAttempt = async () => {
+        if (!user?.access_token || !project.id || !newAttemptResult.trim()) return;
+
+        setSubmitting(true);
+        try {
+            const response = await axios.post<Attempt>(
+                `${API_BASE_URL}/attempt`,
+                {
+                    projectId: project.id,
+                    sessionId: sessionId,
+                    results: newAttemptResult
+                },
+                {
+                    headers: {
+                        'Authorization': `Bearer ${user.access_token}`,
+                        'Content-Type': 'application/json',
+                    }
+                }
+            );
+            
+            setAttempts([...attempts, response.data]);
+            setNewAttemptResult('');
+        } catch (err) {
+            console.error('Error adding attempt:', err);
+            alert('Fout bij toevoegen van poging');
+        } finally {
+            setSubmitting(false);
+        }
+    };
+
+    return (
+        <Modal
+            isOpen={isOpen}
+            onClose={() => setIsOpen(false)}
+            title='Project bewerken'
+            size='lg'>
+            <div className="space-y-6">
+                {/* Project info */}
+                <div>
+                    <p className="text-white font-semibold text-lg">{project.route?.name}</p>
+                    <p className="text-secondary-foreground text-sm mt-1">{project.route?.grade?.name}</p>
+                    <p className="text-secondary-foreground text-sm">{project.route?.climbLocation?.name}</p>
+                </div>
+
+                {/* Attempts list */}
+                <div>
+                    <h3 className="text-white font-semibold mb-3">Pogingen ({attempts.length})</h3>
+                    {loading ? (
+                        <p className="text-secondary-foreground">Laden...</p>
+                    ) : attempts.length === 0 ? (
+                        <p className="text-secondary-foreground text-sm">Nog geen pogingen</p>
+                    ) : (
+                        <div className="space-y-2 max-h-48 overflow-y-auto">
+                            {attempts.map((attempt, index) => (
+                                <div key={attempt.id} className="bg-tertiary-background p-3 rounded-lg">
+                                    <div className="flex justify-between items-start">
+                                        <span className="text-white text-sm">Poging {index + 1}</span>
+                                        <span className="text-secondary-foreground text-xs">
+                                            {attempt.session?.startSession ? new Date(attempt.session.startSession).toLocaleDateString() : ''}
+                                        </span>
+                                    </div>
+                                    <p className="text-secondary-foreground text-sm mt-1">{attempt.results}</p>
+                                </div>
+                            ))}
+                        </div>
+                    )}
+                </div>
+
+                {/* Add new attempt */}
+                <div className="border-t border-tertiary-foreground pt-4">
+                    <h3 className="text-white font-semibold mb-3">Nieuwe poging toevoegen</h3>
+                    <div className="space-y-3">
+                        <div>
+                            <label className="text-secondary-foreground text-sm block mb-1">Resultaat</label>
+                            <input
+                                type="text"
+                                value={newAttemptResult}
+                                onChange={(e) => setNewAttemptResult(e.target.value)}
+                                placeholder="bijv. Gevallen op move 5, bijna top..."
+                                className="w-full bg-tertiary-background text-white px-3 py-2 rounded-lg border border-tertiary-foreground focus:border-secondary-foreground focus:outline-none"
+                            />
+                        </div>
+                        <button
+                            onClick={handleAddAttempt}
+                            disabled={submitting || !newAttemptResult.trim()}
+                            className="w-full bg-icon-brown hover:bg-active-icon-brown disabled:bg-tertiary-foreground text-background font-semibold py-2 px-4 rounded-lg transition-colors disabled:cursor-not-allowed"
+                        >
+                            {submitting ? 'Toevoegen...' : 'Poging toevoegen'}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </Modal>
+    )
+}
+
+export default ProjectModal

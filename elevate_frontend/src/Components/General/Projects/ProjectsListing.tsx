@@ -1,4 +1,6 @@
-import ProjectsBox from './ActiveProjectsBox';
+import { useState } from 'react';
+import ProjectModal from '../Modals/ProjectModal';
+import ProjectsBox from './ProjectsBox';
 
 interface ProjectsListingProps {
     projects: Project[];
@@ -6,6 +8,13 @@ interface ProjectsListingProps {
 }
 
 const ProjectsListing = ({ projects, location }: ProjectsListingProps) => {
+    const [isProductModalOpen, setIsProductModalOpen] = useState<boolean>(false);
+    const [project, setProduct] = useState<Project>();
+
+    const OpenProjectModal = (project: Project) => {
+        setProduct(project);
+        setIsProductModalOpen(true);
+    };
     const activeProjects = projects.filter(project => !project.dateFinished).filter(project => project.route?.climbLocation?.id === location.id);
     const completedProjects = projects.filter(project => project.dateFinished).filter(project => project.route?.climbLocation?.id === location.id);
 
@@ -17,7 +26,7 @@ const ProjectsListing = ({ projects, location }: ProjectsListingProps) => {
                     <ProjectsBox
                         key={project.id}
                         project={project}
-                        onClick={() => console.log('Project clicked:', project)}
+                        onClick={() => OpenProjectModal(project)}
                     />
                 ))}
             </div>
@@ -27,10 +36,13 @@ const ProjectsListing = ({ projects, location }: ProjectsListingProps) => {
                     <ProjectsBox
                         key={project.id}
                         project={project}
-                        onClick={() => console.log('Project clicked:', project)}
+                        onClick={() => OpenProjectModal(project)}
                     />
                 ))}
             </div>
+
+            {project && <ProjectModal isOpen={isProductModalOpen} setIsOpen={setIsProductModalOpen} project={project} />}
+
         </div>
     )
 }
