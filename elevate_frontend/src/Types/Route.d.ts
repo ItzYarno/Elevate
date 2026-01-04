@@ -1,6 +1,3 @@
-import { Grade } from './Grade';
-import { ClimbLocation } from './ClimbLocation';
-
 interface Route {
   id?: number;
   gradeId?: number;

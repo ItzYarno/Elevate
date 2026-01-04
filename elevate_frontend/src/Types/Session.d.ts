@@ -1,6 +1,3 @@
-import { User } from './User';
-import { ClimbLocation } from './ClimbLocation';
-
 interface Session {
   id?: number;
   startSession?: string;

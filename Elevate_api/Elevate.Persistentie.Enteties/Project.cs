@@ -1,4 +1,5 @@
 using System;
+using Elevate.Domain.Model;
 
 namespace Elevate.Persistentie.Entities;
 
@@ -9,6 +10,8 @@ public class Project
     public DateTime DateStarted { get; set; }
 
     public DateTime? DateFinished { get; set; }
+
+    public Results Results { get; set; }
 
     public required string UserId { get; set; }
 

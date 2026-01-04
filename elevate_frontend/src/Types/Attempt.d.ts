@@ -1,6 +1,3 @@
-import { Project } from './Project';
-import { Session } from './Session';
-
 interface Attempt {
   id?: number;
   projectId: number;
