@@ -1,12 +1,48 @@
+import { useState, useEffect } from 'react';
+import axios from 'axios';
+import { useAuth } from 'react-oidc-context';
+
+const API_BASE_URL = 'http://localhost:5044';
+
 interface ActiveProjectBoxProps {
     project: Project;
     onClick: () => void;
 }
 
 const ProjectsBox = ({onClick, project} : ActiveProjectBoxProps) => {
+  const { user } = useAuth();
+  const [tryCount, setTryCount] = useState<number>(0);
+  const [loading, setLoading] = useState<boolean>(false);
   const gradeColor = project.route?.grade?.color || '#22c55e';
-  
-  const tryCount = project.route?.name ? 16 : 0;
+
+  useEffect(() => {
+    if (project.id) {
+      fetchAttempts();
+    }
+  }, [project.id]);
+
+  const fetchAttempts = async () => {
+    if (!user?.access_token || !project.id) return;
+    
+    setLoading(true);
+    try {
+      const response = await axios.get<Attempt[]>(
+        `${API_BASE_URL}/attempt/project/${project.id}`,
+        {
+          headers: {
+            'Authorization': `Bearer ${user.access_token}`,
+            'Content-Type': 'application/json',
+          }
+        }
+      );
+      setTryCount(response.data.length);
+    } catch (err) {
+      console.error('Error fetching attempts:', err);
+      setTryCount(0);
+    } finally {
+      setLoading(false);
+    }
+  };
   
   return (
     <div 
@@ -24,7 +60,7 @@ const ProjectsBox = ({onClick, project} : ActiveProjectBoxProps) => {
           <span className='text-gray-400 text-sm'>{project.route?.grade?.name}</span>
         </div>
         <p className='text-gray-400 text-sm'>
-          {project.route?.climbLocation?.name || 'Slab'} - {tryCount} try's
+          {project.route?.climbLocation?.name || 'Slab'} - {loading ? 'Loading...' : `${tryCount} try's`}
         </p>
       </div>
     </div>
