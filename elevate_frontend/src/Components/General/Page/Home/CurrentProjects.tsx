@@ -52,9 +52,9 @@ export default function CurrentProjects() {
         <h3 className="text-white text-2xl font-bold flex items-center gap-2">
           Waar je nu aan werkt
         </h3>
-        <button className="text-secondary-foreground text-sm hover:text-white">
+        {/* <button className="text-secondary-foreground text-sm hover:text-white">
           Bekijk alles →
-        </button>
+        </button> */}
       </div>
 
       <div className="space-y-2">

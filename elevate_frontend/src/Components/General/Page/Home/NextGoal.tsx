@@ -34,15 +34,6 @@ export default function NextGoal() {
           />
         </div>
       </div>
-
-      {/* Bleau card */}
-      <div className="bg-secondary-background rounded-lg p-6">
-        <div className="flex items-center gap-2 mb-2">
-          <h3 className="text-white text-lg font-bold">Bleau</h3>
-          <span className="text-secondary-foreground">- 6C</span>
-        </div>
-        <p className="text-secondary-foreground text-sm">Overhang - explosief</p>
-      </div>
     </div>
   );
 }
