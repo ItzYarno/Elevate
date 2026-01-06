@@ -4,7 +4,6 @@ import image25 from "../../assets/Frame 24.svg"
 import naamloos from "../../assets/Naaamloos 1.svg"
 import naamloos2 from "../../assets/Naamlooss 2.svg"
 
-
 import { Navitem } from "./Navitem"
 
 const Navbar = () => {

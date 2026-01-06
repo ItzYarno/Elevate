@@ -4,12 +4,11 @@ import { useAuth } from "react-oidc-context";
 import LoadingView from "../../../Layouts/Feedbacks/LoadingView";
 import ErrorView from "../../../Layouts/Feedbacks/ErrorView";
 import NoItemsView from "../../../Layouts/Feedbacks/NoItemsView";
-import RecentProject from "./RecentProject";
+import RecentProjectBox from "./RecentProjectBox";
+
+const API_BASE_URL = 'http://localhost:5044';
 
 export default function CurrentProjects() {
-
-  const API_BASE_URL = 'http://localhost:5044';
-
   const { user } = useAuth();
   const [recentprojects, setRecentProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
@@ -50,7 +49,7 @@ export default function CurrentProjects() {
   return (
     <div className="bg-secondary-background rounded-lg p-6">
       <div className="flex items-center justify-between mb-6">
-        <h3 className="text-white text-xl font-bold flex items-center gap-2">
+        <h3 className="text-white text-2xl font-bold flex items-center gap-2">
           Waar je nu aan werkt
         </h3>
         <button className="text-secondary-foreground text-sm hover:text-white">
@@ -68,7 +67,7 @@ export default function CurrentProjects() {
             <NoItemsView message="Geen recente projecten gevonden." />
           ) : (
             recentprojects.map((project) => (
-              <RecentProject project={project}/>
+              <RecentProjectBox project={project} />
             ))
           )
         )}
