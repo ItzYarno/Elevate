@@ -1,4 +1,52 @@
+import axios from "axios";
+import { useEffect, useState } from "react";
+import { useAuth } from "react-oidc-context";
+import LoadingView from "../../../Layouts/Feedbacks/LoadingView";
+import ErrorView from "../../../Layouts/Feedbacks/ErrorView";
+import NoItemsView from "../../../Layouts/Feedbacks/NoItemsView";
+import RecentProject from "./RecentProject";
+
 export default function CurrentProjects() {
+
+  const API_BASE_URL = 'http://localhost:5044';
+
+  const { user } = useAuth();
+  const [recentprojects, setRecentProjects] = useState<Project[]>([]);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetchRecentProjects();
+  }, []);
+
+  const fetchRecentProjects = async () => {
+    if (!user?.access_token) return;
+
+    setLoading(true);
+    try {
+      const response = await axios.get<Project[]>(
+        `${API_BASE_URL}/project/user/recent`,
+        {
+          headers: {
+            'Authorization': `Bearer ${user.access_token}`,
+            'Content-Type': 'application/json',
+          }
+        }
+      );
+      setRecentProjects(response.data);
+      setError(null);
+    } catch (err) {
+      console.error('Error fetching recent projects:', err);
+      if (axios.isAxiosError(err)) {
+        setError(err.response?.data?.message || err.message);
+      } else {
+        setError(err instanceof Error ? err.message : 'An error occurred');
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="bg-secondary-background rounded-lg p-6">
       <div className="flex items-center justify-between mb-6">
@@ -10,32 +58,22 @@ export default function CurrentProjects() {
         </button>
       </div>
 
-      <div className="space-y-4">
-        {/* Project item */}
-        <div className="flex items-center gap-4">
-          
-          <div className="flex-1">
-            <div className="flex items-center gap-2 mb-1">
-              <span className="text-white font-bold">Copper Canyon</span>
-              <span className="text-secondary-foreground">- 6B+</span>
-            </div>
-            
-            <p className="text-xs text-secondary-foreground mb-2">
-              Slab - technisch - balans
-            </p>
-            
-            {/* Progress bar */}
-            <div className="relative w-full h-2 bg-tertiary-background rounded-full overflow-hidden">
-              <div 
-                className="absolute left-0 top-0 h-full bg-low-green rounded-full"
-                style={{ width: '60%' }}
-              />
-            </div>
-          </div>
-          
-          <span className="text-white font-bold text-lg">60%</span>
-        </div>
+      <div className="space-y-2">
+        {loading ? (
+          <LoadingView message="Loading recent projects..." />
+        ) : error ? (
+          <ErrorView message={error} />
+        ) : (
+          recentprojects.length === 0 ? (
+            <NoItemsView message="Geen recente projecten gevonden." />
+          ) : (
+            recentprojects.map((project) => (
+              <RecentProject project={project}/>
+            ))
+          )
+        )}
       </div>
     </div>
   );
 }
+

@@ -3,6 +3,9 @@ import axios from 'axios';
 import { useAuth } from 'react-oidc-context';
 import LocationBox from '../Components/General/Projects/LocationBox';
 import ProjectsListing from '../Components/General/Projects/ProjectsListing';
+import LoadingView from '../Components/Layouts/Feedbacks/LoadingView';
+import ErrorView from '../Components/Layouts/Feedbacks/ErrorView';
+import NoItemsView from '../Components/Layouts/Feedbacks/NoItemsView';
 
 const API_BASE_URL = 'http://localhost:5044';
 
@@ -118,58 +121,34 @@ const Projects = () => {
             <div className='m-4'>
                 <p className="text-2xl text-white font-bold mb-6">Mijn zallen</p>
                 <div className='flex flex-row gap-2'>
-                    {loadingLocation && (
-                        <div className="text-white flex items-center gap-2">
-                            <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
-                            Loading locations...
-                        </div>
+                    {loadingLocation ? (
+                        <LoadingView message="Loading locations..." />
+                    ) : errorLocation ? (
+                        <ErrorView message={errorLocation} />
+                    ) : (
+                        locations.length === 0 ? (
+                            <NoItemsView message="Geen locaties gevonden. Voeg je eerste climbing locatie toe!" />
+                        ) : (
+                            locations.map((location) => (
+                                <div key={location.id} className="text-white mb-2">
+                                    <LocationBox location={location} onClick={() => setActiveLocation(location)} isActive={location == activeLocation} />
+                                </div>
+                            ))
+                        )
                     )}
-
-                    {errorLocation && (
-                        <div className="bg-red-500/20 border border-red-500 text-red-200 p-4 rounded-lg">
-                            <strong>Error:</strong> {errorLocation}
-                        </div>
-                    )}
-
-                    {!loadingLocation && !errorLocation && locations.length === 0 && (
-                        <div className="text-gray-300">
-                            Geen locaties gevonden. Voeg je eerste climbing locatie toe!
-                        </div>
-                    )}
-
-                    {!loadingLocation && !errorLocation && locations.map((location) => (
-                        <div key={location.id} className="text-white mb-2">
-                            <LocationBox location={location} onClick={() => setActiveLocation(location)} isActive={location == activeLocation} />
-                        </div>
-                    ))}
                 </div>
                 <div className='mt-10'>
-                    {loadingProject && (
-                        <div className="text-white flex items-center gap-2">
-                            <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
-                            Loading projects...
-                        </div>
-                    )}
-
-                    {errorProjects && (
-                        <div className="bg-red-500/20 border border-red-500 text-red-200 p-4 rounded-lg">
-                            <strong>Error:</strong> {errorProjects}
-                        </div>
-                    )}
-
-                    {!loadingProject && !errorProjects && projects.length === 0 && (
-                        <div className="text-gray-300">
-                            Geen projecten gevonden.
-                        </div>
-                    )}
-
-                    {!loadingProject && !errorProjects && projects.length > 0  && activeLocation && activeLocation.climbLocation && (
-                        <div>
+                    {loadingProject ? (
+                        <LoadingView message="Loading projects..." />
+                    ) : errorProjects ? (
+                        <ErrorView message={errorProjects} />
+                    ) : (
+                        projects.length === 0 ? (
+                            <NoItemsView message="Geen projecten gevonden." />
+                        ) : activeLocation && activeLocation.climbLocation ? (
                             <ProjectsListing projects={projects} location={activeLocation.climbLocation}/>
-                        </div>
+                        ) : null
                     )}
-
-
                 </div>
             </div>
         </div >
