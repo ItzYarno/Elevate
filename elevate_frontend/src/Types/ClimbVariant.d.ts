@@ -1,5 +1,5 @@
 enum ClimbVariant {
-  Bouldering = 'Bouldering',
-  LeadClimbing = 'LeadClimbing',
-  RopeClimbing = 'RopeClimbing'
+  Bouldering = 0,
+  LeadClimbing = 1,
+  RopeClimbing = 2
 }

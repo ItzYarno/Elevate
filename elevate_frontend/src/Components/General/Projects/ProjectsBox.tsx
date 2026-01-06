@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useAuth } from 'react-oidc-context';
+import { getAngelTypeIcon } from '../../../utils/enumHelpers';
 
 const API_BASE_URL = 'http://localhost:5044';
 
@@ -56,6 +57,7 @@ const ProjectsBox = ({onClick, project} : ActiveProjectBoxProps) => {
       
       <div className='flex-1'>
         <div className='flex items-center gap-2 mb-1'>
+          <span className='text-xl'>{getAngelTypeIcon(project.route?.angelType)}</span>
           <h3 className='text-white font-semibold text-lg'>{project.route?.name}</h3>
           <span className='text-gray-400 text-sm'>{project.route?.grade?.name}</span>
         </div>
