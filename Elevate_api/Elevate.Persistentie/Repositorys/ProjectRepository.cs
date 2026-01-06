@@ -20,16 +20,6 @@ public class ProjectRepository(ElevateContext dbContext) : IProjectRepository
             .First(p => p.Id == project.Id);
     }
 
-    public List<Project> GetAllProjects()
-    {
-        return dbContext.Project
-            .Include(p => p.Route)
-                .ThenInclude(r => r.Grade)
-            .Include(p => p.Route)
-                .ThenInclude(r => r.ClimbLocation)
-            .ToList();
-    }
-
     public Project? GetProject(int id)
     {
         return dbContext.Project
@@ -40,24 +30,38 @@ public class ProjectRepository(ElevateContext dbContext) : IProjectRepository
             .FirstOrDefault(p => p.Id == id);
     }
 
-    public List<Project> GetProjectsByUserId(int userId)
+    public List<Project> GetProjectsByUserId(string userId)
     {
         return dbContext.Project
             .Include(p => p.Route)
                 .ThenInclude(r => r.Grade)
             .Include(p => p.Route)
                 .ThenInclude(r => r.ClimbLocation)
+            .Where(p => p.UserId == userId)
             .ToList();
     }
 
-    public List<Project> GetProjectsByRouteId(int routeId)
+    public List<Project> GetProjectsByRouteId(int routeId, string userId)
     {
         return dbContext.Project
             .Include(p => p.Route)
                 .ThenInclude(r => r.Grade)
             .Include(p => p.Route)
                 .ThenInclude(r => r.ClimbLocation)
-            .Where(p => p.RouteId == routeId)
+            .Where(p => p.RouteId == routeId && p.UserId == userId)
+            .ToList();
+    }
+
+    public List<Project> GetRecentProjects(string userId, int count)
+    {
+        return dbContext.Project
+            .Include(p => p.Route)
+                .ThenInclude(r => r.Grade)
+            .Include(p => p.Route)
+                .ThenInclude(r => r.ClimbLocation)
+            .Where(p => p.UserId == userId)
+            .OrderByDescending(p => p.DateFinished ?? p.DateStarted)
+            .Take(count)
             .ToList();
     }
 

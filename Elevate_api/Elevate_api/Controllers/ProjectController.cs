@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Elevate.Api.Controllers
 {
-    [Authorize] // Ensures all endpoints in this controller require authentication
+    [Authorize]
     [Route("project")]
     [ApiController]
     public class ProjectController(IProjectService projectService) : ControllerBase
@@ -25,21 +25,20 @@ namespace Elevate.Api.Controllers
 
 
         [HttpGet]
-        public ActionResult<List<ProjectResponseContract>> GetAllProjects()
+        public ActionResult<List<ProjectResponseContract>> GetAllUserProjects()
         {
             var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (userId == null) return Forbid();
-            var projects = projectService.GetAllProjects(userId);
+            var projects = projectService.GetProjectsByUserId(userId);
             return Ok(projects);
         }
 
-
-        [HttpGet("user/me")]
-        public ActionResult<List<ProjectResponseContract>> GetProjectsByUserId()
+        [HttpGet("user/recent")]
+        public ActionResult<List<ProjectResponseContract>> GetRecentProjects()
         {
             var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (userId == null) return Forbid();
-            var projects = projectService.GetProjectsByUserId(int.Parse(userId));
+            var projects = projectService.GetRecentProjects(userId, 3);
             return Ok(projects);
         }
 
@@ -52,7 +51,6 @@ namespace Elevate.Api.Controllers
             var projects = projectService.GetProjectsByRouteId(routeId, userId);
             return Ok(projects);
         }
-
 
         [HttpPost]
         public ActionResult<ProjectResponseContract> CreateProject([FromBody] ProjectRequestContract projectRequest)
@@ -79,6 +77,7 @@ namespace Elevate.Api.Controllers
                 return NotFound();
             }
         }
+
 
 
         [HttpDelete("{projectId}")]

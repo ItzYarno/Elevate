@@ -22,14 +22,6 @@ public class ProjectService(IProjectRepository projectRepository) : IProjectServ
         return createdProject.AsModel().AsResponseC();
     }
 
-    public List<ProjectResponseContract> GetAllProjects(string userId)
-    {
-        return projectRepository.GetAllProjects()
-            .Where(p => p.UserId == userId)
-            .Select(p => p.AsModel().AsResponseC())
-            .ToList();
-    }
-
     public ProjectResponseContract? GetProject(int id, string userId)
     {
         var project = projectRepository.GetProject(id);
@@ -38,7 +30,7 @@ public class ProjectService(IProjectRepository projectRepository) : IProjectServ
         return project.AsModel().AsResponseC();
     }
 
-    public List<ProjectResponseContract> GetProjectsByUserId(int userId)
+    public List<ProjectResponseContract> GetProjectsByUserId(string userId)
     {
         return projectRepository.GetProjectsByUserId(userId)
             .Select(p => p.AsModel().AsResponseC())
@@ -47,8 +39,14 @@ public class ProjectService(IProjectRepository projectRepository) : IProjectServ
 
     public List<ProjectResponseContract> GetProjectsByRouteId(int routeId, string userId)
     {
-        return projectRepository.GetProjectsByRouteId(routeId)
-            .Where(p => p.UserId == userId)
+        return projectRepository.GetProjectsByRouteId(routeId, userId)
+            .Select(p => p.AsModel().AsResponseC())
+            .ToList();
+    }
+
+    public List<ProjectResponseContract> GetRecentProjects(string userId, int count = 3)
+    {
+        return projectRepository.GetRecentProjects(userId, count)
             .Select(p => p.AsModel().AsResponseC())
             .ToList();
     }
