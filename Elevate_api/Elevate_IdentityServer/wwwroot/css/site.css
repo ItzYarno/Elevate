@@ -1,4 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Paytone+One&display=swap");
+
+/* Global white text for all pages except login */
 body {
   font-family: "Paytone One", system-ui, sans-serif;
   margin: 0;
@@ -6,6 +8,112 @@ body {
   min-height: 100vh;
   position: relative;
   overflow-x: hidden;
+  color: white;
+}
+
+h1, h2, h3, h4, h5, h6, p, div, span, label, a, li, strong, small, .text-muted, dt, dd {
+  color: white !important;
+}
+
+.lead, .lead h1, .lead p {
+  color: white !important;
+}
+
+.card, .card-header, .card-body, .card-title {
+  color: white !important;
+  background: transparent !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.list-group-item {
+  color: white !important;
+  background: transparent !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.alert {
+  color: white !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.welcome-page, .page-consent, .grants-page {
+  color: white !important;
+}
+
+.welcome-page ul li, .welcome-page a {
+  color: white !important;
+}
+
+.btn-outline-info {
+  color: white !important;
+  border-color: white !important;
+}
+
+.btn-outline-info:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: white !important;
+}
+
+/* Diagnostics and users pages */
+.diagnostics-page, .users-page {
+  color: white !important;
+}
+
+.diagnostics-page h1,
+.diagnostics-page h2,
+.diagnostics-page p,
+.diagnostics-page div,
+.diagnostics-page span,
+.diagnostics-page label,
+.diagnostics-page a,
+.diagnostics-page li,
+.diagnostics-page td,
+.diagnostics-page th,
+.users-page h1,
+.users-page h2,
+.users-page p,
+.users-page div,
+.users-page span,
+.users-page label,
+.users-page a,
+.users-page li,
+.users-page td,
+.users-page th {
+  color: white !important;
+}
+
+/* Bootstrap table styles */
+.table {
+  color: white !important;
+}
+
+.table th,
+.table td {
+  color: white !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.table-bordered {
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Form elements on non-login pages */
+.grants-page input,
+.page-consent input,
+.diagnostics-page input,
+.users-page input {
+  color: white !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.col-form-label {
+  color: white !important;
 }
 
 body::before {
@@ -49,6 +157,20 @@ body::after {
   box-sizing: border-box;
 }
 
+/* Reset white text for login page elements */
+.login-page h1,
+.login-page h2,
+.login-page p,
+.login-page div,
+.login-page span,
+.login-page label,
+.login-page a,
+.login-page li,
+.login-page strong,
+.login-page small {
+  color: inherit !important;
+}
+
 .elevate-logo {
   position: fixed;
   top: 32px;
@@ -70,7 +192,7 @@ body::after {
 }
 
 .login-card h1 {
-  color: #ffffff;
+  color: #ffffff !important;
   font-size: 28px;
   margin: 0 0 32px 0;
   text-align: center;
@@ -83,7 +205,7 @@ body::after {
 
 .form-group label {
   display: block;
-  color: #9ca3af;
+  color: #9ca3af !important;
   font-size: 14px;
   margin-bottom: 8px;
   font-family: "Paytone One", sans-serif;
@@ -95,7 +217,7 @@ body::after {
   background: rgba(15, 23, 42, 0.6);
   border: 1px solid rgba(71, 85, 105, 0.5);
   border-radius: 8px;
-  color: #ffffff;
+  color: #ffffff !important;
   font-size: 16px;
   transition: all 0.3s ease;
   box-sizing: border-box;
@@ -138,13 +260,13 @@ body::after {
 
 .btn-secondary {
   background: transparent;
-  color: #9ca3af;
+  color: #9ca3af !important;
   border: 1px solid rgba(71, 85, 105, 0.5);
 }
 
 .btn-secondary:hover {
   background: rgba(71, 85, 105, 0.2);
-  color: #ffffff;
+  color: #ffffff !important;
 }
 
 .form-check {
@@ -161,7 +283,7 @@ body::after {
 }
 
 .form-check-label {
-  color: #9ca3af;
+  color: #9ca3af !important;
   font-size: 14px;
   cursor: pointer;
   font-family: "Paytone One", sans-serif;
@@ -171,7 +293,7 @@ body::after {
   display: flex;
   align-items: center;
   margin: 32px 0;
-  color: #64748b;
+  color: #64748b !important;
   font-size: 14px;
   font-family: system-ui, sans-serif;
 }
@@ -195,7 +317,7 @@ body::after {
   width: 100%;
   padding: 14px 24px;
   background: #ffffff;
-  color: #1f2937;
+  color: #1f2937 !important;
   border: none;
   border-radius: 8px;
   font-size: 16px;
@@ -214,6 +336,7 @@ body::after {
   background: #f3f4f6;
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(255, 255, 255, 0.3);
+  color: #1f2937 !important;
 }
 
 .google-icon {
@@ -223,6 +346,16 @@ body::after {
 
 .lead {
   display: none;
+}
+
+/* Show lead section on non-login pages */
+.welcome-page .lead,
+.grants-page .lead,
+.page-consent .lead,
+.diagnostics-page .lead,
+.users-page .lead {
+  display: block !important;
+  color: white !important;
 }
 
 .row {
@@ -246,6 +379,38 @@ body::after {
 
 .card-body {
   padding: 0;
+}
+
+/* Non-login page styles - show headers and content with white text */
+.welcome-page .card-header,
+.grants-page .card-header,
+.page-consent .card-header,
+.diagnostics-page .card-header,
+.users-page .card-header {
+  display: block !important;
+  color: white !important;
+  background: transparent !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.welcome-page .card-body,
+.grants-page .card-body,
+.page-consent .card-body,
+.diagnostics-page .card-body,
+.users-page .card-body {
+  padding: 1rem !important;
+  color: white !important;
+  background: transparent !important;
+}
+
+.welcome-page .card,
+.grants-page .card,
+.page-consent .card,
+.diagnostics-page .card,
+.users-page .card {
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  color: white !important;
 }
 
 .welcome-page .logo {
@@ -275,7 +440,8 @@ body::after {
 
 .grants-page .card {
   margin-top: 20px;
-  border-bottom: 1px solid lightgray;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
 }
 .grants-page .card .card-title img {
   width: 100px;
@@ -284,9 +450,11 @@ body::after {
 .grants-page .card .card-title {
   font-size: 120%;
   font-weight: bold;
+  color: white !important;
 }
 .grants-page .card label {
   font-weight: bold;
+  color: white !important;
 }
 
 nav {

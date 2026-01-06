@@ -3,6 +3,32 @@
 @{
 }
 
+<style>
+    .page-device-code *, .page-device-confirmation * {
+        color: white !important;
+    }
+    .page-device-code .card,
+    .page-device-confirmation .card {
+        background: transparent !important;
+        border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    }
+    .page-device-code .card-header,
+    .page-device-confirmation .card-header {
+        background: transparent !important;
+        border-color: rgba(255, 255, 255, 0.3) !important;
+    }
+    .page-device-code input,
+    .page-device-confirmation input {
+        background: rgba(255, 255, 255, 0.1) !important;
+        border-color: rgba(255, 255, 255, 0.3) !important;
+    }
+    .page-device-code .list-group-item,
+    .page-device-confirmation .list-group-item {
+        background: transparent !important;
+        border-color: rgba(255, 255, 255, 0.3) !important;
+    }
+</style>
+
 @if (Model.Input.UserCode == null)
 {
     @*We need to collect the user code*@

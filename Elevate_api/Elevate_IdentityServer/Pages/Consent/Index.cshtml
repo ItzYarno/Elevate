@@ -3,6 +3,28 @@
 @{
 }
 
+<style>
+    .page-consent * {
+        color: white !important;
+    }
+    .page-consent .card {
+        background: transparent !important;
+        border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    }
+    .page-consent .card-header {
+        background: transparent !important;
+        border-color: rgba(255, 255, 255, 0.3) !important;
+    }
+    .page-consent .list-group-item {
+        background: transparent !important;
+        border-color: rgba(255, 255, 255, 0.3) !important;
+    }
+    .page-consent input {
+        background: rgba(255, 255, 255, 0.1) !important;
+        border-color: rgba(255, 255, 255, 0.3) !important;
+    }
+</style>
+
 <div class="page-consent">
     <div class="lead">
         @if (Model.View.ClientLogoUrl != null)

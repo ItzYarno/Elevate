@@ -1,6 +1,38 @@
 @page
 @model Elevate_IdentityServer.Pages.ServerSideSessions.IndexModel
 
+<style>
+    .users-page * {
+        color: white !important;
+    }
+    .users-page .card {
+        background: transparent !important;
+        border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    }
+    .users-page .card-header {
+        background: transparent !important;
+        border-color: rgba(255, 255, 255, 0.3) !important;
+    }
+    .users-page .card-body {
+        background: transparent !important;
+    }
+    .users-page input {
+        background: rgba(255, 255, 255, 0.1) !important;
+        border-color: rgba(255, 255, 255, 0.3) !important;
+    }
+    .users-page .table {
+        color: white !important;
+    }
+    .users-page .table th,
+    .users-page .table td {
+        color: white !important;
+        border-color: rgba(255, 255, 255, 0.3) !important;
+    }
+    .users-page .table-striped tbody tr:nth-of-type(odd) {
+        background-color: rgba(255, 255, 255, 0.05) !important;
+    }
+</style>
+
     <div class="users-page">
         <div class="row">
             <div class="col">
