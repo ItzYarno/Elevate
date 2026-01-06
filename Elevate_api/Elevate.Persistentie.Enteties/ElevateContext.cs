@@ -13,7 +13,7 @@ namespace Elevate.Persistentie.Entities
         public DbSet<Project> Project { get; set; }
         public DbSet<Attempt> Attempt { get; set; }
 
-        private string connectionString = "Server=tcp:elevate-db.database.windows.net,1433;Initial Catalog=elevate-BackE;Persist Security Info=False;User ID=elevateAdmin;Password=Pass123$;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;";
+        private string connectionString = "Server=tcp:desendserver.database.windows.net,1433;Initial Catalog=Desend-backend;Persist Security Info=False;User ID=DesendAdmin;Password=Pass123$;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;";
 
         protected override void OnConfiguring(DbContextOptionsBuilder options)
         {
