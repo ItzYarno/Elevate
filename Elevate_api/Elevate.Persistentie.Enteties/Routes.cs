@@ -1,4 +1,5 @@
 using System;
+using Elevate.Domain.Model;
 
 namespace Elevate.Persistentie.Entities;
 
@@ -8,6 +9,9 @@ public class Routes
     public int GradeId { get; set; }
     public DateTime? CreateAt { get; set; }
     public int ClimbLocationId { get; set; }
+    public AngelType AngelType { get; set; }
+    public TechnicalStyle TechnicalStyle { get; set; }
+    public MovementType MovementType { get; set; }
     public string Name { get; set; } = string.Empty;
     public double PosX { get; set; }
     public double PosY { get; set; }

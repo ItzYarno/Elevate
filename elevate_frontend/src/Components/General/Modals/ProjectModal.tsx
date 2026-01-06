@@ -2,6 +2,7 @@ import { type Dispatch, type SetStateAction, useState, useEffect } from 'react'
 import Modal from './Modal';
 import axios from 'axios';
 import { useAuth } from 'react-oidc-context';
+import { getAngelTypeLabel, getTechnicalStyleLabel, getMovementTypeLabel } from '../../../utils/enumHelpers';
 
 const API_BASE_URL = 'http://localhost:5044';
 
@@ -91,6 +92,19 @@ const ProjectModal = ({ project, setIsOpen, isOpen }: ProjectModalProps) => {
                     <p className="text-white font-semibold text-lg">{project.route?.name}</p>
                     <p className="text-secondary-foreground text-sm mt-1">{project.route?.grade?.name}</p>
                     <p className="text-secondary-foreground text-sm">{project.route?.climbLocation?.name}</p>
+                    
+                    {/* Route characteristics */}
+                    <div className="flex gap-3 mt-3 flex-wrap">
+                        <div className="bg-tertiary-background px-3 py-1 rounded-full">
+                            <span className="text-secondary-foreground text-xs">📐 {getAngelTypeLabel(project.route?.angelType)}</span>
+                        </div>
+                        <div className="bg-tertiary-background px-3 py-1 rounded-full">
+                            <span className="text-secondary-foreground text-xs">💪 {getTechnicalStyleLabel(project.route?.technicalStyle)}</span>
+                        </div>
+                        <div className="bg-tertiary-background px-3 py-1 rounded-full">
+                            <span className="text-secondary-foreground text-xs">🤸 {getMovementTypeLabel(project.route?.movementType)}</span>
+                        </div>
+                    </div>
                 </div>
 
                 {/* Attempts list */}

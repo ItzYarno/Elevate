@@ -135,6 +135,9 @@ namespace Elevate.Persistentie.Entities.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("AngelType")
+                        .HasColumnType("int");
+
                     b.Property<int>("ClimbLocationId")
                         .HasColumnType("int");
 
@@ -142,6 +145,9 @@ namespace Elevate.Persistentie.Entities.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<int>("GradeId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MovementType")
                         .HasColumnType("int");
 
                     b.Property<string>("Name")
@@ -153,6 +159,9 @@ namespace Elevate.Persistentie.Entities.Migrations
 
                     b.Property<double>("PosY")
                         .HasColumnType("float");
+
+                    b.Property<int>("TechnicalStyle")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 

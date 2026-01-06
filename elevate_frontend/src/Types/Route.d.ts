@@ -8,4 +8,7 @@ interface Route {
   createAt?: string;
   posX: number;
   posY: number;
+  angelType?: AngelType;
+  technicalStyle?: TechnicalStyle;
+  movementType?: MovementType;
 }
