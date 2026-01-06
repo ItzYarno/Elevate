@@ -6,9 +6,9 @@ namespace Elevate.Persistentie.Interfaces;
 public interface IProjectRepository
 {
     Project? GetProject(int id);
-    List<Project> GetAllProjects();
-    List<Project> GetProjectsByUserId(int userId);
-    List<Project> GetProjectsByRouteId(int routeId);
+    List<Project> GetProjectsByUserId(string userId);
+    List<Project> GetProjectsByRouteId(int routeId, string userId);
+    List<Project> GetRecentProjects(string userId, int count);
     Project CreateProject(Project project);
     Project UpdateProject(Project project);
     void DeleteProject(int id);
