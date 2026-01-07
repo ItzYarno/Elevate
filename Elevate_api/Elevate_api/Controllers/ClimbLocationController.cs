@@ -19,6 +19,7 @@ namespace Elevate.Api.Controllers
             return Ok(climbLocation);
         }
 
+        [AllowAnonymous]
         [HttpGet]
         public ActionResult<ClimbLocationResponseContract> GetAllClimbLocations()
         {

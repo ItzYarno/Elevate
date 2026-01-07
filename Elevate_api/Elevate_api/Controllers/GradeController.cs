@@ -19,6 +19,7 @@ namespace Elevate.Api.Controllers
             return Ok(grade);
         }
 
+        [AllowAnonymous]
         [HttpGet]
         public ActionResult<GradeResponseContract> GetAllGrades()
         {
