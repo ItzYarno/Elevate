@@ -12,7 +12,6 @@ namespace Elevate.Api.Controllers
     [ApiController]
     public class ProjectController(IProjectService projectService) : ControllerBase
     {
-
         [HttpGet("{projectId}")]
         public ActionResult<ProjectResponseContract> GetProject([FromRoute] int projectId)
         {
@@ -22,7 +21,6 @@ namespace Elevate.Api.Controllers
             if (project is null) return NotFound();
             return Ok(project);
         }
-
 
         [HttpGet]
         public ActionResult<List<ProjectResponseContract>> GetAllUserProjects()
@@ -49,6 +47,15 @@ namespace Elevate.Api.Controllers
             var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (userId == null) return Forbid();
             var projects = projectService.GetProjectsByRouteId(routeId, userId);
+            return Ok(projects);
+        }
+
+        [HttpGet("location/{locationId}")]
+        public ActionResult<List<ProjectResponseContract>> GetProjectsByLocationId([FromRoute] int locationId)
+        {
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (userId == null) return Forbid();
+            var projects = projectService.GetProjectsByLocationId(locationId, userId);
             return Ok(projects);
         }
 

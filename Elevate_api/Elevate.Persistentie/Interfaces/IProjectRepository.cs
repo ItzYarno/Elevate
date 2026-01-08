@@ -8,6 +8,7 @@ public interface IProjectRepository
     Project? GetProject(int id);
     List<Project> GetProjectsByUserId(string userId);
     List<Project> GetProjectsByRouteId(int routeId, string userId);
+    List<Project> GetProjectsByLocationId(int locationId, string userId);
     List<Project> GetRecentProjects(string userId, int count);
     Project CreateProject(Project project);
     Project UpdateProject(Project project);
