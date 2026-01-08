@@ -26,6 +26,15 @@ public class RouteRepository(ElevateContext dbContext) : IRouteRepository
             .ToList();
     }
 
+    public List<Routes> GetAllRoutesByLocationId(int locationId)
+    {
+        return dbContext.Route
+            .Include(r => r.Grade)
+            .Include(r => r.ClimbLocation)
+            .Where(r => r.ClimbLocationId == locationId)
+            .ToList();
+    }
+
     public Routes? GetRoutes(int id)
     {
         return dbContext.Route

@@ -9,4 +9,5 @@ public interface IRouteService
     RouteResponseContract CreateRoute(RouteRequestContract RouteRequest);
     RouteResponseContract? GetRoute(int id);
     List<RouteResponseContract> GetAllRoutes();
+    List<RouteResponseContract> GetAllRoutesByLocationId(int locationId);
 }

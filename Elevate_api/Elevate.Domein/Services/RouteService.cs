@@ -26,6 +26,11 @@ public class RouteService(IRouteRepository routeRepository) : IRouteService
         return routeRepository.GetAllRoutes().Select(r => r.AsModel().AsResponseC()).ToList();
     }
 
+    public List<RouteResponseContract> GetAllRoutesByLocationId(int locationId)
+    {
+        return routeRepository.GetAllRoutesByLocationId(locationId).Select(r => r.AsModel().AsResponseC()).ToList();
+    }
+
     public RouteResponseContract? GetRoute(int id)
     {
         var route = routeRepository.GetRoutes(id);
