@@ -1,7 +1,7 @@
 import { useState, type Dispatch, type SetStateAction } from "react";
 import Modal from "./Modal"
 import axios from "axios";
-import ClimbLocationDropdown from "../Locations/ClimbLocationDropdown";
+import ClimbLocationDropdown from "../Locations/UserLocationDropdown";
 import RouteDropdown from "../Route/RouteDropdown";
 import { useAuth } from 'react-oidc-context';
 import LoadingView from "../../Layouts/Feedbacks/LoadingView";

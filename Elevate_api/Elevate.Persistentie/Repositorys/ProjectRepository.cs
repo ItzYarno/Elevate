@@ -11,7 +11,6 @@ public class ProjectRepository(ElevateContext dbContext) : IProjectRepository
         dbContext.Project.Add(project);
         dbContext.SaveChanges();
         
-        // Reload the project with its related entities
         return dbContext.Project
             .Include(p => p.Route)
                 .ThenInclude(r => r.Grade)
@@ -49,6 +48,17 @@ public class ProjectRepository(ElevateContext dbContext) : IProjectRepository
             .Include(p => p.Route)
                 .ThenInclude(r => r.ClimbLocation)
             .Where(p => p.RouteId == routeId && p.UserId == userId)
+            .ToList();
+    }
+
+    public List<Project> GetProjectsByLocationId(int locationId, string userId)
+    {
+        return dbContext.Project
+            .Include(p => p.Route)
+                .ThenInclude(r => r.Grade)
+            .Include(p => p.Route)
+                .ThenInclude(r => r.ClimbLocation)
+            .Where(p => p.Route.ClimbLocationId == locationId && p.UserId == userId)
             .ToList();
     }
 

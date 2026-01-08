@@ -44,6 +44,13 @@ public class ProjectService(IProjectRepository projectRepository) : IProjectServ
             .ToList();
     }
 
+    public List<ProjectResponseContract> GetProjectsByLocationId(int locationId, string userId)
+    {
+        return projectRepository.GetProjectsByLocationId(locationId, userId)
+            .Select(p => p.AsModel().AsResponseC())
+            .ToList();
+    }
+
     public List<ProjectResponseContract> GetRecentProjects(string userId, int count = 3)
     {
         return projectRepository.GetRecentProjects(userId, count)

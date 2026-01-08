@@ -1,35 +1,46 @@
 import { AltArrowDown } from "@solar-icons/react";
 import axios from "axios";
 import { useEffect, useState } from "react";
+import { useAuth } from "react-oidc-context";
 import LoadingView from "../../Layouts/Feedbacks/LoadingView";
 import ErrorView from "../../Layouts/Feedbacks/ErrorView";
 import NoItemsView from "../../Layouts/Feedbacks/NoItemsView";
 
-interface ClimbLocationDropdownProps {
-    onClimblocationSelected?: (climbLocation: ClimbLocation) => void;
+interface UserLocationDropdownProps {
+    onUserLocationSelected?: (userLocation: UserLocation) => void;
 }
 
 const API_BASE_URL = 'http://localhost:5044';
 
-const ClimbLocationDropdown = ({ onClimblocationSelected }: ClimbLocationDropdownProps) => {
-    const [climbLocations, setClimbLocations] = useState<ClimbLocation[]>([]);
+const UserLocationDropdown = ({ onUserLocationSelected }: UserLocationDropdownProps) => {
+    const { user } = useAuth();
+    const [userLocations, setUserLocations] = useState<UserLocation[]>([]);
     const [isOpen, setIsOpen] = useState<boolean>(false);
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
-    const [selectedLocation, setSelectedLocation] = useState<ClimbLocation | null>(null);
+    const [selectedLocation, setSelectedLocation] = useState<UserLocation | null>(null);
 
     useEffect(() => {
-        fetchClimbLocation();
-    }, []);
+        if (user) {
+            fetchUserLocations();
+        }
+    }, [user]);
 
-    const fetchClimbLocation = async () => {
+    const fetchUserLocations = async () => {
+        if (!user) return;
         setLoading(true);
         setError(null);
         try {
-            const response = await axios.get<ClimbLocation[]>(
-                `${API_BASE_URL}/climblocation`
+            const response = await axios.get<UserLocation[]>(
+                `${API_BASE_URL}/userlocations`,
+                {
+                    headers: {
+                        'Authorization': `Bearer ${user.access_token}`,
+                        'Content-Type': 'application/json',
+                    }
+                }
             );
-            setClimbLocations(response.data);
+            setUserLocations(response.data);
         } catch (err) {
             if (axios.isAxiosError(err)) {
                 if (err.response?.status === 401) {
@@ -37,21 +48,21 @@ const ClimbLocationDropdown = ({ onClimblocationSelected }: ClimbLocationDropdow
                 } else if (err.response?.status === 403) {
                     setError('Forbidden - You do not have access to this resource');
                 } else {
-                    setError(err.response?.data?.message || err.message || 'Failed to fetch climb locations');
+                    setError(err.response?.data?.message || err.message || 'Failed to fetch user locations');
                 }
             } else {
-                setError(err instanceof Error ? err.message : 'An error occurred while fetching climb locations');
+                setError(err instanceof Error ? err.message : 'An error occurred while fetching user locations');
             }
         } finally {
             setLoading(false);
         }
     };
 
-    const handleSelectLocation = (location: ClimbLocation) => {
+    const handleSelectLocation = (location: UserLocation) => {
         setSelectedLocation(location);
         setIsOpen(false);
-        if (onClimblocationSelected) {
-            onClimblocationSelected(location);
+        if (onUserLocationSelected) {
+            onUserLocationSelected(location);
         }
     };
 
@@ -63,7 +74,7 @@ const ClimbLocationDropdown = ({ onClimblocationSelected }: ClimbLocationDropdow
                 type="button"
             >
                 <div className="flex flex-row justify-between items-center">
-                    <p className="text-white">{selectedLocation ? selectedLocation.name : 'Selecteer climblocatie...'}</p>
+                    <p className="text-white">{selectedLocation ? selectedLocation.climbLocation?.name : 'Selecteer climblocatie...'}</p>
                     <AltArrowDown className={`transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                 </div>
             </button>
@@ -83,19 +94,19 @@ const ClimbLocationDropdown = ({ onClimblocationSelected }: ClimbLocationDropdow
                             </div>
                         ) : (
                             <>
-                                {climbLocations.length === 0 ? (
+                                {userLocations.length === 0 ? (
                                     <div className='p-4'>
                                         <NoItemsView message="Geen locaties gevonden" />
                                     </div>
                                 ) : (
                                     <div className='p-2'>
-                                        {climbLocations.map((location) => (
+                                        {userLocations.map((location) => (
                                             <button
                                                 key={location.id}
                                                 onClick={() => handleSelectLocation(location)}
                                                 className='w-full text-left p-2 hover:bg-tertiary-background rounded-lg transition-colors text-white'
                                             >
-                                                {location.name}
+                                                {location.climbLocation?.name}
                                             </button>
                                         ))}
                                     </div>
@@ -109,4 +120,4 @@ const ClimbLocationDropdown = ({ onClimblocationSelected }: ClimbLocationDropdow
     );
 };
 
-export default ClimbLocationDropdown;
+export default UserLocationDropdown;

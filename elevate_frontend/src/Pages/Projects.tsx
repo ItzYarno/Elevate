@@ -16,9 +16,6 @@ const Projects = () => {
     const [loadingLocation, setLoadingLocation] = useState(true);
     const [errorLocation, setErrorLocation] = useState<string | null>(null);
     const [activeLocation, setActiveLocation] = useState<UserLocation>();
-    const [projects, setProjects] = useState<Project[]>([]);
-    const [loadingProject, setLoadingProject] = useState(true);
-    const [errorProjects, setErrorProjects] = useState<string | null>(null);
     const [isAddProductModalOpen, setIsAddProductModalOpen] = useState<boolean>(false);
 
     useEffect(() => {
@@ -65,59 +62,11 @@ const Projects = () => {
             }
         };
 
-        const fetchProjects = async () => {
-            try {
-                const response = await axios.get<Project[]>(
-                    `${API_BASE_URL}/project`,
-                    {
-                        headers: {
-                            'Authorization': `Bearer ${user.access_token}`,
-                            'Content-Type': 'application/json',
-                        }
-                    }
-                );
-
-                setProjects(response.data);
-                setErrorProjects(null);
-            } catch (err) {
-                console.error('Error fetching projects:', err);
-                if (axios.isAxiosError(err)) {
-                    if (err.response?.status === 401) {
-                        setErrorLocation('Unauthorized - Please log in again');
-                    } else if (err.response?.status === 403) {
-                        setErrorLocation('Forbidden - You do not have access to this resource');
-                    } else {
-                        setErrorProjects(err.response?.data?.message || err.message);
-                    }
-                } else {
-                    setErrorProjects(err instanceof Error ? err.message : 'An error occurred');
-                }
-            } finally {
-                setLoadingProject(false);
-            }
-        };
-
-        fetchProjects();
         fetchLocations();
     }, [isAuthenticated, user]);
 
-    const handleProjectCreated = async () => {
-        if (!isAuthenticated || !user) return;
+    const handleProjectCreated = () => {
         
-        try {
-            const response = await axios.get<Project[]>(
-                `${API_BASE_URL}/project`,
-                {
-                    headers: {
-                        'Authorization': `Bearer ${user.access_token}`,
-                        'Content-Type': 'application/json',
-                    }
-                }
-            );
-            setProjects(response.data);
-        } catch (err) {
-            console.error('Error refetching projects:', err);
-        }
     };
 
     if (!isAuthenticated) {
@@ -158,16 +107,10 @@ const Projects = () => {
                     )}
                 </div>
                 <div className='mt-10'>
-                    {loadingProject ? (
-                        <LoadingView message="Loading projects..." />
-                    ) : errorProjects ? (
-                        <ErrorView message={errorProjects} />
+                    {activeLocation && activeLocation.climbLocation ? (
+                        <ProjectsListing location={activeLocation.climbLocation}/>
                     ) : (
-                        projects.length === 0 ? (
-                            <NoItemsView message="Geen projecten gevonden." />
-                        ) : activeLocation && activeLocation.climbLocation ? (
-                            <ProjectsListing projects={projects} location={activeLocation.climbLocation} />
-                        ) : null
+                        <NoItemsView message="Selecteer een locatie om projecten te bekijken." />
                     )}
                 </div>
             </div>
