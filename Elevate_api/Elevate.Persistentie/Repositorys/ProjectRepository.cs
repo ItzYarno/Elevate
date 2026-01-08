@@ -10,7 +10,7 @@ public class ProjectRepository(ElevateContext dbContext) : IProjectRepository
     {
         dbContext.Project.Add(project);
         dbContext.SaveChanges();
-        
+
         return dbContext.Project
             .Include(p => p.Route)
                 .ThenInclude(r => r.Grade)
@@ -79,7 +79,7 @@ public class ProjectRepository(ElevateContext dbContext) : IProjectRepository
     {
         dbContext.Project.Update(project);
         dbContext.SaveChanges();
-        
+
         return dbContext.Project
             .Include(p => p.Route)
                 .ThenInclude(r => r.Grade)
@@ -96,5 +96,29 @@ public class ProjectRepository(ElevateContext dbContext) : IProjectRepository
             dbContext.Project.Remove(project);
             dbContext.SaveChanges();
         }
+    }
+
+    public int GetAllProjectsCountWithoutFinishedDate(string userId)
+    {
+        return dbContext.Project
+            .Where(p => p.UserId == userId && p.DateFinished == null)
+            .Count();
+    }
+
+    public int GetCompletedProjectsCount(string userId)
+    {
+        return dbContext.Project
+            .Where(p => p.UserId == userId && p.DateFinished != null)
+            .Count();
+    }
+
+    public List<string> GetCompletedProjectGrades(string userId)
+    {
+        return dbContext.Project
+            .Include(p => p.Route)
+                .ThenInclude(r => r.Grade)
+            .Where(p => p.UserId == userId && p.DateFinished != null)
+            .Select(p => p.Route.Grade.Name)
+            .ToList();
     }
 }

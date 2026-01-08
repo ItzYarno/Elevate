@@ -70,7 +70,7 @@ const RouteDropdown = ({ onRouteSelected, climblocation }: RouteDropdownProps) =
             </button>
             {isOpen && (
                 <div
-                    className='absolute z-[60] flex flex-col bg-background border border-tertiary-background mt-2 w-full rounded-lg shadow-lg'
+                    className='absolute z-60 flex flex-col bg-background border border-tertiary-background mt-2 w-full rounded-lg shadow-lg'
                     style={{ maxHeight: '280px' }}
                 >
                     <div className='max-h-70 overflow-y-auto'>

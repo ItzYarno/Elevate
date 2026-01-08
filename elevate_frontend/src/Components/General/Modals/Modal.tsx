@@ -79,7 +79,7 @@ export default function Modal({
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-md animate-in fade-in duration-200" onClick={handleBackdropClick}>
             <div className={`relative bg-secondary-background border border-tertiary-foreground rounded-lg shadow-xl w-full ${sizeClasses[size]} animate-in zoom-in-95 duration-200 max-h-[90vh] flex flex-col ${className}`}>
                 {(title || showCloseButton) && (
-                    <div className="flex justify-between p-5 flex-shrink-0">
+                    <div className="flex justify-between p-5 shrink-0">
                         <div className="space-y-0.5">
                             {title && (
                                 <h2 className="text-2xl font-playfair font-bold text-white">

@@ -46,13 +46,11 @@ public class AttemptService(IAttemptRepository attemptRepository, IProjectServic
         var attempt = attemptRepository.GetAttempt(id);
         if (attempt == null) return null;
 
-        // Authorization: Verify user has access to this attempt
         if (attempt.Project.UserId != UserId && attempt.Session.UserId != UserId)
         {
             return null;
         }
 
-        // Mapping: Transform to response contract
         return attempt.AsModel().AsResponseC();
     }
 
@@ -67,10 +65,7 @@ public class AttemptService(IAttemptRepository attemptRepository, IProjectServic
 
     public List<AttemptResponseContract> GetAttemptsBySessionId(int sessionId, string UserId)
     {
-        // Data retrieval: Delegate filtering to repository
         var attempts = attemptRepository.GetAttemptsBySessionIdAndUserId(sessionId, UserId);
-        
-        // Mapping: Transform to response contracts
         return attempts.Select(a => a.AsModel().AsResponseC()).ToList();
     }
 
@@ -82,18 +77,15 @@ public class AttemptService(IAttemptRepository attemptRepository, IProjectServic
             throw new Exception($"Attempt with id {id} not found");
         }
 
-        // Authorization: Verify user has access to update this attempt
         if (existingAttempt.Project.UserId != UserId && existingAttempt.Session.UserId != UserId)
         {
             throw new UnauthorizedAccessException("You do not have permission to update this attempt.");
         }
 
-        // Business logic: Update entity properties
         existingAttempt.ProjectId = attemptRequest.ProjectId;
         existingAttempt.SessionId = attemptRequest.SessionId;
         existingAttempt.Results = Enum.Parse<Domain.Model.Results>(attemptRequest.Results);
 
-        // Orchestration: Persist and return
         var updatedAttempt = attemptRepository.UpdateAttempt(existingAttempt);
         return updatedAttempt.AsModel().AsResponseC();
     }
@@ -103,13 +95,11 @@ public class AttemptService(IAttemptRepository attemptRepository, IProjectServic
         var attempt = attemptRepository.GetAttempt(id);
         if (attempt == null) return;
 
-        // Authorization: Verify user has access to delete this attempt
         if (attempt.Project.UserId != UserId && attempt.Session.UserId != UserId)
         {
             throw new UnauthorizedAccessException("You do not have permission to delete this attempt.");
         }
 
-        // Orchestration: Delegate to repository
         attemptRepository.DeleteAttempt(id);
     }
 }

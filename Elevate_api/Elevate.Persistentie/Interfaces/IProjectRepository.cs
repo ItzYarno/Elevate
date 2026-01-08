@@ -13,4 +13,7 @@ public interface IProjectRepository
     Project CreateProject(Project project);
     Project UpdateProject(Project project);
     void DeleteProject(int id);
+    int GetAllProjectsCountWithoutFinishedDate(string userId);
+    int GetCompletedProjectsCount(string userId);
+    List<string> GetCompletedProjectGrades(string userId);
 }
