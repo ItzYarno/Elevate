@@ -27,6 +27,14 @@ namespace Elevate.Api.Controllers
             return Ok(routes);
         }
 
+        [AllowAnonymous]
+        [HttpGet("location/{locationId}")]
+        public ActionResult<List<RouteResponseContract>> GetAllRoutesByLocationId([FromRoute] int locationId)
+        {
+            var routes = routeService.GetAllRoutesByLocationId(locationId);
+            return Ok(routes);
+        }
+
         [HttpPost]
         public ActionResult<RouteResponseContract> CreateRoute([FromBody] RouteRequestContract routeRequest)
         {

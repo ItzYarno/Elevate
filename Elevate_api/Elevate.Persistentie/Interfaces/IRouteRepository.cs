@@ -7,5 +7,6 @@ public interface IRouteRepository
 {
     Routes? GetRoutes(int id);
     List<Routes> GetAllRoutes();
+    List<Routes> GetAllRoutesByLocationId(int locationId);
     Routes CreateRoutes(Routes route);
 }

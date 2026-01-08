@@ -5,7 +5,7 @@ import LoadingView from '../Components/Layouts/Feedbacks/LoadingView';
 import ErrorView from '../Components/Layouts/Feedbacks/ErrorView';
 import NoItemsView from '../Components/Layouts/Feedbacks/NoItemsView';
 import ChooseLocationBox from '../Components/General/Locations/ChooseLocationBox';
-import GradeSelect from '../Components/General/GradeSelect/GradeSelect';
+import GradeSelect from '../Components/General/Grade/GradeSelect';
 
 const API_BASE_URL = 'http://localhost:5044';
 

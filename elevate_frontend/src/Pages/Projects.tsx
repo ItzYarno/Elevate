@@ -6,6 +6,7 @@ import ProjectsListing from '../Components/General/Projects/ProjectsListing';
 import LoadingView from '../Components/Layouts/Feedbacks/LoadingView';
 import ErrorView from '../Components/Layouts/Feedbacks/ErrorView';
 import NoItemsView from '../Components/Layouts/Feedbacks/NoItemsView';
+import AddProjectModal from '../Components/General/Modals/AddProjectModal';
 
 const API_BASE_URL = 'http://localhost:5044';
 
@@ -18,9 +19,9 @@ const Projects = () => {
     const [projects, setProjects] = useState<Project[]>([]);
     const [loadingProject, setLoadingProject] = useState(true);
     const [errorProjects, setErrorProjects] = useState<string | null>(null);
+    const [isAddProductModalOpen, setIsAddProductModalOpen] = useState<boolean>(false);
 
     useEffect(() => {
-        // Only fetch if authenticated
         if (!isAuthenticated || !user) {
             setLoadingLocation(false);
             setErrorLocation('Not authenticated');
@@ -48,7 +49,6 @@ const Projects = () => {
                     setActiveLocation(mainLocation);
                 }
             } catch (err) {
-                console.error('Error fetching locations:', err);
                 if (axios.isAxiosError(err)) {
                     if (err.response?.status === 401) {
                         setErrorLocation('Unauthorized - Please log in again');
@@ -101,6 +101,25 @@ const Projects = () => {
         fetchLocations();
     }, [isAuthenticated, user]);
 
+    const handleProjectCreated = async () => {
+        if (!isAuthenticated || !user) return;
+        
+        try {
+            const response = await axios.get<Project[]>(
+                `${API_BASE_URL}/project`,
+                {
+                    headers: {
+                        'Authorization': `Bearer ${user.access_token}`,
+                        'Content-Type': 'application/json',
+                    }
+                }
+            );
+            setProjects(response.data);
+        } catch (err) {
+            console.error('Error refetching projects:', err);
+        }
+    };
+
     if (!isAuthenticated) {
         return (
             <div className="p-6 h-full flex items-center justify-center">
@@ -114,8 +133,9 @@ const Projects = () => {
 
     return (
         <div className="p-6">
-            <div className="mb-4">
+            <div className="flex flex-row justify-between mb-4">
                 <p className="text-3xl text-white font-bold">Mijn projects</p>
+                <button className='bg-red-500 p-3' onClick={() => setIsAddProductModalOpen(true) }>Add project</button>
             </div>
 
             <div className='m-4'>
@@ -146,12 +166,16 @@ const Projects = () => {
                         projects.length === 0 ? (
                             <NoItemsView message="Geen projecten gevonden." />
                         ) : activeLocation && activeLocation.climbLocation ? (
-                            <ProjectsListing projects={projects} location={activeLocation.climbLocation}/>
+                            <ProjectsListing projects={projects} location={activeLocation.climbLocation} />
                         ) : null
                     )}
                 </div>
             </div>
+
+            {<AddProjectModal isOpen={isAddProductModalOpen} setIsOpen={setIsAddProductModalOpen} onProjectCreated={handleProjectCreated}/>}
+
         </div >
+
     );
 }
 

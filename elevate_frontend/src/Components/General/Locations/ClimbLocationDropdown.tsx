@@ -1,0 +1,112 @@
+import { AltArrowDown } from "@solar-icons/react";
+import axios from "axios";
+import { useEffect, useState } from "react";
+import LoadingView from "../../Layouts/Feedbacks/LoadingView";
+import ErrorView from "../../Layouts/Feedbacks/ErrorView";
+import NoItemsView from "../../Layouts/Feedbacks/NoItemsView";
+
+interface ClimbLocationDropdownProps {
+    onClimblocationSelected?: (climbLocation: ClimbLocation) => void;
+}
+
+const API_BASE_URL = 'http://localhost:5044';
+
+const ClimbLocationDropdown = ({ onClimblocationSelected }: ClimbLocationDropdownProps) => {
+    const [climbLocations, setClimbLocations] = useState<ClimbLocation[]>([]);
+    const [isOpen, setIsOpen] = useState<boolean>(false);
+    const [loading, setLoading] = useState<boolean>(true);
+    const [error, setError] = useState<string | null>(null);
+    const [selectedLocation, setSelectedLocation] = useState<ClimbLocation | null>(null);
+
+    useEffect(() => {
+        fetchClimbLocation();
+    }, []);
+
+    const fetchClimbLocation = async () => {
+        setLoading(true);
+        setError(null);
+        try {
+            const response = await axios.get<ClimbLocation[]>(
+                `${API_BASE_URL}/climblocation`
+            );
+            setClimbLocations(response.data);
+        } catch (err) {
+            if (axios.isAxiosError(err)) {
+                if (err.response?.status === 401) {
+                    setError('Unauthorized - Please log in again');
+                } else if (err.response?.status === 403) {
+                    setError('Forbidden - You do not have access to this resource');
+                } else {
+                    setError(err.response?.data?.message || err.message || 'Failed to fetch climb locations');
+                }
+            } else {
+                setError(err instanceof Error ? err.message : 'An error occurred while fetching climb locations');
+            }
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const handleSelectLocation = (location: ClimbLocation) => {
+        setSelectedLocation(location);
+        setIsOpen(false);
+        if (onClimblocationSelected) {
+            onClimblocationSelected(location);
+        }
+    };
+
+    return (
+        <div className="relative w-full">
+            <button
+                className="bg-background rounded-2xl p-3 w-full text-left"
+                onClick={() => setIsOpen(!isOpen)}
+                type="button"
+            >
+                <div className="flex flex-row justify-between items-center">
+                    <p className="text-white">{selectedLocation ? selectedLocation.name : 'Selecteer climblocatie...'}</p>
+                    <AltArrowDown className={`transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                </div>
+            </button>
+            {isOpen && (
+                <div
+                    className='absolute z-[60] flex flex-col bg-background border border-tertiary-background mt-2 w-full rounded-lg shadow-lg'
+                    style={{ maxHeight: '280px' }}
+                >
+                    <div className='max-h-70 overflow-y-auto'>
+                        {loading ? (
+                            <div className='p-4'>
+                                <LoadingView />
+                            </div>
+                        ) : error ? (
+                            <div className='p-4'>
+                                <ErrorView message={error} />
+                            </div>
+                        ) : (
+                            <>
+                                {climbLocations.length === 0 ? (
+                                    <div className='p-4'>
+                                        <NoItemsView message="Geen locaties gevonden" />
+                                    </div>
+                                ) : (
+                                    <div className='p-2'>
+                                        {climbLocations.map((location) => (
+                                            <button
+                                                key={location.id}
+                                                onClick={() => handleSelectLocation(location)}
+                                                className='w-full text-left p-2 hover:bg-tertiary-background rounded-lg transition-colors text-white'
+                                            >
+                                                {location.name}
+                                            </button>
+                                        ))}
+                                    </div>
+                                )}
+                            </>
+                        )}
+                    </div>
+                </div>
+            )}
+        </div>
+    );
+};
+
+export default ClimbLocationDropdown;
