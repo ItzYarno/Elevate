@@ -12,7 +12,7 @@ public class ClimbLocation
     [MaxLength(2000)]
     public string? Address { get; set; }
     public ClimbVariant Type { get; set; }
-
+    public required string Url { get; set; }
     public ICollection<Routes> Routes { get; set; } = new List<Routes>();
     public ICollection<Session> Sessions { get; set; } = new List<Session>();
     public ICollection<UserLocation> UserLocations { get; set; } = new List<UserLocation>();

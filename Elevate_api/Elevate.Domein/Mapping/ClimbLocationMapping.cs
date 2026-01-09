@@ -14,7 +14,8 @@ public static class ClimbLocationMapping
             Id = climbLocationModel.Id ?? 0,
             Name = climbLocationModel.Name,
             Adres = climbLocationModel.Adres,
-            Type = climbLocationModel.Type
+            Type = climbLocationModel.Type,
+            Url = climbLocationModel.Url
         };
     }
 
@@ -35,7 +36,8 @@ public static class ClimbLocationMapping
             Id = climbLocation.Id,
             Name = climbLocation.Name,
             Adres = climbLocation.Address,
-            Type = climbLocation.Type
+            Type = climbLocation.Type,
+            Url = climbLocation.Url
         };
     }
 
@@ -43,10 +45,10 @@ public static class ClimbLocationMapping
     {
         return new ClimbLocation
         {
-            Id = climbLocationModel.Id ?? 0,
             Name = climbLocationModel.Name,
             Address = climbLocationModel.Adres,
-            Type = climbLocationModel.Type
+            Type = climbLocationModel.Type,
+            Url = climbLocationModel.Url
         };
     }
 }
