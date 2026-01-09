@@ -66,7 +66,7 @@ const Projects = () => {
     }, [isAuthenticated, user]);
 
     const handleProjectCreated = () => {
-        
+
     };
 
     if (!isAuthenticated) {
@@ -84,11 +84,11 @@ const Projects = () => {
         <div className="p-6">
             <div className="flex flex-row justify-between mb-4">
                 <p className="text-3xl text-white font-bold">Mijn projects</p>
-                <button className='bg-low-green hover:bg-high-green text-background font-bold py-3 px-4 rounded-lg transition-colors' onClick={() => setIsAddProductModalOpen(true) }>Project toevoegen</button>
+                <button className='bg-low-green hover:bg-high-green text-background font-bold py-3 px-4 rounded-lg transition-colors' onClick={() => setIsAddProductModalOpen(true)}>Project toevoegen</button>
             </div>
 
             <div className='m-4'>
-                <p className="text-2xl text-white font-bold mb-6">Mijn zallen</p>
+                <p className="text-2xl text-white font-bold mb-4">Mijn zallen</p>
                 <div className='flex flex-row gap-2'>
                     {loadingLocation ? (
                         <LoadingView message="Locaties laden..." />
@@ -106,16 +106,16 @@ const Projects = () => {
                         )
                     )}
                 </div>
-                <div className='mt-10'>
+                <div className='mt-6'>
                     {activeLocation && activeLocation.climbLocation ? (
-                        <ProjectsListing location={activeLocation.climbLocation}/>
+                        <ProjectsListing location={activeLocation.climbLocation} />
                     ) : (
                         <NoItemsView message="Selecteer een locatie om projecten te bekijken." />
                     )}
                 </div>
             </div>
 
-            {<AddProjectModal isOpen={isAddProductModalOpen} setIsOpen={setIsAddProductModalOpen} onProjectCreated={handleProjectCreated}/>}
+            {<AddProjectModal isOpen={isAddProductModalOpen} setIsOpen={setIsAddProductModalOpen} onProjectCreated={handleProjectCreated} />}
         </div >
 
     );

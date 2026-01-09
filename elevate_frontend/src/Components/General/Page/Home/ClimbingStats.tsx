@@ -3,8 +3,9 @@ import { useAuth } from 'react-oidc-context';
 import axios from 'axios';
 import LoadingView from '../../../Layouts/Feedbacks/LoadingView';
 import ErrorView from '../../../Layouts/Feedbacks/ErrorView';
+import { ArrowRightUp } from '@solar-icons/react';
 
-export default function ClimbingLevel() {
+export default function ClimbingStats() {
   const { user, isAuthenticated } = useAuth();
   const [climbstats, setClimbStats] = useState<ClimbStats>();
   const [loading, setLoading] = useState<boolean>(false);
@@ -46,8 +47,8 @@ export default function ClimbingLevel() {
         <>
           <h2 className="text-5xl font-bold text-white mb-2">{climbstats?.climbLevel ?? '-'}</h2>
           <p className="text-secondary-foreground text-sm mb-4">Je huidige klimniveau</p>
-          <div className="flex items-center gap-2 mb-6">
-            <span className="text-low-green text-2xl">↗</span>
+          <div className="flex items-center gap-2 mb-2">
+            <span className="text-low-green text-2xl"><ArrowRightUp/></span>
             <span className="text-white text-sm">{'-'}</span>
           </div>
           <div className="flex gap-6">

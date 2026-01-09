@@ -29,7 +29,6 @@ const MonthlySession = () => {
                         headers: { 'Authorization': `Bearer ${user?.access_token}` }
                     })
                 ]);
-                
                 setSessions(sessionsResponse.data);
                 setAttempts(attemptsResponse.data);
                 setError(null);

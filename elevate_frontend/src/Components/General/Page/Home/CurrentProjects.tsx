@@ -63,7 +63,7 @@ export default function CurrentProjects() {
             <NoItemsView message="Geen recente projecten gevonden." />
           ) : (
             recentprojects.map((project) => (
-              <RecentProjectBox project={project} />
+              <RecentProjectBox key={project.id} project={project} />
             ))
           )
         )}

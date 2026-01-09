@@ -37,7 +37,7 @@ const ProjectsListing = ({ location, refreshTrigger = 0 }: ProjectsListingProps)
                         }
                     }
                 );
-                
+
                 setProjects(response.data);
             } catch (err) {
                 if (axios.isAxiosError(err)) {
@@ -81,7 +81,7 @@ const ProjectsListing = ({ location, refreshTrigger = 0 }: ProjectsListingProps)
                         {activeProjects.length > 0 && (
                             <>
                                 <p className="text-xl text-white font-bold mb-4">Active projecten</p>
-                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6   ">
                                     {activeProjects.map((project) => (
                                         <ProjectsBox
                                             key={project.id}
@@ -92,7 +92,7 @@ const ProjectsListing = ({ location, refreshTrigger = 0 }: ProjectsListingProps)
                                 </div>
                             </>
                         )}
-                        
+
                         {completedProjects.length > 0 && (
                             <>
                                 <p className="text-xl text-white font-bold mb-4">Completed projecten</p>

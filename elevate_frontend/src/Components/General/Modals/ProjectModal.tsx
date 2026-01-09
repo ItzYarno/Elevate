@@ -21,9 +21,10 @@ const ProjectModal = ({ project, setIsOpen, isOpen }: ProjectModalProps) => {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [newAttemptResult, setNewAttemptResult] = useState<string>('');
-    const [sessionId, setSessionId] = useState<number>(1); // Default session, should be dynamic
+    const [sessionId, setSessionId] = useState<number>(1);
     const [submitting, setSubmitting] = useState(false);
     const [submitError, setSubmitError] = useState<string | null>(null);
+    const [addingAttempt, setAddingAttempt] = useState<boolean>();
 
     useEffect(() => {
         if (isOpen && project.id) {
@@ -33,7 +34,7 @@ const ProjectModal = ({ project, setIsOpen, isOpen }: ProjectModalProps) => {
 
     const fetchAttempts = async () => {
         if (!user?.access_token || !project.id) return;
-        
+
         setLoading(true);
         setError(null);
         try {
@@ -80,7 +81,7 @@ const ProjectModal = ({ project, setIsOpen, isOpen }: ProjectModalProps) => {
                     }
                 }
             );
-            
+
             setAttempts([...attempts, response.data]);
             setNewAttemptResult('');
         } catch (err) {
@@ -103,10 +104,19 @@ const ProjectModal = ({ project, setIsOpen, isOpen }: ProjectModalProps) => {
             <div className="space-y-6">
                 {/* Project info */}
                 <div>
-                    <p className="text-white font-semibold text-lg">{project.route?.name}</p>
-                    <p className="text-secondary-foreground text-sm mt-1">{project.route?.grade?.name}</p>
-                    <p className="text-secondary-foreground text-sm">{project.route?.climbLocation?.name}</p>
-                    
+                    <div className='flex justify-between items-start'>
+                        <div>
+                            <p className="text-white font-semibold text-lg">{project.route?.name}</p>
+                            <span
+                                className="inline-block px-3 py-1 rounded-full text-sm font-semibold text-white mt-1"
+                                style={{ backgroundColor: project.route?.grade?.color || '#6b7280' }}
+                            >
+                                {project.route?.grade?.name || 'Grade niet gevonden.'}
+                            </span>
+                        </div>
+                        <p className="text-secondary-foreground text-sm">{project.route?.climbLocation?.name}</p>
+                    </div>
+
                     {/* Route characteristics */}
                     <div className="flex gap-3 mt-3 flex-wrap">
                         <div className="bg-tertiary-background px-3 py-1 rounded-full">
@@ -144,6 +154,12 @@ const ProjectModal = ({ project, setIsOpen, isOpen }: ProjectModalProps) => {
                             ))}
                         </div>
                     )}
+                    <button className="w-full bg-tertiary-background p-3 rounded-lg mt-2 items-center flex justify-between flex-row hover:cursor-pointer border-2 border-transparent hover:border-tertiary-foreground" onClick={() => setAddingAttempt(true)}>
+                        <span className="text-white text-sm">+ Poging </span>
+                        <span className="text-secondary-foreground text-xs">
+                            {new Date().toLocaleDateString()}
+                        </span>
+                    </button>
                 </div>
 
                 {/* Add new attempt */}

@@ -1,4 +1,3 @@
-import ClimbingLevel from "../Components/General/Page/Home/ClimbingLevel";
 import MonthlySession from "../Components/General/Page/Home/MonthlySession";
 import CurrentProjects from "../Components/General/Page/Home/CurrentProjects";
 import NextGoal from "../Components/General/Page/Home/NextGoal";
@@ -8,6 +7,7 @@ import ErrorView from "../Components/Layouts/Feedbacks/ErrorView";
 import { useState } from "react";
 import axios from "axios";
 import { useAuth } from "react-oidc-context";
+import ClimbingStats from "../Components/General/Page/Home/ClimbingStats";
 
 const API_BASE_URL = 'http://localhost:5044';
 
@@ -17,9 +17,11 @@ export default function Home() {
   const [sessionActive, setSessionActive] = useState<Session | null>();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [sessionRefreshKey, setSessionRefreshKey] = useState(0);
 
   const onSessionCreated = (session: Session) => {
     setSessionActive(session);
+    setSessionRefreshKey(prev => prev + 1);
   }
 
   const SessionHandler = async () => {
@@ -46,6 +48,7 @@ export default function Home() {
         );
 
         setSessionActive(null);
+        setSessionRefreshKey(prev => prev + 1);
       }
       catch (err) {
         if (axios.isAxiosError(err)) {
@@ -71,11 +74,10 @@ export default function Home() {
   return (
     <div className="p-6 h-full">
       <h1 className="text-2xl text-white font-bold mb-6">Climbing dashboard</h1>
-
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-6 pb-4">
-          <ClimbingLevel />
-          <MonthlySession />
+          <ClimbingStats />
+          <MonthlySession key={sessionRefreshKey} />
           <CurrentProjects />
         </div>
         <div className="space-y-6">
@@ -92,7 +94,7 @@ export default function Home() {
             )}
 
             <button
-              className={`w-full ${sessionActive ? 'bg-red-600 hover:bg-red-700' : 'bg-low-green hover:bg-high-green'} text-background font-bold py-3 px-4 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center`}
+              className={`w-full hover:cursor-pointer ${sessionActive ? 'bg-red-600 hover:bg-red-700' : 'bg-low-green hover:bg-high-green'} text-background font-bold py-3 px-4 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center`}
               onClick={() => SessionHandler()}
               disabled={loading}
             >

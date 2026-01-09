@@ -38,9 +38,9 @@ const Navbar = () => {
                 <img src={loogooo} className="p-5" />
                 <hr className="mx-3 border-tertiary-foreground border-2" />
                 <div className="space-y-2 mt-5 justify-items-center">
-                    <Navitem destination="" isActive={true} icon={image8} />
-                    <Navitem destination="projects" isActive={false} icon={naamloos} />
-                    <Navitem destination="Locations" isActive={false} icon={naamloos2} />
+                    <Navitem destination="" icon={image8} />
+                    <Navitem destination="projects" icon={naamloos} />
+                    <Navitem destination="Locations" icon={naamloos2} />
                 </div>
             </div>
             <div className="justify-items-center mb-4 relative m-5" ref={dropdownRef}>
