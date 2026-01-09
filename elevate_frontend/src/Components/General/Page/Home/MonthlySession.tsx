@@ -2,6 +2,8 @@ import axios from "axios";
 import { useEffect, useState } from "react"
 import { useAuth } from "react-oidc-context";
 import { API_BASE_URL } from "../../../../utils/api";
+import LoadingView from "../../../Layouts/Feedbacks/LoadingView";
+import ErrorView from "../../../Layouts/Feedbacks/ErrorView";
 
 const MonthlySession = () => {
     const { user } = useAuth();
@@ -32,7 +34,6 @@ const MonthlySession = () => {
                 setAttempts(attemptsResponse.data);
                 setError(null);
             } catch (err) {
-                console.error('Error fetching data:', err);
                 setError('Er ging iets mis bij het ophalen van de data');
             } finally {
                 setLoading(false);
@@ -100,67 +101,60 @@ const MonthlySession = () => {
     };
 
     const months = getLast6Months();
-
-    if (loading) {
-        return (
-            <div className="bg-secondary-background rounded-lg p-6">
-                <h3 className="text-white text-xl font-bold mb-2">Je ritme (laatste 6 maanden)</h3>
-                <p className="text-secondary-foreground">Laden...</p>
-            </div>
-        );
-    }
-
-    if (error) {
-        return (
-            <div className="bg-secondary-background rounded-lg p-6">
-                <h3 className="text-white text-xl font-bold mb-2">Je ritme (laatste 6 maanden)</h3>
-                <p className="text-red-500">{error}</p>
-            </div>
-        );
-    }
+    const climbedDays = sessions.length;
 
     return (
         <div className="bg-secondary-background rounded-lg p-6">
-            <h3 className="text-white text-xl font-bold mb-6">Je ritme (laatste 6 maanden)</h3>
+            <h3 className="text-white text-xl font-bold mb-6">
+                Je ritme: {climbedDays} {climbedDays === 1 ? 'klimdag' : 'klimdagen'}
+            </h3>
+            
+            {loading ? (
+                <LoadingView message="Laden..." />
+            ) : error ? (
+                <ErrorView message={error} />
+            ) : (
+                <>
+                    <div className="mb-6 overflow-x-auto pb-2">
+                        <div className="flex gap-4">
+                            {months.map((month, idx) => {
+                                const days = getDaysInMonth(month.year, month.month);
+                                return (
+                                    <div key={idx} className="flex flex-col gap-2">
+                                        <div className="text-sm font-medium text-white capitalize">
+                                            {month.name}
+                                        </div>
+                                        <div className="grid grid-cols-7 gap-0.5">
+                                            {days.map((day, dayIdx) => (
+                                                <div
+                                                    key={dayIdx}
+                                                    className={`w-3 h-3 rounded-sm ${getDayColor(day)} hover:ring-2 hover:ring-white hover:scale-110 transition-all cursor-pointer`}
+                                                    title={day.toLocaleDateString('nl-NL')}
+                                                />
+                                            ))}
+                                        </div>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    </div>
 
-            <div className="mb-6 overflow-x-auto pb-2">
-                <div className="flex gap-4">
-                    {months.map((month, idx) => {
-                        const days = getDaysInMonth(month.year, month.month);
-                        return (
-                            <div key={idx} className="flex flex-col gap-2">
-                                <div className="text-sm font-medium text-white capitalize">
-                                    {month.name}
-                                </div>
-                                <div className="grid grid-cols-7 gap-0.5">
-                                    {days.map((day, dayIdx) => (
-                                        <div
-                                            key={dayIdx}
-                                            className={`w-3 h-3 rounded-sm ${getDayColor(day)} hover:ring-2 hover:ring-white hover:scale-110 transition-all cursor-pointer`}
-                                            title={day.toLocaleDateString('nl-NL')}
-                                        />
-                                    ))}
-                                </div>
-                            </div>
-                        );
-                    })}
-                </div>
-            </div>
-
-            <div className="flex gap-6 text-sm">
-                <div className="flex items-center gap-2">
-                    <div className="w-4 h-4 rounded-sm bg-tertiary-foreground"></div>
-                    <span className="text-secondary-foreground">Geen sessie</span>
-                </div>
-                <div className="flex items-center gap-2">
-                    <div className="w-4 h-4 rounded-sm bg-blue-500"></div>
-                    <span className="text-secondary-foreground">Getraind</span>
-                </div>
-                <div className="flex items-center gap-2">
-                    <div className="w-4 h-4 rounded-sm bg-green-500"></div>
-                    <span className="text-secondary-foreground">Project gehaald</span>
-                </div>
-            </div>
+                    <div className="flex gap-6 text-sm">
+                        <div className="flex items-center gap-2">
+                            <div className="w-4 h-4 rounded-sm bg-tertiary-foreground"></div>
+                            <span className="text-secondary-foreground">Geen sessie</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <div className="w-4 h-4 rounded-sm bg-blue-500"></div>
+                            <span className="text-secondary-foreground">Getraind</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <div className="w-4 h-4 rounded-sm bg-green-500"></div>
+                            <span className="text-secondary-foreground">Project gehaald</span>
+                        </div>
+                    </div>
+                </>
+            )}
         </div>
     );
 }

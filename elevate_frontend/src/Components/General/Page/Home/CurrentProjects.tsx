@@ -35,7 +35,6 @@ export default function CurrentProjects() {
       setRecentProjects(response.data);
       setError(null);
     } catch (err) {
-      console.error('Error fetching recent projects:', err);
       if (axios.isAxiosError(err)) {
         setError(err.response?.data?.message || err.message);
       } else {
@@ -56,7 +55,7 @@ export default function CurrentProjects() {
 
       <div className="space-y-2">
         {loading ? (
-          <LoadingView message="Loading recent projects..." />
+          <LoadingView message="Recente projecten laden..." />
         ) : error ? (
           <ErrorView message={error} />
         ) : (

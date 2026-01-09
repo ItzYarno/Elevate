@@ -48,14 +48,14 @@ const Projects = () => {
             } catch (err) {
                 if (axios.isAxiosError(err)) {
                     if (err.response?.status === 401) {
-                        setErrorLocation('Unauthorized - Please log in again');
+                        setErrorLocation('Unauthorized - Gelieve opnieuw in te loggen');
                     } else if (err.response?.status === 403) {
-                        setErrorLocation('Forbidden - You do not have access to this resource');
+                        setErrorLocation('Forbidden - Je hebt geen toegang tot deze resource');
                     } else {
                         setErrorLocation(err.response?.data?.message || err.message);
                     }
                 } else {
-                    setErrorLocation(err instanceof Error ? err.message : 'An error occurred');
+                    setErrorLocation(err instanceof Error ? err.message : 'Er is een fout opgetreden');
                 }
             } finally {
                 setLoadingLocation(false);
@@ -73,8 +73,8 @@ const Projects = () => {
         return (
             <div className="p-6 h-full flex items-center justify-center">
                 <div className="text-center">
-                    <h2 className="text-xl text-white font-bold mb-4">Not Authenticated</h2>
-                    <p className="text-gray-300">Please log in to view your projects</p>
+                    <h2 className="text-xl text-white font-bold mb-4">Niet ingelogd</h2>
+                    <p className="text-gray-300">Gelieve in te loggen om je projecten te bekijken</p>
                 </div>
             </div>
         );
@@ -84,14 +84,14 @@ const Projects = () => {
         <div className="p-6">
             <div className="flex flex-row justify-between mb-4">
                 <p className="text-3xl text-white font-bold">Mijn projects</p>
-                <button className='bg-low-green hover:bg-high-green text-background font-bold py-3 px-4 rounded-lg transition-colors' onClick={() => setIsAddProductModalOpen(true) }>Add project</button>
+                <button className='bg-low-green hover:bg-high-green text-background font-bold py-3 px-4 rounded-lg transition-colors' onClick={() => setIsAddProductModalOpen(true) }>Project toevoegen</button>
             </div>
 
             <div className='m-4'>
                 <p className="text-2xl text-white font-bold mb-6">Mijn zallen</p>
                 <div className='flex flex-row gap-2'>
                     {loadingLocation ? (
-                        <LoadingView message="Loading locations..." />
+                        <LoadingView message="Locaties laden..." />
                     ) : errorLocation ? (
                         <ErrorView message={errorLocation} />
                     ) : (

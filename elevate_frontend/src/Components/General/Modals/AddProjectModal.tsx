@@ -63,17 +63,16 @@ const AddProjectModal = ({ isOpen, setIsOpen, onProjectCreated }: AddProjectModa
             }
             onModalClose();
         } catch (err) {
-            console.error('Error creating project:', err);
             if (axios.isAxiosError(err)) {
                 if (err.response?.status === 401) {
-                    setError('Unauthorized - Please log in again');
+                    setError('Unauthorized - Gelieve opnieuw in te loggen');
                 } else if (err.response?.status === 403) {
-                    setError('Forbidden - You do not have access to this resource');
+                    setError('Forbidden - Je hebt geen toegang tot deze resource');
                 } else {
-                    setError(err.response?.data?.message || err.message || 'Failed to create project');
+                    setError(err.response?.data?.message || err.message || 'Project aanmaken mislukt');
                 }
             } else {
-                setError(err instanceof Error ? err.message : 'An error occurred while creating project');
+                setError(err instanceof Error ? err.message : 'Er is een fout opgetreden bij het aanmaken van het project');
             }
         } finally {
             setSubmitting(false);

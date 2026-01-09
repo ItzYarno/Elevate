@@ -40,7 +40,6 @@ export function LocationGuard({ children }: LocationGuardProps) {
         
         setHasLocation(response.data && response.data.length > 0);
       } catch (error) {
-        console.error('Error checking user locations:', error);
         setHasLocation(false);
       } finally {
         setCheckingLocation(false);

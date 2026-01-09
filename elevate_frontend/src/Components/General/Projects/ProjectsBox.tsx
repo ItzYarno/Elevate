@@ -37,7 +37,6 @@ const ProjectsBox = ({onClick, project} : ActiveProjectBoxProps) => {
       );
       setTryCount(response.data.length);
     } catch (err) {
-      console.error('Error fetching attempts:', err);
       setTryCount(0);
     } finally {
       setLoading(false);
@@ -60,7 +59,7 @@ const ProjectsBox = ({onClick, project} : ActiveProjectBoxProps) => {
           <span className='text-gray-400 text-sm'>{project.route?.grade?.name}</span>
         </div>
         <p className='text-gray-400 text-sm'>
-          {project.route?.climbLocation?.name || 'Slab'} - {loading ? 'Loading...' : `${tryCount} try's`}
+          {project.route?.climbLocation?.name || 'Slab'} - {loading ? 'Laden...' : `${tryCount} try's`}
         </p>
       </div>
     </div>

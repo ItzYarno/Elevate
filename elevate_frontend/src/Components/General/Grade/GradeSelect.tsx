@@ -14,7 +14,7 @@ interface GradeSelectProps {
   label?: string;
 }
 
-const GradeSelect = ({ grades, selectedGradeId, onGradeSelect, disabled = false, label = 'Select Your Grade Level' }: GradeSelectProps) => {
+const GradeSelect = ({ grades, selectedGradeId, onGradeSelect, disabled = false, label = 'Selecteer je niveau' }: GradeSelectProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const selectedGrade = grades.find(g => g.id === selectedGradeId);
@@ -40,7 +40,7 @@ const GradeSelect = ({ grades, selectedGradeId, onGradeSelect, disabled = false,
             <span className="text-gray-800 font-semibold">{selectedGrade.name}</span>
           </>
         ) : (
-          <span className="text-gray-500">Choose a grade...</span>
+          <span className="text-gray-500">Kies een niveau...</span>
         )}
       </div>
       {isOpen && !disabled && (

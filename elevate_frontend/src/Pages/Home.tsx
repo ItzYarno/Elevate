@@ -48,7 +48,6 @@ export default function Home() {
         setSessionActive(null);
       }
       catch (err) {
-        console.error('Error ending session:', err);
         if (axios.isAxiosError(err)) {
           if (err.response?.status === 401) {
             setError('Unauthorized - Gelieve opnieuw in te loggen');

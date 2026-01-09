@@ -34,14 +34,14 @@ const RouteDropdown = ({ onRouteSelected, userLocation }: RouteDropdownProps) =>
         } catch (err) {
             if (axios.isAxiosError(err)) {
                 if (err.response?.status === 401) {
-                    setError('Unauthorized - Please log in again');
+                    setError('Unauthorized - Gelieve opnieuw in te loggen');
                 } else if (err.response?.status === 403) {
-                    setError('Forbidden - You do not have access to this resource');
+                    setError('Forbidden - Je hebt geen toegang tot deze resource');
                 } else {
-                    setError(err.response?.data?.message || err.message || 'Failed to fetch climb Routes');
+                    setError(err.response?.data?.message || err.message || 'Fout bij ophalen van routes');
                 }
             } else {
-                setError(err instanceof Error ? err.message : 'An error occurred while fetching climb Routes');
+                setError(err instanceof Error ? err.message : 'Er is een fout opgetreden bij het ophalen van routes');
             }
         } finally {
             setLoading(false);

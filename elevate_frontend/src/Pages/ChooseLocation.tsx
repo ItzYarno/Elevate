@@ -34,11 +34,10 @@ const ChooseLocation = ({ onLocationSelected }: ChooseLocationProps) => {
         setClimbLocations(locationsResponse.data);
         setGrades(gradesResponse.data);
       } catch (err) {
-        console.error('Error fetching data:', err);
         if (axios.isAxiosError(err)) {
-          setLoadError(`Failed to load data: ${err.response?.status || 'Network error'}. ${err.response?.data || 'Please check if the API is running.'}`);
+          setLoadError(`Fout bij laden van data: ${err.response?.status || 'Netwerkfout'}. ${err.response?.data || 'Controleer of de API draait.'}`);
         } else {
-          setLoadError('Failed to load data. Please try again.');
+          setLoadError('Fout bij laden van data. Probeer het opnieuw.');
         }
       } finally {
         setLoading(false);
@@ -50,17 +49,17 @@ const ChooseLocation = ({ onLocationSelected }: ChooseLocationProps) => {
 
   const handleSelectLocation = async () => {
     if (!selectedLocationId && !gradeId) {
-      setSubmitError('Please select both a location and a grade level');
+      setSubmitError('Selecteer een locatie en een niveau');
       return;
     }
     
     if (!selectedLocationId) {
-      setSubmitError('Please select a location');
+      setSubmitError('Selecteer een locatie');
       return;
     }
 
     if (!gradeId) {
-      setSubmitError('Please select a grade level');
+      setSubmitError('Selecteer een niveau');
       return;
     }
 
@@ -86,11 +85,10 @@ const ChooseLocation = ({ onLocationSelected }: ChooseLocationProps) => {
 
       onLocationSelected();
     } catch (err) {
-      console.error('Error creating user location:', err);
       if (axios.isAxiosError(err)) {
-        setSubmitError(`Failed to set your location: ${err.response?.data?.message || err.message}. Please try again.`);
+        setSubmitError(`Fout bij instellen van locatie: ${err.response?.data?.message || err.message}. Probeer het opnieuw.`);
       } else {
-        setSubmitError('Failed to set your location. Please try again.');
+        setSubmitError('Fout bij instellen van locatie. Probeer het opnieuw.');
       }
       setSubmitting(false);
     }
@@ -101,7 +99,7 @@ const ChooseLocation = ({ onLocationSelected }: ChooseLocationProps) => {
       <div className="fixed inset-0 bg-[url('/Inlogging_Background.png')] bg-cover bg-center z-0" />
       <div className={`relative z-10 flex items-center justify-center p-4 ${loading || loadError ? 'h-full' : 'py-8'}`}>
         <div className={`bg-secondary-background rounded-lg shadow-2xl max-w-2xl w-full p-8 mx-4 ${!loading && !loadError ? 'my-8' : ''}`}>
-          {loading && <LoadingView message="Loading climbing locations..." />}
+          {loading && <LoadingView message="Climbing locaties laden..." />}
           
           {loadError && <ErrorView message={loadError} />}
           
@@ -118,7 +116,7 @@ const ChooseLocation = ({ onLocationSelected }: ChooseLocationProps) => {
 
               <div className="space-y-3 mb-8">
                 {climbLocations.length === 0 ? (
-                  <NoItemsView message="No climbing locations available. Please contact an administrator." />
+                  <NoItemsView message="Geen climbing locaties beschikbaar. Contacteer een beheerder." />
                 ) : (
                   climbLocations.map((location) => (
                     <ChooseLocationBox
@@ -137,7 +135,7 @@ const ChooseLocation = ({ onLocationSelected }: ChooseLocationProps) => {
                 selectedGradeId={gradeId}
                 onGradeSelect={setGradeId}
                 disabled={submitting}
-                label="Select Your Grade Level"
+                label="Selecteer je niveau"
               />
 
               <button
@@ -153,10 +151,10 @@ const ChooseLocation = ({ onLocationSelected }: ChooseLocationProps) => {
                 {submitting ? (
                   <span className="flex items-center justify-center">
                     <LoadingView />
-                    <span className="ml-2">Setting location...</span>
+                    <span className="ml-2">Locatie instellen...</span>
                   </span>
                 ) : (
-                  'Continue'
+                  'Doorgaan'
                 )}
               </button>
 
@@ -167,7 +165,7 @@ const ChooseLocation = ({ onLocationSelected }: ChooseLocationProps) => {
               )}
 
               <p className="text-sm text-tertiary-foreground mt-6 text-center">
-                You can change/add locations later in the settings
+                Je kan later locaties wijzigen/toevoegen in de instellingen
               </p>
             </>
           )}

@@ -3,6 +3,9 @@ import Modal from './Modal';
 import axios from 'axios';
 import { useAuth } from 'react-oidc-context';
 import { getAngelTypeLabel, getTechnicalStyleLabel, getMovementTypeLabel } from '../../../utils/enumHelpers';
+import LoadingView from '../../Layouts/Feedbacks/LoadingView';
+import ErrorView from '../../Layouts/Feedbacks/ErrorView';
+import NoItemsView from '../../Layouts/Feedbacks/NoItemsView';
 
 const API_BASE_URL = 'http://localhost:5044';
 
@@ -16,9 +19,11 @@ const ProjectModal = ({ project, setIsOpen, isOpen }: ProjectModalProps) => {
     const { user } = useAuth();
     const [attempts, setAttempts] = useState<Attempt[]>([]);
     const [loading, setLoading] = useState(false);
+    const [error, setError] = useState<string | null>(null);
     const [newAttemptResult, setNewAttemptResult] = useState<string>('');
     const [sessionId, setSessionId] = useState<number>(1); // Default session, should be dynamic
     const [submitting, setSubmitting] = useState(false);
+    const [submitError, setSubmitError] = useState<string | null>(null);
 
     useEffect(() => {
         if (isOpen && project.id) {
@@ -30,6 +35,7 @@ const ProjectModal = ({ project, setIsOpen, isOpen }: ProjectModalProps) => {
         if (!user?.access_token || !project.id) return;
         
         setLoading(true);
+        setError(null);
         try {
             const response = await axios.get<Attempt[]>(
                 `${API_BASE_URL}/attempt`,
@@ -44,7 +50,11 @@ const ProjectModal = ({ project, setIsOpen, isOpen }: ProjectModalProps) => {
             const projectAttempts = response.data.filter(a => a.projectId === project.id);
             setAttempts(projectAttempts);
         } catch (err) {
-            console.error('Error fetching attempts:', err);
+            if (axios.isAxiosError(err)) {
+                setError(err.response?.data?.message || err.message || 'Fout bij ophalen van pogingen');
+            } else {
+                setError('Er is een onbekende fout opgetreden');
+            }
         } finally {
             setLoading(false);
         }
@@ -54,6 +64,7 @@ const ProjectModal = ({ project, setIsOpen, isOpen }: ProjectModalProps) => {
         if (!user?.access_token || !project.id || !newAttemptResult.trim()) return;
 
         setSubmitting(true);
+        setSubmitError(null);
         try {
             const response = await axios.post<Attempt>(
                 `${API_BASE_URL}/attempt`,
@@ -73,8 +84,11 @@ const ProjectModal = ({ project, setIsOpen, isOpen }: ProjectModalProps) => {
             setAttempts([...attempts, response.data]);
             setNewAttemptResult('');
         } catch (err) {
-            console.error('Error adding attempt:', err);
-            alert('Fout bij toevoegen van poging');
+            if (axios.isAxiosError(err)) {
+                setSubmitError(err.response?.data?.message || err.message || 'Fout bij toevoegen van poging');
+            } else {
+                setSubmitError('Er is een onbekende fout opgetreden');
+            }
         } finally {
             setSubmitting(false);
         }
@@ -96,24 +110,25 @@ const ProjectModal = ({ project, setIsOpen, isOpen }: ProjectModalProps) => {
                     {/* Route characteristics */}
                     <div className="flex gap-3 mt-3 flex-wrap">
                         <div className="bg-tertiary-background px-3 py-1 rounded-full">
-                            <span className="text-secondary-foreground text-xs">📐 {getAngelTypeLabel(project.route?.angelType)}</span>
+                            <span className="text-secondary-foreground text-xs">{project.route?.angelType}</span>
                         </div>
                         <div className="bg-tertiary-background px-3 py-1 rounded-full">
-                            <span className="text-secondary-foreground text-xs">💪 {getTechnicalStyleLabel(project.route?.technicalStyle)}</span>
+                            <span className="text-secondary-foreground text-xs">{project.route?.technicalStyle}</span>
                         </div>
                         <div className="bg-tertiary-background px-3 py-1 rounded-full">
-                            <span className="text-secondary-foreground text-xs">🤸 {getMovementTypeLabel(project.route?.movementType)}</span>
+                            <span className="text-secondary-foreground text-xs">{project.route?.movementType}</span>
                         </div>
                     </div>
                 </div>
 
-                {/* Attempts list */}
                 <div>
                     <h3 className="text-white font-semibold mb-3">Pogingen ({attempts.length})</h3>
                     {loading ? (
-                        <p className="text-secondary-foreground">Laden...</p>
+                        <LoadingView message="Pogingen laden..." />
+                    ) : error ? (
+                        <ErrorView message={error} />
                     ) : attempts.length === 0 ? (
-                        <p className="text-secondary-foreground text-sm">Nog geen pogingen</p>
+                        <NoItemsView message="Nog geen pogingen" />
                     ) : (
                         <div className="space-y-2 max-h-48 overflow-y-auto">
                             {attempts.map((attempt, index) => (
@@ -134,6 +149,11 @@ const ProjectModal = ({ project, setIsOpen, isOpen }: ProjectModalProps) => {
                 {/* Add new attempt */}
                 <div className="border-t border-tertiary-foreground pt-4">
                     <h3 className="text-white font-semibold mb-3">Nieuwe poging toevoegen</h3>
+                    {submitError && (
+                        <div className="mb-3">
+                            <ErrorView message={submitError} />
+                        </div>
+                    )}
                     <div className="space-y-3">
                         <div>
                             <label className="text-secondary-foreground text-sm block mb-1">Resultaat</label>

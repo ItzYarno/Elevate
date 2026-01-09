@@ -40,17 +40,16 @@ const ProjectsListing = ({ location, refreshTrigger = 0 }: ProjectsListingProps)
                 
                 setProjects(response.data);
             } catch (err) {
-                console.error('Error fetching projects:', err);
                 if (axios.isAxiosError(err)) {
                     if (err.response?.status === 401) {
-                        setError('Unauthorized - Please log in again');
+                        setError('Unauthorized - Gelieve opnieuw in te loggen');
                     } else if (err.response?.status === 403) {
-                        setError('Forbidden - You do not have access to this resource');
+                        setError('Forbidden - Je hebt geen toegang tot deze resource');
                     } else {
                         setError(err.response?.data?.message || err.message);
                     }
                 } else {
-                    setError(err instanceof Error ? err.message : 'An error occurred');
+                    setError(err instanceof Error ? err.message : 'Er is een fout opgetreden');
                 }
             } finally {
                 setLoading(false);
@@ -71,7 +70,7 @@ const ProjectsListing = ({ location, refreshTrigger = 0 }: ProjectsListingProps)
     return (
         <div>
             {loading ? (
-                <LoadingView message="Loading projects..." />
+                <LoadingView message="Projecten laden..." />
             ) : error ? (
                 <ErrorView message={error} />
             ) : (
