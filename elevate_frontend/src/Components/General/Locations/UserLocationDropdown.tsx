@@ -69,7 +69,7 @@ const UserLocationDropdown = ({ onUserLocationSelected }: UserLocationDropdownPr
     return (
         <div className="relative w-full">
             <button
-                className="bg-background rounded-2xl p-3 w-full text-left"
+                className="bg-background rounded-2xl p-3 w-full text-left cursor-pointer"
                 onClick={() => setIsOpen(!isOpen)}
                 type="button"
             >
@@ -104,7 +104,7 @@ const UserLocationDropdown = ({ onUserLocationSelected }: UserLocationDropdownPr
                                             <button
                                                 key={location.id}
                                                 onClick={() => handleSelectLocation(location)}
-                                                className='w-full text-left p-2 hover:bg-tertiary-background rounded-lg transition-colors text-white'
+                                                className='w-full text-left p-2 hover:bg-tertiary-background rounded-lg transition-colors text-white cursor-pointer'
                                             >
                                                 {location.climbLocation?.name}
                                             </button>

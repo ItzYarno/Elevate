@@ -121,4 +121,21 @@ public class ProjectRepository(ElevateContext dbContext) : IProjectRepository
             .Select(p => p.Route.Grade.Name)
             .ToList();
     }
+
+    public Dictionary<string, List<bool>> GetAllProjectGradesWithCompletionStatus(string userId)
+    {
+        var projects = dbContext.Project
+            .Include(p => p.Route)
+                .ThenInclude(r => r.Grade)
+            .Where(p => p.UserId == userId)
+            .Select(p => new { GradeName = p.Route.Grade.Name, IsCompleted = p.DateFinished != null })
+            .ToList();
+
+        return projects
+            .GroupBy(p => p.GradeName)
+            .ToDictionary(
+                g => g.Key,
+                g => g.Select(p => p.IsCompleted).ToList()
+            );
+    }
 }

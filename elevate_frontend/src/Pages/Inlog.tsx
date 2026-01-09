@@ -19,7 +19,7 @@ const Inlog = ({ onClick} : InlogProps ) => {
                         </p>
 
                         <button
-                            className="w-full px-6 py-3 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 transition-colors shadow-lg focus:outline-none focus:ring-4 focus:ring-indigo-300"
+                            className="w-full px-6 py-3 bg-low-green hover:bg-high-green text-background font-bold rounded-lg transition-colors cursor-pointer"
                             onClick={onClick}>
                             Sign In to Continue
                         </button>

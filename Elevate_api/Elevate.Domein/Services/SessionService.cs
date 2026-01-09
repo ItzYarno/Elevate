@@ -49,6 +49,13 @@ public class SessionService(ISessionRepository sessionRepository) : ISessionServ
             .ToList();
     }
 
+    public List<SessionResponseContract> GetSessionsByMonths(int months, string userId)
+    {
+        return sessionRepository.GetSessionsByMonths(months, userId)
+            .Select(s => s.AsModel().AsResponseC())
+            .ToList();
+    }
+
     public SessionResponseContract UpdateSession(int id, SessionRequestContract sessionRequest, string userId)
     {
         var existingSession = sessionRepository.GetSession(id, userId);

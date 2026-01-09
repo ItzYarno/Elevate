@@ -7,12 +7,12 @@ import NoItemsView from "../../Layouts/Feedbacks/NoItemsView";
 
 interface RouteDropdownProps {
     onRouteSelected?: (Route: Route) => void;
-    climblocation: ClimbLocation;
+    userLocation: UserLocation;
 }
 
 const API_BASE_URL = 'http://localhost:5044';
 
-const RouteDropdown = ({ onRouteSelected, climblocation }: RouteDropdownProps) => {
+const RouteDropdown = ({ onRouteSelected, userLocation }: RouteDropdownProps) => {
     const [Routes, setRoutes] = useState<Route[]>([]);
     const [isOpen, setIsOpen] = useState<boolean>(false);
     const [loading, setLoading] = useState<boolean>(true);
@@ -28,7 +28,7 @@ const RouteDropdown = ({ onRouteSelected, climblocation }: RouteDropdownProps) =
         setError(null);
         try {
             const response = await axios.get<Route[]>(
-                `${API_BASE_URL}/route/location/${climblocation.id}`
+                `${API_BASE_URL}/route/location/${userLocation.id}`
             );
             setRoutes(response.data);
         } catch (err) {
@@ -59,7 +59,7 @@ const RouteDropdown = ({ onRouteSelected, climblocation }: RouteDropdownProps) =
     return (
         <div className="relative w-full">
             <button
-                className="bg-background rounded-2xl p-3 w-full text-left"
+                className="bg-background rounded-2xl p-3 w-full text-left cursor-pointer"
                 onClick={() => setIsOpen(!isOpen)}
                 type="button"
             >
@@ -94,7 +94,7 @@ const RouteDropdown = ({ onRouteSelected, climblocation }: RouteDropdownProps) =
                                             <button
                                                 key={Route.id}
                                                 onClick={() => handleSelectRoute(Route)}
-                                                className='w-full text-left p-2 hover:bg-tertiary-background rounded-lg transition-colors text-white'
+                                                className='w-full text-left p-2 hover:bg-tertiary-background rounded-lg transition-colors text-white cursor-pointer'
                                             >
                                                 {Route.name}
                                             </button>

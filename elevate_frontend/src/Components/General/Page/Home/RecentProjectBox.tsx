@@ -4,23 +4,25 @@ interface RecentProjectsProps {
 }
 
 const RecentProjectBox = ({ project, onClick }: RecentProjectsProps) => {
-    return (
-        <div className="bg-background rounded-2xl">
-            <button className="w-full"  onClick={onClick}>
-                <div className="text-left">
+    const gradeColor = project.route?.grade?.color;
 
-                    <div className="flex-1">
-                        <div className="flex items-center gap-2 mb-1">
-                            <span className="text-white font-bold text-xl">{project.route?.name}</span>
-                            <span className="text-secondary-foreground text-xl">- {project.route?.grade?.name}</span>
-                        </div>
-                        <p className="text-md text-secondary-foreground mb-2">
-                            {project.route?.angelType} - {project.route?.movementType} - {project.route?.technicalStyle}
-                        </p>
-                    </div>
+    return (
+        <button className="bg-background rounded-2xl px-4 py-1 w-full cursor-pointer flex flex-row justify-between items-center" onClick={onClick}>
+            <div className="text-left flex-1">
+                <div className="flex items-center gap-2">
+                    <span className="text-white font-bold text-xl">{project.route?.name}</span>
                 </div>
-            </button>
-        </div>
+                <p className="text-md text-secondary-foreground mb-2">
+                    {project.route?.angelType} - {project.route?.movementType} - {project.route?.technicalStyle}
+                </p>
+            </div>
+            <span
+                className={`text-xl bg-white w-11 h-11 rounded-full flex items-center justify-center ${!gradeColor && 'text-tertiary-foreground'}`}
+                style={gradeColor ? { color: gradeColor } : undefined}
+            >
+                {project.route?.grade?.name}
+            </span>
+        </button>
     )
 }
 

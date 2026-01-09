@@ -143,10 +143,10 @@ const ChooseLocation = ({ onLocationSelected }: ChooseLocationProps) => {
               <button
                 onClick={handleSelectLocation}
                 disabled={submitting}
-                className={`w-full px-6 py-3 font-semibold rounded-lg transition-colors shadow-lg focus:outline-none focus:ring-4 focus:ring-indigo-300
+                className={`w-full px-6 py-3 font-bold rounded-lg transition-colors
                 ${submitting
                     ? 'bg-gray-400 text-white cursor-not-allowed'
-                    : 'bg-indigo-600 text-white hover:bg-indigo-700'
+                    : 'bg-low-green hover:bg-high-green text-background cursor-pointer'
                   }
               `}
               >

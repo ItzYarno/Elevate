@@ -17,13 +17,13 @@ const API_BASE_URL = 'http://localhost:5044';
 
 const AddProjectModal = ({ isOpen, setIsOpen, onProjectCreated }: AddProjectModalProps) => {
     const { user } = useAuth();
-    const [selectedClimbLocation, setSelectedLocation] = useState<ClimbLocation | null>(null);
+    const [selectedUserLocation, setselectedUserLocation] = useState<UserLocation | null>(null);
     const [selectedRoute, setSelectedRoute] = useState<Route | null>(null);
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
     const onModalClose = () => {
-        setSelectedLocation(null);
+        setselectedUserLocation(null);
         setSelectedRoute(null);
         setError(null);
         setIsOpen(false);
@@ -90,15 +90,15 @@ const AddProjectModal = ({ isOpen, setIsOpen, onProjectCreated }: AddProjectModa
                 <div className="space-y-4">
                     <div>
                         <label className="block text-sm font-medium text-gray-300 mb-2">Climbing Locatie</label>
-                        <ClimbLocationDropdown onClimblocationSelected={(climblocation) => {
-                            setSelectedLocation(climblocation);
+                        <ClimbLocationDropdown onUserLocationSelected={(userLocation) => {
+                            setselectedUserLocation(userLocation);
                             setSelectedRoute(null);
                         }} />
                     </div>
-                    {selectedClimbLocation && (
+                    {selectedUserLocation && (
                         <div>
                             <label className="block text-sm font-medium text-gray-300 mb-2">Route</label>
-                            <RouteDropdown onRouteSelected={(route) => setSelectedRoute(route)} climblocation={selectedClimbLocation} />
+                            <RouteDropdown onRouteSelected={(route) => setSelectedRoute(route)} userLocation={selectedUserLocation} />
                         </div>
                     )}
                 </div>
@@ -111,14 +111,14 @@ const AddProjectModal = ({ isOpen, setIsOpen, onProjectCreated }: AddProjectModa
                     <button 
                         onClick={onModalClose}
                         disabled={submitting}
-                        className="px-4 py-2 text-gray-300 hover:text-white transition-colors disabled:opacity-50"
+                        className="px-4 py-2 text-secondary-foreground hover:text-white transition-colors disabled:opacity-50 cursor-pointer rounded-lg"
                     >
                         Annuleren
                     </button>
                     <button 
                         onClick={onSubmitting}
                         disabled={submitting || !selectedRoute}
-                        className="px-6 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                        className="px-6 py-2 bg-low-green hover:bg-high-green text-background font-bold rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center gap-2"
                     >
                         {submitting ? (
                             <>
