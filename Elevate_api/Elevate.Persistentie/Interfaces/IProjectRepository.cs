@@ -16,4 +16,5 @@ public interface IProjectRepository
     int GetAllProjectsCountWithoutFinishedDate(string userId);
     int GetCompletedProjectsCount(string userId);
     List<string> GetCompletedProjectGrades(string userId);
+    Dictionary<string, List<bool>> GetAllProjectGradesWithCompletionStatus(string userId);
 }

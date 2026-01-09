@@ -55,7 +55,7 @@ const Navbar = () => {
                     <div className="absolute bottom-0 left-full ml-2 bg-secondary-background rounded-lg shadow-lg overflow-hidden whitespace-nowrap">
                         <button
                             onClick={handleLogout}
-                            className="px-4 py-3 text-white hover:bg-tertiary-background transition-colors flex items-center gap-2"
+                            className="px-4 py-3 text-white hover:bg-tertiary-background transition-colors flex items-center gap-2 cursor-pointer"
                         >
                             <Logout2/>
                             Uitloggen

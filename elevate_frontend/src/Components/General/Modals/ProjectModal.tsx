@@ -148,7 +148,7 @@ const ProjectModal = ({ project, setIsOpen, isOpen }: ProjectModalProps) => {
                         <button
                             onClick={handleAddAttempt}
                             disabled={submitting || !newAttemptResult.trim()}
-                            className="w-full bg-icon-brown hover:bg-active-icon-brown disabled:bg-tertiary-foreground text-background font-semibold py-2 px-4 rounded-lg transition-colors disabled:cursor-not-allowed"
+                            className="w-full bg-icon-brown hover:bg-active-icon-brown disabled:bg-tertiary-foreground text-background font-bold py-2 px-4 rounded-lg transition-colors disabled:cursor-not-allowed cursor-pointer"
                         >
                             {submitting ? 'Toevoegen...' : 'Poging toevoegen'}
                         </button>

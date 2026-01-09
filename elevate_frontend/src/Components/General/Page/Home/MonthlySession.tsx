@@ -1,0 +1,168 @@
+import axios from "axios";
+import { useEffect, useState } from "react"
+import { useAuth } from "react-oidc-context";
+import { API_BASE_URL } from "../../../../utils/api";
+
+const MonthlySession = () => {
+    const { user } = useAuth();
+    const [error, setError] = useState<string | null>();
+    const [loading, setLoading] = useState<boolean>(true);
+    const [sessions, setSessions] = useState<Session[]>([]);
+    const [attempts, setAttempts] = useState<Attempt[]>([]);
+
+    useEffect(() => {
+        const fetchData = async () => {
+            if (!user) {
+                setError("Je moet ingelogt zijn!");
+                setLoading(false);
+                return;
+            }
+
+            try {
+                const [sessionsResponse, attemptsResponse] = await Promise.all([
+                    axios.get<Session[]>(`${API_BASE_URL}/session/months/5`, {
+                        headers: { 'Authorization': `Bearer ${user?.access_token}` }
+                    }),
+                    axios.get<Attempt[]>(`${API_BASE_URL}/attempt`, {
+                        headers: { 'Authorization': `Bearer ${user?.access_token}` }
+                    })
+                ]);
+                
+                setSessions(sessionsResponse.data);
+                setAttempts(attemptsResponse.data);
+                setError(null);
+            } catch (err) {
+                console.error('Error fetching data:', err);
+                setError('Er ging iets mis bij het ophalen van de data');
+            } finally {
+                setLoading(false);
+            }
+        };
+        fetchData();
+    }, [user]);
+
+    const getDayStatus = (date: Date) => {
+        const dateStr = date.toISOString().split('T')[0];
+        
+        const hasSession = sessions.some(s => {
+            const sessionDate = new Date(s.startSession || '').toISOString().split('T')[0];
+            return sessionDate === dateStr;
+        });
+
+        const hasCompleted = attempts.some(attempt => {
+            if (!attempt.session?.startSession) return false;
+            const attemptDate = new Date(attempt.session.startSession).toISOString().split('T')[0];
+            const isCompleted = attempt.results === 'Flash' || attempt.results === 'OnSight';
+            return attemptDate === dateStr && isCompleted;
+        });
+
+        return { hasSession, hasCompleted };
+    };
+
+    const getDayColor = (date: Date) => {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const checkDate = new Date(date);
+        checkDate.setHours(0, 0, 0, 0);
+        
+        if (checkDate > today) return 'bg-tertiary-foreground opacity-30';
+        
+        const { hasSession, hasCompleted } = getDayStatus(date);
+        if (hasCompleted) return 'bg-green-500';
+        if (hasSession) return 'bg-blue-500';
+        return 'bg-tertiary-foreground';
+    };
+
+    const getLast6Months = () => {
+        const today = new Date();
+        const months = [];
+        
+        for (let i = 5; i >= 0; i--) {
+            const date = new Date(today.getFullYear(), today.getMonth() - i, 1);
+            months.push({
+                name: date.toLocaleDateString('nl-NL', { month: 'short' }),
+                year: date.getFullYear(),
+                month: date.getMonth()
+            });
+        }
+        return months;
+    };
+
+    const getDaysInMonth = (year: number, month: number) => {
+        const firstDay = new Date(year, month, 1);
+        const lastDay = new Date(year, month + 1, 0);
+        const days = [];
+        
+        for (let d = new Date(firstDay); d <= lastDay; d.setDate(d.getDate() + 1)) {
+            days.push(new Date(d));
+        }
+        return days;
+    };
+
+    const months = getLast6Months();
+
+    if (loading) {
+        return (
+            <div className="bg-secondary-background rounded-lg p-6">
+                <h3 className="text-white text-xl font-bold mb-2">Je ritme (laatste 6 maanden)</h3>
+                <p className="text-secondary-foreground">Laden...</p>
+            </div>
+        );
+    }
+
+    if (error) {
+        return (
+            <div className="bg-secondary-background rounded-lg p-6">
+                <h3 className="text-white text-xl font-bold mb-2">Je ritme (laatste 6 maanden)</h3>
+                <p className="text-red-500">{error}</p>
+            </div>
+        );
+    }
+
+    return (
+        <div className="bg-secondary-background rounded-lg p-6">
+            <h3 className="text-white text-xl font-bold mb-6">Je ritme (laatste 6 maanden)</h3>
+
+            <div className="mb-6 overflow-x-auto pb-2">
+                <div className="flex gap-4">
+                    {months.map((month, idx) => {
+                        const days = getDaysInMonth(month.year, month.month);
+                        return (
+                            <div key={idx} className="flex flex-col gap-2">
+                                <div className="text-sm font-medium text-white capitalize">
+                                    {month.name}
+                                </div>
+                                <div className="grid grid-cols-7 gap-0.5">
+                                    {days.map((day, dayIdx) => (
+                                        <div
+                                            key={dayIdx}
+                                            className={`w-3 h-3 rounded-sm ${getDayColor(day)} hover:ring-2 hover:ring-white hover:scale-110 transition-all cursor-pointer`}
+                                            title={day.toLocaleDateString('nl-NL')}
+                                        />
+                                    ))}
+                                </div>
+                            </div>
+                        );
+                    })}
+                </div>
+            </div>
+
+            <div className="flex gap-6 text-sm">
+                <div className="flex items-center gap-2">
+                    <div className="w-4 h-4 rounded-sm bg-tertiary-foreground"></div>
+                    <span className="text-secondary-foreground">Geen sessie</span>
+                </div>
+                <div className="flex items-center gap-2">
+                    <div className="w-4 h-4 rounded-sm bg-blue-500"></div>
+                    <span className="text-secondary-foreground">Getraind</span>
+                </div>
+                <div className="flex items-center gap-2">
+                    <div className="w-4 h-4 rounded-sm bg-green-500"></div>
+                    <span className="text-secondary-foreground">Project gehaald</span>
+                </div>
+            </div>
+        </div>
+    );
+}
+
+export default MonthlySession;

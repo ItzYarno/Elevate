@@ -46,6 +46,20 @@ public class SessionRepository(ElevateContext dbContext) : ISessionRepository
             .ToList();
     }
 
+    public List<Session> GetSessionsByMonths(int months, string userId)
+    {
+        // months parameter = aantal maanden terug vanaf vandaag (0 = alleen deze maand)
+        var startDate = DateTime.Now.AddMonths(-months);
+        // Zet start datum op begin van die maand voor consistentie
+        startDate = new DateTime(startDate.Year, startDate.Month, 1);
+        
+        return dbContext.Session
+            .Include(s => s.ClimbLocation)
+            .Where(s => s.UserId == userId && s.StartSession >= startDate)
+            .OrderBy(s => s.StartSession)
+            .ToList();
+    }
+
     public Session UpdateSession(Session session, string userId)
     {
         var existing = dbContext.Session.FirstOrDefault(s => s.Id == session.Id && s.UserId == userId);

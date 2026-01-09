@@ -32,7 +32,14 @@ namespace Elevate.Api.Controllers
             return Ok(sessions);
         }
 
-
+        [HttpGet("months/{months}")]
+        public ActionResult<List<SessionResponseContract>> GetSessionsByMonths([FromRoute] int months)
+        {
+            var userId = GetUserId();
+            if (userId == null) return Forbid();
+            var sessions = sessionService.GetSessionsByMonths(months, userId);
+            return Ok(sessions);
+        }
 
         [HttpGet("location/{climbLocationId}")]
         public ActionResult<List<SessionResponseContract>> GetSessionsByClimbLocationId([FromRoute] int climbLocationId)

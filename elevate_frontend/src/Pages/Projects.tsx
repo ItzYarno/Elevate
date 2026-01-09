@@ -84,7 +84,7 @@ const Projects = () => {
         <div className="p-6">
             <div className="flex flex-row justify-between mb-4">
                 <p className="text-3xl text-white font-bold">Mijn projects</p>
-                <button className='bg-red-500 p-3' onClick={() => setIsAddProductModalOpen(true) }>Add project</button>
+                <button className='bg-low-green hover:bg-high-green text-background font-bold py-3 px-4 rounded-lg transition-colors' onClick={() => setIsAddProductModalOpen(true) }>Add project</button>
             </div>
 
             <div className='m-4'>
@@ -116,7 +116,6 @@ const Projects = () => {
             </div>
 
             {<AddProjectModal isOpen={isAddProductModalOpen} setIsOpen={setIsAddProductModalOpen} onProjectCreated={handleProjectCreated}/>}
-
         </div >
 
     );

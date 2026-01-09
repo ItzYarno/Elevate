@@ -11,6 +11,7 @@ public interface ISessionService
     List<SessionResponseContract> GetAllSessions(string userId);
     List<SessionResponseContract> GetSessionsByUserId(string userId);
     List<SessionResponseContract> GetSessionsByClimbLocationId(int climbLocationId, string userId);
+    List<SessionResponseContract> GetSessionsByMonths(int months, string userId);
     SessionResponseContract UpdateSession(int id, SessionRequestContract sessionRequest, string userId);
     void DeleteSession(int id, string userId);
 }
