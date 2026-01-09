@@ -11,7 +11,13 @@ namespace Elevate.Api.Controllers
     [ApiController]
     public class ClimbLocationController(IClimbLocationService climbLocationService) : ControllerBase
     {
+        /// <summary>
+        /// Haalt een specifieke klimlocatie op basis van ID
+        /// </summary>
         [HttpGet("{climbLocationId}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public ActionResult<ClimbLocationResponseContract> GetClimbLocation([FromRoute] int climbLocationId)
         {
             var climbLocation = climbLocationService.GetClimbLocation(climbLocationId);
@@ -19,8 +25,13 @@ namespace Elevate.Api.Controllers
             return Ok(climbLocation);
         }
 
+        /// <summary>
+        /// Haalt alle klimlocaties op
+        /// </summary>
         [AllowAnonymous]
         [HttpGet]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public ActionResult<ClimbLocationResponseContract> GetAllClimbLocations()
         {
             var climbLocations = climbLocationService.GetAllClimbLocations();
@@ -28,14 +39,25 @@ namespace Elevate.Api.Controllers
             return Ok(climbLocations);
         }
 
+        /// <summary>
+        /// Creëert een nieuwe klimlocatie
+        /// </summary>
         [HttpPost]
+        [ProducesResponseType(StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public ActionResult<ClimbLocationResponseContract> CreateClimbLocation([FromBody] ClimbLocationRequestContract climbLocationRequest)
         {
             var climbLocation = climbLocationService.CreateClimbLocation(climbLocationRequest);
             return CreatedAtAction(nameof(GetClimbLocation), new { climbLocationId = climbLocation.Id }, climbLocation);
         }
 
+        /// <summary>
+        /// Werkt een bestaande klimlocatie bij
+        /// </summary>
         [HttpPut("{climbLocationId}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public ActionResult<ClimbLocationResponseContract> UpdateClimbLocation([FromRoute] int climbLocationId, [FromBody] ClimbLocationRequestContract climbLocationRequest)
         {
             try
@@ -49,7 +71,13 @@ namespace Elevate.Api.Controllers
             }
         }
 
+        /// <summary>
+        /// Verwijdert een klimlocatie
+        /// </summary>
         [HttpDelete("{climbLocationId}")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public ActionResult DeleteClimbLocation([FromRoute] int climbLocationId)
         {
             try

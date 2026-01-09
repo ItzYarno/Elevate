@@ -11,7 +11,14 @@ namespace Elevate.Api.Controllers
     [ApiController]
     public class ClimbStatsController(IClimbStatsService climbStatsService) : ControllerBase
     {
+        /// <summary>
+        /// Haalt de volledige klimstatistieken van de gebruiker op
+        /// </summary>
         [HttpGet]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public ActionResult<ClimbStatsResponsecontract> GetClimbStats()
         {
             var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;

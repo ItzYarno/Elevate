@@ -14,7 +14,14 @@ namespace Elevate.Api.Controllers
     {
         private string? GetUserId() => User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
+        /// <summary>
+        /// Haalt een specifieke poging op basis van ID
+        /// </summary>
         [HttpGet("{attemptId}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public ActionResult<AttemptResponseContract> GetAttempt([FromRoute] int attemptId)
         {
             try
@@ -35,7 +42,14 @@ namespace Elevate.Api.Controllers
             }
         }
 
+        /// <summary>
+        /// Haalt alle pogingen van de gebruiker op
+        /// </summary>
         [HttpGet]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public ActionResult<List<AttemptResponseContract>> GetAllAttempts()
         {
             try
@@ -55,7 +69,14 @@ namespace Elevate.Api.Controllers
             }
         }
 
+        /// <summary>
+        /// Haalt alle pogingen voor een specifiek project op
+        /// </summary>
         [HttpGet("project/{projectId}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public ActionResult<List<AttemptResponseContract>> GetAttemptsByProjectId([FromRoute] int projectId)
         {
             try
@@ -75,7 +96,14 @@ namespace Elevate.Api.Controllers
             }
         }
 
+        /// <summary>
+        /// Haalt alle pogingen voor een specifieke sessie op
+        /// </summary>
         [HttpGet("session/{sessionId}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public ActionResult<List<AttemptResponseContract>> GetAttemptsBySessionId([FromRoute] int sessionId)
         {
             try
@@ -95,7 +123,13 @@ namespace Elevate.Api.Controllers
             }
         }
 
+        /// <summary>
+        /// Creëert een nieuwe poging
+        /// </summary>
         [HttpPost]
+        [ProducesResponseType(StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
         public ActionResult<AttemptResponseContract> CreateAttempt([FromBody] AttemptRequestContract attemptRequest)
         {
             try
@@ -111,7 +145,14 @@ namespace Elevate.Api.Controllers
             }
         }
 
+        /// <summary>
+        /// Werkt een bestaande poging bij
+        /// </summary>
         [HttpPut("{attemptId}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public ActionResult<AttemptResponseContract> UpdateAttempt([FromRoute] int attemptId, [FromBody] AttemptRequestContract attemptRequest)
         {
             try
@@ -131,7 +172,14 @@ namespace Elevate.Api.Controllers
             }
         }
 
+        /// <summary>
+        /// Verwijdert een poging
+        /// </summary>
         [HttpDelete("{attemptId}")]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public ActionResult DeleteAttempt([FromRoute] int attemptId)
         {
             try

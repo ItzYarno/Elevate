@@ -11,7 +11,13 @@ namespace Elevate.Api.Controllers
     [ApiController]
     public class GradeController(IGradeService gradeService) : ControllerBase
     {
+        /// <summary>
+        /// Haalt een specifieke grade op basis van ID
+        /// </summary>
         [HttpGet("{gradeId}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public ActionResult<GradeResponseContract> GetGrade([FromRoute] int gradeId)
         {
             var grade = gradeService.GetGrade(gradeId);
@@ -19,8 +25,13 @@ namespace Elevate.Api.Controllers
             return Ok(grade);
         }
 
+        /// <summary>
+        /// Haalt alle grades op
+        /// </summary>
         [AllowAnonymous]
         [HttpGet]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public ActionResult<GradeResponseContract> GetAllGrades()
         {
             var grades = gradeService.GetAllGrades();
@@ -28,7 +39,12 @@ namespace Elevate.Api.Controllers
             return Ok(grades);
         }
 
+        /// <summary>
+        /// Creëert een nieuwe grade
+        /// </summary>
         [HttpPost]
+        [ProducesResponseType(StatusCodes.Status201Created)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public ActionResult<GradeResponseContract> CreateGrade([FromBody] GradeRequestContract gradeRequest)
         {
             var grade = gradeService.CreateGrade(gradeRequest);

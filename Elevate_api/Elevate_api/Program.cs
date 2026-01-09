@@ -4,9 +4,12 @@ using Elevate.Persistentie.Entities;
 using Elevate.Persistentie.Interfaces;
 using Elevate.Persistentie.Repositorys;
 using Microsoft.EntityFrameworkCore;
+using Scalar.AspNetCore;
 using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddOpenApi();
 
 var connectionString = builder.Configuration.GetConnectionString("ConnectionString");
 
@@ -46,15 +49,18 @@ builder.Services.AddCors(options =>
 });
 
 builder.Services.AddAuthentication()
-    .AddJwtBearer(options => 
+    .AddJwtBearer(options =>
     {
-        options.Authority = "https://localhost:5001"; 
-        options.TokenValidationParameters.ValidateAudience = false; 
+        options.Authority = "https://localhost:5001";
+        options.TokenValidationParameters.ValidateAudience = false;
     });
 
 builder.Services.AddAuthorization();
 
 var app = builder.Build();
+
+app.MapOpenApi();
+app.MapScalarApiReference();
 
 app.UseCors("AllowFrontend");
 app.UseAuthentication();
@@ -63,8 +69,8 @@ app.MapControllers();
 
 using (var scope = app.Services.CreateScope())
 {
-	var db = scope.ServiceProvider.GetRequiredService<ElevateContext>();
-	db.Database.Migrate();
+    var db = scope.ServiceProvider.GetRequiredService<ElevateContext>();
+    db.Database.Migrate();
 }
 
 app.Run();
