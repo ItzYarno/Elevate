@@ -69,7 +69,7 @@ const UserLocationDropdown = ({ onUserLocationSelected }: UserLocationDropdownPr
     return (
         <div className="relative w-full">
             <button
-                className="bg-background rounded-2xl p-3 w-full text-left cursor-pointer"
+                className="bg-secondary-background rounded-2xl p-3 w-full text-left cursor-pointer"
                 onClick={() => setIsOpen(!isOpen)}
                 type="button"
             >
@@ -80,7 +80,7 @@ const UserLocationDropdown = ({ onUserLocationSelected }: UserLocationDropdownPr
             </button>
             {isOpen && (
                 <div
-                    className='absolute z-60 flex flex-col bg-background border border-tertiary-background mt-2 w-full rounded-lg shadow-lg'
+                    className='absolute z-60 flex flex-col bg-secondary-background border border-tertiary-background mt-2 w-full rounded-lg shadow-lg'
                     style={{ maxHeight: '280px' }}
                 >
                     <div className='max-h-70 overflow-y-auto'>

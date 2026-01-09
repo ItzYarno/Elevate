@@ -84,6 +84,7 @@ const ProjectModal = ({ project, setIsOpen, isOpen }: ProjectModalProps) => {
 
             setAttempts([...attempts, response.data]);
             setNewAttemptResult('');
+            setAddingAttempt(false);
         } catch (err) {
             if (axios.isAxiosError(err)) {
                 setSubmitError(err.response?.data?.message || err.message || 'Fout bij toevoegen van poging');
@@ -99,97 +100,151 @@ const ProjectModal = ({ project, setIsOpen, isOpen }: ProjectModalProps) => {
         <Modal
             isOpen={isOpen}
             onClose={() => setIsOpen(false)}
-            title='Project bewerken'
+            title='Project Details'
             size='lg'>
-            <div className="space-y-6">
+            <div className="space-y-5">
                 {/* Project info */}
-                <div>
-                    <div className='flex justify-between items-start'>
-                        <div>
-                            <p className="text-white font-semibold text-lg">{project.route?.name}</p>
-                            <span
-                                className="inline-block px-3 py-1 rounded-full text-sm font-semibold text-white mt-1"
-                                style={{ backgroundColor: project.route?.grade?.color || '#6b7280' }}
-                            >
-                                {project.route?.grade?.name || 'Grade niet gevonden.'}
-                            </span>
+                <div className="bg-tertiary-background p-5 rounded-lg">
+                    <div className='flex justify-between items-start mb-3'>
+                        <div className="flex-1">
+                            <h2 className="text-white font-bold text-xl mb-2">{project.route?.name}</h2>
+                            <div className="flex items-center gap-3">
+                                <span
+                                    className="inline-block px-3 py-1.5 rounded-md text-sm font-semibold text-white shadow-sm transition-all hover:shadow-md"
+                                    style={{ backgroundColor: project.route?.grade?.color || '#6b7280' }}
+                                >
+                                    {project.route?.grade?.name || 'Grade niet gevonden'}
+                                </span>
+                                <span className="text-secondary-foreground text-sm">
+                                    {project.route?.climbLocation?.name}
+                                </span>
+                            </div>
                         </div>
-                        <p className="text-secondary-foreground text-sm">{project.route?.climbLocation?.name}</p>
                     </div>
 
                     {/* Route characteristics */}
-                    <div className="flex gap-3 mt-3 flex-wrap">
-                        <div className="bg-tertiary-background px-3 py-1 rounded-full">
-                            <span className="text-secondary-foreground text-xs">{project.route?.angelType}</span>
-                        </div>
-                        <div className="bg-tertiary-background px-3 py-1 rounded-full">
-                            <span className="text-secondary-foreground text-xs">{project.route?.technicalStyle}</span>
-                        </div>
-                        <div className="bg-tertiary-background px-3 py-1 rounded-full">
-                            <span className="text-secondary-foreground text-xs">{project.route?.movementType}</span>
-                        </div>
+                    <div className="flex gap-2 flex-wrap">
+                        {project.route?.angelType && (
+                            <div className="bg-background/40 backdrop-blur-sm px-3 py-1.5 rounded-md transition-all hover:bg-background/60">
+                                <span className="text-white text-xs font-medium">{project.route.angelType}</span>
+                            </div>
+                        )}
+                        {project.route?.technicalStyle && (
+                            <div className="bg-background/40 backdrop-blur-sm px-3 py-1.5 rounded-md transition-all hover:bg-background/60">
+                                <span className="text-white text-xs font-medium">{project.route.technicalStyle}</span>
+                            </div>
+                        )}
+                        {project.route?.movementType && (
+                            <div className="bg-background/40 backdrop-blur-sm px-3 py-1.5 rounded-md transition-all hover:bg-background/60">
+                                <span className="text-white text-xs font-medium">{project.route.movementType}</span>
+                            </div>
+                        )}
                     </div>
                 </div>
 
+                {/* Attempts section */}
                 <div>
-                    <h3 className="text-white font-semibold mb-3">Pogingen ({attempts.length})</h3>
+                    <div className="flex items-center justify-between mb-3">
+                        <h3 className="text-white font-semibold text-lg">
+                            Pogingen <span className="text-secondary-foreground text-sm font-normal ml-1">({attempts.length})</span>
+                        </h3>
+                    </div>
+                    
                     {loading ? (
-                        <LoadingView message="Pogingen laden..." />
+                        <div className="py-6">
+                            <LoadingView message="Pogingen laden..." />
+                        </div>
                     ) : error ? (
-                        <ErrorView message={error} />
+                        <div className="py-4">
+                            <ErrorView message={error} />
+                        </div>
                     ) : attempts.length === 0 ? (
-                        <NoItemsView message="Nog geen pogingen" />
+                        <div className="bg-tertiary-background/30 rounded-lg p-6 text-center">
+                            <NoItemsView message="Nog geen pogingen geregistreerd" />
+                        </div>
                     ) : (
-                        <div className="space-y-2 max-h-48 overflow-y-auto">
+                        <div className="space-y-2.5 max-h-64 overflow-y-auto pr-2">
                             {attempts.map((attempt, index) => (
-                                <div key={attempt.id} className="bg-tertiary-background p-3 rounded-lg">
-                                    <div className="flex justify-between items-start">
-                                        <span className="text-white text-sm">Poging {index + 1}</span>
+                                <div 
+                                    key={attempt.id} 
+                                    className="bg-tertiary-background/60 p-3.5 rounded-lg hover:bg-tertiary-background transition-all duration-150"
+                                >
+                                    <div className="flex justify-between items-center mb-1.5">
+                                        <span className="text-white font-medium text-sm">
+                                            Poging {index + 1}
+                                        </span>
                                         <span className="text-secondary-foreground text-xs">
-                                            {attempt.session?.startSession ? new Date(attempt.session.startSession).toLocaleDateString() : ''}
+                                            {attempt.session?.startSession ? new Date(attempt.session.startSession).toLocaleDateString('nl-NL') : ''}
                                         </span>
                                     </div>
-                                    <p className="text-secondary-foreground text-sm mt-1">{attempt.results}</p>
+                                    <p className="text-secondary-foreground text-sm leading-relaxed">{attempt.results}</p>
                                 </div>
                             ))}
                         </div>
                     )}
-                    <button className="w-full bg-tertiary-background p-3 rounded-lg mt-2 items-center flex justify-between flex-row hover:cursor-pointer border-2 border-transparent hover:border-tertiary-foreground" onClick={() => setAddingAttempt(true)}>
-                        <span className="text-white text-sm">+ Poging </span>
-                        <span className="text-secondary-foreground text-xs">
-                            {new Date().toLocaleDateString()}
-                        </span>
-                    </button>
+                    
+                    {!addingAttempt && (
+                        <button 
+                            className="w-full bg-high-green hover:bg-low-green text-white font-semibold py-3 px-4 rounded-lg mt-4 transition-all" 
+                            onClick={() => setAddingAttempt(true)}
+                        >
+                            + Poging toevoegen
+                        </button>
+                    )}
                 </div>
 
-                {/* Add new attempt */}
-                <div className="border-t border-tertiary-foreground pt-4">
-                    <h3 className="text-white font-semibold mb-3">Nieuwe poging toevoegen</h3>
-                    {submitError && (
-                        <div className="mb-3">
-                            <ErrorView message={submitError} />
+                {addingAttempt && (
+                    <div className="bg-tertiary-background/30 p-4 rounded-lg">
+                        <h3 className="text-white font-semibold mb-3">Nieuwe poging toevoegen</h3>
+                        
+                        {submitError && (
+                            <div className="mb-3">
+                                <ErrorView message={submitError} />
+                            </div>
+                        )}
+                        
+                        <div className="space-y-3">
+                            <div>
+                                <label className="text-secondary-foreground text-sm block mb-1.5">Resultaat</label>
+                                <textarea
+                                    value={newAttemptResult}
+                                    onChange={(e) => setNewAttemptResult(e.target.value)}
+                                    placeholder="Beschrijf je poging... bijv. 'Gevallen op move 5, greep was te klein'"
+                                    rows={3}
+                                    className="w-full bg-background text-white px-3 py-2.5 rounded-lg border border-tertiary-foreground focus:border-high-green focus:outline-none focus:ring-1 focus:ring-high-green/50 transition-all resize-none placeholder-secondary-foreground/50"
+                                />
+                            </div>
+                            
+                            <div className="flex gap-2">
+                                <button
+                                    onClick={handleAddAttempt}
+                                    disabled={submitting || !newAttemptResult.trim()}
+                                    className="flex-1 bg-high-green hover:bg-low-green disabled:bg-tertiary-foreground text-white font-semibold py-2.5 px-4 rounded-lg transition-all disabled:cursor-not-allowed cursor-pointer shadow-sm hover:shadow-md"
+                                >
+                                    {submitting ? (
+                                        <span className="flex items-center justify-center gap-2">
+                                            <svg className="animate-spin h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                                                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                            </svg>
+                                            Toevoegen...
+                                        </span>
+                                    ) : 'Toevoegen'}
+                                </button>
+                                <button
+                                    onClick={() => {
+                                        setAddingAttempt(false);
+                                        setNewAttemptResult('');
+                                        setSubmitError(null);
+                                    }}
+                                    className="px-4 py-2.5 bg-secondary-background hover:bg-tertiary-background text-secondary-foreground hover:text-white rounded-lg transition-all font-medium"
+                                >
+                                    Annuleren
+                                </button>
+                            </div>
                         </div>
-                    )}
-                    <div className="space-y-3">
-                        <div>
-                            <label className="text-secondary-foreground text-sm block mb-1">Resultaat</label>
-                            <input
-                                type="text"
-                                value={newAttemptResult}
-                                onChange={(e) => setNewAttemptResult(e.target.value)}
-                                placeholder="bijv. Gevallen op move 5, bijna top..."
-                                className="w-full bg-tertiary-background text-white px-3 py-2 rounded-lg border border-tertiary-foreground focus:border-secondary-foreground focus:outline-none"
-                            />
-                        </div>
-                        <button
-                            onClick={handleAddAttempt}
-                            disabled={submitting || !newAttemptResult.trim()}
-                            className="w-full bg-icon-brown hover:bg-active-icon-brown disabled:bg-tertiary-foreground text-background font-bold py-2 px-4 rounded-lg transition-colors disabled:cursor-not-allowed cursor-pointer"
-                        >
-                            {submitting ? 'Toevoegen...' : 'Poging toevoegen'}
-                        </button>
                     </div>
-                </div>
+                )}
             </div>
         </Modal>
     )
