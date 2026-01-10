@@ -5,6 +5,7 @@ import EventBox from './EventBox';
 import LoadingView from '../../../Layouts/Feedbacks/LoadingView';
 import ErrorView from '../../../Layouts/Feedbacks/ErrorView';
 import NoItemsView from '../../../Layouts/Feedbacks/NoItemsView';
+import { CalendarDate } from '@solar-icons/react';
 
 const EventListing = () => {
     const { user, isAuthenticated } = useAuth();
@@ -82,7 +83,7 @@ const EventListing = () => {
             <div className="bg-secondary-background rounded-lg p-6">
                 <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center gap-2">
-                        <span className="text-2xl">📅</span>
+                        <span className='text-3xl'><CalendarDate/></span>
                         <h3 className="text-white text-lg font-bold">Opkomende events</h3>
                     </div>
                 </div>

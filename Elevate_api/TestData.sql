@@ -11,11 +11,11 @@ DELETE FROM [Grade];
 DELETE FROM [ClimbLocation];
 
 SET IDENTITY_INSERT [ClimbLocation] ON;
-INSERT INTO [ClimbLocation] (Id, Name, Address, Type) VALUES (1, 'Boulder Gym Alpha', '123 Boulder St', 0);
-INSERT INTO [ClimbLocation] (Id, Name, Address, Type) VALUES (2, 'Lead Gym Beta', '456 Lead Ave', 1);
-INSERT INTO [ClimbLocation] (Id, Name, Address, Type) VALUES (3, 'Toprope Center Gamma', '789 Toprope Rd', 2);
-INSERT INTO [ClimbLocation] (Id, Name, Address, Type) VALUES (4, 'Boulder Gym Delta', '321 Delta St', 0);
-INSERT INTO [ClimbLocation] (Id, Name, Address, Type) VALUES (5, 'Lead Gym Epsilon', '654 Epsilon Ave', 1);
+INSERT INTO [ClimbLocation] (Id, Name, Address, Type, Url) VALUES (1, 'Boulder Gym Alpha', '123 Boulder St', 0, 'https://desendblob.blob.core.windows.net/plategrond/Map%206.png');
+INSERT INTO [ClimbLocation] (Id, Name, Address, Type, Url) VALUES (2, 'Lead Gym Beta', '456 Lead Ave', 1, 'https://desendblob.blob.core.windows.net/plategrond/Map%202.png');
+INSERT INTO [ClimbLocation] (Id, Name, Address, Type, Url) VALUES (3, 'Toprope Center Gamma', '789 Toprope Rd', 2, 'https://desendblob.blob.core.windows.net/plategrond/Map%203.png');
+INSERT INTO [ClimbLocation] (Id, Name, Address, Type, Url) VALUES (4, 'Boulder Gym Delta', '321 Delta St', 0, 'https://desendblob.blob.core.windows.net/plategrond/Map%204.png');
+INSERT INTO [ClimbLocation] (Id, Name, Address, Type, Url) VALUES (5, 'Lead Gym Epsilon', '654 Epsilon Ave', 1, 'https://desendblob.blob.core.windows.net/plategrond/Map%205.png');
 SET IDENTITY_INSERT [ClimbLocation] OFF;
 
 SET IDENTITY_INSERT [Grade] ON;
