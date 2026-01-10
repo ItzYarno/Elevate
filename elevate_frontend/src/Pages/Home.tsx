@@ -1,6 +1,5 @@
 import MonthlySession from "../Components/General/Page/Home/MonthlySession";
 import CurrentProjects from "../Components/General/Page/Home/CurrentProjects";
-import NextGoal from "../Components/General/Page/Home/NextGoal";
 import StartSessionModal from "../Components/General/Modals/StartSessionModal";
 import LoadingView from "../Components/Layouts/Feedbacks/LoadingView";
 import ErrorView from "../Components/Layouts/Feedbacks/ErrorView";
@@ -8,6 +7,8 @@ import { useState } from "react";
 import axios from "axios";
 import { useAuth } from "react-oidc-context";
 import ClimbingStats from "../Components/General/Page/Home/ClimbingStats";
+import EventBox from "../Components/General/Page/Home/EventBox";
+import EventListing from "../Components/General/Page/Home/EventListing";
 
 const API_BASE_URL = 'http://localhost:5044';
 
@@ -105,7 +106,7 @@ export default function Home() {
               )}
             </button>
           </div>
-          <NextGoal />
+          <EventListing/>
         </div>
       </div>
 

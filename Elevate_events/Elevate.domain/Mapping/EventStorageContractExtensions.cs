@@ -10,6 +10,7 @@ public static class EventStorageContractExtensions
         return new EventModel
         {
             Id = contract.id,
+            Name = contract.name,
             ClimbLocationId = contract.climbLocationId,
             DateTime = contract.dateTime,
             Discription = contract.discription,

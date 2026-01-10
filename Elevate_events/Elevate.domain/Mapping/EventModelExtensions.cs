@@ -10,6 +10,7 @@ public static class EventModelExtensions
     {
         return new EventStorageContract(
             id: model.Id ?? Guid.NewGuid().ToString(),
+            name: model.Name,
             climbLocationId: model.ClimbLocationId,
             dateTime: model.DateTime,
             discription: model.Discription,
@@ -21,6 +22,7 @@ public static class EventModelExtensions
     {
         return new EventResponseContract(
             Id: model.Id ?? string.Empty,
+            Name: model.Name,
             ClimbLocationId: model.ClimbLocationId,
             DateTime: model.DateTime,
             Discription: model.Discription,
