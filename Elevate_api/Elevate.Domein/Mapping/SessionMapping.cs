@@ -27,7 +27,7 @@ public static class SessionMapping
         {
             UserId = sessionRequest.UserId,
             ClimbLocationId = sessionRequest.ClimbLocationId,
-            StartSession = sessionRequest.StartSession ?? DateTime.Now,
+            StartSession = sessionRequest.StartSession ?? DateTime.UtcNow,
             EndSession = sessionRequest.EndSession
         };
     }

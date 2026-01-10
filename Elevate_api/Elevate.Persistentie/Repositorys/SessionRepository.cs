@@ -49,9 +49,9 @@ public class SessionRepository(ElevateContext dbContext) : ISessionRepository
     public List<Session> GetSessionsByMonths(int months, string userId)
     {
         // months parameter = aantal maanden terug vanaf vandaag (0 = alleen deze maand)
-        var startDate = DateTime.Now.AddMonths(-months);
+        var startDate = DateTime.UtcNow.AddMonths(-months);
         // Zet start datum op begin van die maand voor consistentie
-        startDate = new DateTime(startDate.Year, startDate.Month, 1);
+        startDate = new DateTime(startDate.Year, startDate.Month, 1, 0, 0, 0, DateTimeKind.Utc);
         
         return dbContext.Session
             .Include(s => s.ClimbLocation)

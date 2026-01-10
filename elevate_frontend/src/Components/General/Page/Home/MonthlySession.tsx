@@ -42,18 +42,27 @@ const MonthlySession = () => {
     }, [user]);
 
     const getDayStatus = (date: Date) => {
-        const dateStr = date.toISOString().split('T')[0];
+        // Gebruik locale datum string voor vergelijking zonder timezone conversie
+        const year = date.getFullYear();
+        const month = date.getMonth();
+        const day = date.getDate();
         
         const hasSession = sessions.some(s => {
-            const sessionDate = new Date(s.startSession || '').toISOString().split('T')[0];
-            return sessionDate === dateStr;
+            if (!s.startSession) return false;
+            const sessionDate = new Date(s.startSession);
+            return sessionDate.getFullYear() === year && 
+                   sessionDate.getMonth() === month && 
+                   sessionDate.getDate() === day;
         });
 
         const hasCompleted = attempts.some(attempt => {
             if (!attempt.session?.startSession) return false;
-            const attemptDate = new Date(attempt.session.startSession).toISOString().split('T')[0];
+            const attemptDate = new Date(attempt.session.startSession);
             const isCompleted = attempt.results === 'Flash' || attempt.results === 'OnSight';
-            return attemptDate === dateStr && isCompleted;
+            return attemptDate.getFullYear() === year && 
+                   attemptDate.getMonth() === month && 
+                   attemptDate.getDate() === day && 
+                   isCompleted;
         });
 
         return { hasSession, hasCompleted };

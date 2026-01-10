@@ -14,7 +14,7 @@ public class SessionService(ISessionRepository sessionRepository) : ISessionServ
     {
         if (sessionRequest.StartSession == null)
         {
-            sessionRequest.StartSession = DateTime.Now;
+            sessionRequest.StartSession = DateTime.UtcNow;
         }
         var sessionEntity = sessionRequest.AsEntity();
         sessionEntity.UserId = userId;
