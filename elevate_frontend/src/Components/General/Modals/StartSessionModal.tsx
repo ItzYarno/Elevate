@@ -39,7 +39,8 @@ const StartSessionModal = ({ isOpen, setIsOpen, onSessionCreated }: StartSession
             const sessionRequest = {
                 UserId: user.profile.sub,
                 ClimbLocationId: selectedUserLocation.climbLocation?.id,
-                StartSession: new Date().toISOString()
+                StartSession: new Date().toISOString(),
+                IsActive: true
             };
 
             const response = await axios.post(

@@ -7,5 +7,6 @@ public class SessionModel
     public DateTime? EndSession { get; set; }
     public string UserId { get; set; }
     public int ClimbLocationId { get; set; }
+    public bool IsActive { get; set; }
     public ClimbLocationModel ClimbLocation { get; set; }
 }

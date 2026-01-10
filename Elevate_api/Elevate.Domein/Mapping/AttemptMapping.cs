@@ -18,7 +18,7 @@ public static class AttemptMapping
             Results = attemptModel.Results.ToString(),
             AttemptNumber = attemptModel.AttemptNumber,
             Project = attemptModel.Project.AsResponseC(),
-            Session = attemptModel.Session.AsResponseC()
+            Session = attemptModel.Session?.AsResponseC()
         };
     }
 
@@ -43,7 +43,7 @@ public static class AttemptMapping
             Results = attempt.Results,
             AttemptNumber = attempt.AttemptNumber,
             Project = attempt.Project.AsModel(),
-            Session = attempt.Session.AsModel()
+            Session = attempt.Session?.AsModel()
         };
     }
 

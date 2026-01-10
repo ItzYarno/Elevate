@@ -21,7 +21,7 @@ const ProjectModal = ({ project, setIsOpen, isOpen }: ProjectModalProps) => {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [newAttemptResult, setNewAttemptResult] = useState<string>('');
-    const [sessionId, setSessionId] = useState<number>(1);
+    const [sessionId, setSessionId] = useState<number | undefined>(undefined);
     const [submitting, setSubmitting] = useState(false);
     const [submitError, setSubmitError] = useState<string | null>(null);
     const [addingAttempt, setAddingAttempt] = useState<boolean>();

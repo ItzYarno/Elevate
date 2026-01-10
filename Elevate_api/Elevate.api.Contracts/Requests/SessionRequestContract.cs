@@ -8,4 +8,5 @@ public class SessionRequestContract
     public required int ClimbLocationId { get; set; }
     public DateTime? StartSession { get; set; }
     public DateTime? EndSession { get; set; }
+    public bool IsActive { get; set; }
 }

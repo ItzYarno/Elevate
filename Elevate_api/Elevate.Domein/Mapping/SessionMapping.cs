@@ -17,6 +17,7 @@ public static class SessionMapping
             EndSession = sessionModel.EndSession,
             UserId = sessionModel.UserId,
             ClimbLocationId = sessionModel.ClimbLocationId,
+            IsActive = sessionModel.IsActive,
             ClimbLocation = sessionModel.ClimbLocation.AsResponseC()
         };
     }
@@ -28,7 +29,8 @@ public static class SessionMapping
             UserId = sessionRequest.UserId,
             ClimbLocationId = sessionRequest.ClimbLocationId,
             StartSession = sessionRequest.StartSession ?? DateTime.UtcNow,
-            EndSession = sessionRequest.EndSession
+            EndSession = sessionRequest.EndSession,
+            IsActive = sessionRequest.IsActive
         };
     }
 
@@ -41,6 +43,7 @@ public static class SessionMapping
             EndSession = session.EndSession,
             UserId = session.UserId,
             ClimbLocationId = session.ClimbLocationId,
+            IsActive = session.IsActive,
             ClimbLocation = session.ClimbLocation.AsModel()
         };
     }
@@ -53,7 +56,8 @@ public static class SessionMapping
             StartSession = sessionModel.StartSession,
             EndSession = sessionModel.EndSession,
             UserId = sessionModel.UserId,
-            ClimbLocationId = sessionModel.ClimbLocationId
+            ClimbLocationId = sessionModel.ClimbLocationId,
+            IsActive = sessionModel.IsActive
         };
     }
 }

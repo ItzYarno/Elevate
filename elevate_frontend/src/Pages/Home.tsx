@@ -34,7 +34,8 @@ export default function Home() {
       try {
         const updatedSession = {
           ...sessionActive,
-          endSession: new Date().toISOString()
+          endSession: new Date().toISOString(),
+          isActive: false
         };
 
         await axios.put(

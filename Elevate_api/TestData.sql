@@ -170,52 +170,52 @@ SET IDENTITY_INSERT [Project] OFF;
 
 SET IDENTITY_INSERT [Session] ON;
 -- User 0b1669fa sessions
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (1, '2025-01-15 10:00', '2025-01-15 12:00', '0b1669fa-f127-47a1-9437-c4af3c147d3b', 1);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (2, '2025-01-17 14:00', '2025-01-17 16:00', '0b1669fa-f127-47a1-9437-c4af3c147d3b', 2);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (1, '2025-01-15 10:00', '2025-01-15 12:00', '0b1669fa-f127-47a1-9437-c4af3c147d3b', 1, 0);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (2, '2025-01-17 14:00', '2025-01-17 16:00', '0b1669fa-f127-47a1-9437-c4af3c147d3b', 2, 0);
 
 -- Alice's sessions (07e14c59-bf37-4656-88e0-a8f9166c0933) - uitgebreid!
 -- Januari - Maart 2025
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (3, '2025-01-16 14:00', '2025-01-16 16:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 3);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (4, '2025-01-18 15:00', '2025-01-18 17:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 4);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (7, '2025-02-02 10:00', '2025-02-02 12:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 3);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (8, '2025-02-06 14:00', '2025-02-06 16:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 4);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (9, '2025-02-13 15:00', '2025-02-13 17:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 5);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (10, '2025-03-02 10:00', '2025-03-02 12:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 1);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (11, '2025-03-06 14:00', '2025-03-06 16:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 2);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (12, '2025-03-13 15:00', '2025-03-13 17:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 3);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (13, '2025-03-16 15:00', '2025-03-16 17:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 4);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (14, '2025-03-20 10:00', '2025-03-20 12:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 3);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (15, '2025-03-25 14:00', '2025-03-25 16:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 1);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (3, '2025-01-16 14:00', '2025-01-16 16:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 3, 0);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (4, '2025-01-18 15:00', '2025-01-18 17:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 4, 0);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (7, '2025-02-02 10:00', '2025-02-02 12:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 3, 0);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (8, '2025-02-06 14:00', '2025-02-06 16:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 4, 0);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (9, '2025-02-13 15:00', '2025-02-13 17:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 5, 0);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (10, '2025-03-02 10:00', '2025-03-02 12:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 1, 0);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (11, '2025-03-06 14:00', '2025-03-06 16:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 2, 0);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (12, '2025-03-13 15:00', '2025-03-13 17:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 3, 0);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (13, '2025-03-16 15:00', '2025-03-16 17:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 4, 0);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (14, '2025-03-20 10:00', '2025-03-20 12:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 3, 0);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (15, '2025-03-25 14:00', '2025-03-25 16:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 1, 0);
 
 -- April - Juni 2025
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (16, '2025-04-02 10:00', '2025-04-02 13:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 4);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (17, '2025-04-08 14:00', '2025-04-08 17:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 3);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (18, '2025-04-12 09:00', '2025-04-12 12:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 4);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (19, '2025-04-18 15:00', '2025-04-18 18:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 2);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (20, '2025-04-25 10:00', '2025-04-25 13:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 1);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (21, '2025-05-05 14:00', '2025-05-05 17:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 2);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (22, '2025-05-10 10:00', '2025-05-10 13:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 4);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (23, '2025-05-15 15:00', '2025-05-15 18:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 5);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (24, '2025-05-20 09:00', '2025-05-20 12:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 5);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (25, '2025-06-01 10:00', '2025-06-01 14:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 5);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (26, '2025-06-10 14:00', '2025-06-10 17:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 4);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (27, '2025-06-15 10:00', '2025-06-15 13:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 1);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (28, '2025-06-20 15:00', '2025-06-20 18:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 5);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (16, '2025-04-02 10:00', '2025-04-02 13:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 4, 0);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (17, '2025-04-08 14:00', '2025-04-08 17:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 3, 0);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (18, '2025-04-12 09:00', '2025-04-12 12:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 4, 0);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (19, '2025-04-18 15:00', '2025-04-18 18:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 2, 0);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (20, '2025-04-25 10:00', '2025-04-25 13:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 1, 0);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (21, '2025-05-05 14:00', '2025-05-05 17:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 2, 0);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (22, '2025-05-10 10:00', '2025-05-10 13:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 4, 0);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (23, '2025-05-15 15:00', '2025-05-15 18:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 5, 0);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (24, '2025-05-20 09:00', '2025-05-20 12:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 5, 0);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (25, '2025-06-01 10:00', '2025-06-01 14:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 5, 0);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (26, '2025-06-10 14:00', '2025-06-10 17:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 4, 0);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (27, '2025-06-15 10:00', '2025-06-15 13:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 1, 0);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (28, '2025-06-20 15:00', '2025-06-20 18:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 5, 0);
 
 -- Juli - September 2025
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (29, '2025-07-05 10:00', '2025-07-05 14:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 1);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (30, '2025-07-12 14:00', '2025-07-12 18:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 1);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (31, '2025-07-18 09:00', '2025-07-18 13:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 5);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (32, '2025-07-22 15:00', '2025-07-22 19:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 1);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (33, '2025-08-01 10:00', '2025-08-01 14:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 2);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (34, '2025-08-08 14:00', '2025-08-08 18:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 4);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (35, '2025-08-12 10:00', '2025-08-12 14:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 2);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (36, '2025-08-20 15:00', '2025-08-20 19:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 5);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (37, '2025-08-28 09:00', '2025-08-28 13:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 4);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (38, '2025-09-05 10:00', '2025-09-05 14:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 2);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (39, '2025-09-10 14:00', '2025-09-10 18:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 2);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (40, '2025-09-18 10:00', '2025-09-18 15:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 5);
-INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId) VALUES (41, '2025-09-22 14:00', '2025-09-22 17:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 2);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (29, '2025-07-05 10:00', '2025-07-05 14:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 1, 0);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (30, '2025-07-12 14:00', '2025-07-12 18:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 1, 0);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (31, '2025-07-18 09:00', '2025-07-18 13:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 5, 0);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (32, '2025-07-22 15:00', '2025-07-22 19:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 1, 0);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (33, '2025-08-01 10:00', '2025-08-01 14:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 2, 0);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (34, '2025-08-08 14:00', '2025-08-08 18:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 4, 0);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (35, '2025-08-12 10:00', '2025-08-12 14:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 2, 0);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (36, '2025-08-20 15:00', '2025-08-20 19:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 5, 0);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (37, '2025-08-28 09:00', '2025-08-28 13:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 4, 0);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (38, '2025-09-05 10:00', '2025-09-05 14:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 2, 0);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (39, '2025-09-10 14:00', '2025-09-10 18:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 2, 0);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (40, '2025-09-18 10:00', '2025-09-18 15:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 5, 0);
+INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, IsActive) VALUES (41, '2025-09-22 14:00', '2025-09-22 17:00', '07e14c59-bf37-4656-88e0-a8f9166c0933', 2, 0);
 SET IDENTITY_INSERT [Session] OFF;
 
 SET IDENTITY_INSERT [Attempt] ON;

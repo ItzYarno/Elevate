@@ -4,6 +4,7 @@ interface Session {
   endSession?: string;
   userId: number;
   climbLocationId: number;
+  isActive: boolean;
   user?: User;
   climbLocation?: ClimbLocation;
 }

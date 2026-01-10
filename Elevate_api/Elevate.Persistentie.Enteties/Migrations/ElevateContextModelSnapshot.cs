@@ -39,7 +39,7 @@ namespace Elevate.Persistentie.Entities.Migrations
                     b.Property<int>("Results")
                         .HasColumnType("int");
 
-                    b.Property<int>("SessionId")
+                    b.Property<int?>("SessionId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
@@ -190,6 +190,9 @@ namespace Elevate.Persistentie.Entities.Migrations
                     b.Property<DateTime?>("EndSession")
                         .HasColumnType("datetime2");
 
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
                     b.Property<DateTime?>("StartSession")
                         .HasColumnType("datetime2");
 
@@ -248,8 +251,7 @@ namespace Elevate.Persistentie.Entities.Migrations
                     b.HasOne("Elevate.Persistentie.Entities.Session", "Session")
                         .WithMany("Attempts")
                         .HasForeignKey("SessionId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Project");
 
