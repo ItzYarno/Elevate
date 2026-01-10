@@ -56,6 +56,12 @@ public class SessionService(ISessionRepository sessionRepository) : ISessionServ
             .ToList();
     }
 
+    public SessionResponseContract? GetLatestSession(string userId)
+    {
+        var session = sessionRepository.GetLatestSession(userId);
+        return session?.AsModel().AsResponseC();
+    }
+
     public SessionResponseContract UpdateSession(int id, SessionRequestContract sessionRequest, string userId)
     {
         var existingSession = sessionRepository.GetSession(id, userId);

@@ -47,6 +47,23 @@ namespace Elevate.Api.Controllers
         }
 
         /// <summary>
+        /// Haalt de laatste sessie van de ingelogde gebruiker op
+        /// </summary>
+        [HttpGet("latest")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status403Forbidden)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public ActionResult<SessionResponseContract> GetLatestSession()
+        {
+            var userId = GetUserId();
+            if (userId == null) return Forbid();
+            var session = sessionService.GetLatestSession(userId);
+            if (session == null) return NotFound();
+            return Ok(session);
+        }
+
+        /// <summary>
         /// Haalt sessies op van de laatste X maanden
         /// </summary>
         [HttpGet("months/{months}")]

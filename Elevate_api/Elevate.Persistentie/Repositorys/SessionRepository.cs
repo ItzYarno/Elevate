@@ -60,6 +60,15 @@ public class SessionRepository(ElevateContext dbContext) : ISessionRepository
             .ToList();
     }
 
+    public Session? GetLatestSession(string userId)
+    {
+        return dbContext.Session
+            .Include(s => s.ClimbLocation)
+            .Where(s => s.UserId == userId)
+            .OrderByDescending(s => s.StartSession)
+            .FirstOrDefault();
+    }
+
     public Session UpdateSession(Session session, string userId)
     {
         var existing = dbContext.Session.FirstOrDefault(s => s.Id == session.Id && s.UserId == userId);
