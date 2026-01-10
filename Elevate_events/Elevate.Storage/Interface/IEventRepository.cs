@@ -7,4 +7,5 @@ public interface IEventRepository
 {
     Task<EventStorageContract> CreateAsync(EventStorageContract eventStorage);
     Task<EventStorageContract?> GetAsync(string id);
+    Task<IEnumerable<EventStorageContract>> GetAllAsync();
 }

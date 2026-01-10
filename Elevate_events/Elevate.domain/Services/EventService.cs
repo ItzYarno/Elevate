@@ -28,4 +28,10 @@ public class EventService(IEventRepository eventRepository) : IEventService
         var eventRecord = await eventRepository.GetAsync(id);
         return eventRecord?.AsModel().AsResponseContract();
     }
+
+    public async Task<IEnumerable<EventResponseContract>> GetAllEventsAsync()
+    {
+        var eventRecords = await eventRepository.GetAllAsync();
+        return eventRecords.Select(e => e.AsModel().AsResponseContract());
+    }
 }

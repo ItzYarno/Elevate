@@ -1,6 +1,7 @@
 using Elevate.api.contracts.Request;
 using Elevate.api.contracts.Response;
 using Elevate.domain.Interface;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -8,6 +9,7 @@ namespace Elevate.api.Controllers
 {
     [Route("event")]
     [ApiController]
+    [Authorize]
     public class EventController(IEventService eventService) : ControllerBase
     {
         [HttpPost]
@@ -27,6 +29,13 @@ namespace Elevate.api.Controllers
             if (result is null)
                 return NotFound();
 
+            return Ok(result);
+        }
+
+        [HttpGet]
+        public async Task<ActionResult<IEnumerable<EventResponseContract>>> GetAllEventsAsync()
+        {
+            var result = await eventService.GetAllEventsAsync();
             return Ok(result);
         }
     }

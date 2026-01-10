@@ -30,6 +30,22 @@ public class EventRepository(IOptions<EventRepositoryOptions> options) : IEventR
         return itemResponse.Resource;
     }
 
+    public async Task<IEnumerable<EventStorageContract>> GetAllAsync()
+    {
+        var container = GetCosmosContainer();
+        var query = new QueryDefinition("SELECT * FROM c");
+        var iterator = container.GetItemQueryIterator<EventStorageContract>(query);
+        
+        var results = new List<EventStorageContract>();
+        while (iterator.HasMoreResults)
+        {
+            var response = await iterator.ReadNextAsync();
+            results.AddRange(response);
+        }
+        
+        return results;
+    }
+
     private Container GetCosmosContainer()
     {
         var client = new CosmosClient(options.Value.Connectionstring);

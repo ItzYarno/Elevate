@@ -9,5 +9,6 @@ public interface IEventService
     Task<EventResponseContract> CreateEventAsync(
             EventRequestContract eventRequest);
     Task<EventResponseContract?> GetEventAsync(
-        string id); 
+        string id);
+    Task<IEnumerable<EventResponseContract>> GetAllEventsAsync();
 }
