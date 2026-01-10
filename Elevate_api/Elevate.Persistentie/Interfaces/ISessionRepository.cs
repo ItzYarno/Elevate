@@ -10,6 +10,7 @@ public interface ISessionRepository
     List<Session> GetSessionsByUserId(string userId);
     List<Session> GetSessionsByClimbLocationId(int climbLocationId, string userId);
     List<Session> GetSessionsByMonths(int months, string userId);
+    Session? GetLatestSession(string userId);
     Session CreateSession(Session session);
     Session UpdateSession(Session session, string userId);
     void DeleteSession(int id, string userId);
