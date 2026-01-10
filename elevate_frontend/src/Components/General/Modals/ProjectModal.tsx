@@ -2,10 +2,10 @@ import { type Dispatch, type SetStateAction, useState, useEffect } from 'react'
 import Modal from './Modal';
 import axios from 'axios';
 import { useAuth } from 'react-oidc-context';
-import { getAngelTypeLabel, getTechnicalStyleLabel, getMovementTypeLabel } from '../../../utils/enumHelpers';
 import LoadingView from '../../Layouts/Feedbacks/LoadingView';
 import ErrorView from '../../Layouts/Feedbacks/ErrorView';
 import NoItemsView from '../../Layouts/Feedbacks/NoItemsView';
+import ResultsDropdown from '../Attempt/ResultsDropdown';
 
 const API_BASE_URL = 'http://localhost:5044';
 
@@ -72,7 +72,8 @@ const ProjectModal = ({ project, setIsOpen, isOpen }: ProjectModalProps) => {
                 {
                     projectId: project.id,
                     sessionId: sessionId,
-                    results: newAttemptResult
+                    results: newAttemptResult,
+                    attemptNumber: attempts.length + 1
                 },
                 {
                     headers: {
@@ -96,10 +97,17 @@ const ProjectModal = ({ project, setIsOpen, isOpen }: ProjectModalProps) => {
         }
     };
 
+    const ProjectModalClose = () => {
+        setError(null)
+        setAddingAttempt(false)
+        setSubmitError(null)
+        setIsOpen(false)
+    }
+
     return (
         <Modal
             isOpen={isOpen}
-            onClose={() => setIsOpen(false)}
+            onClose={() => ProjectModalClose()}
             title='Project Details'
             size='lg'>
             <div className="space-y-5">
@@ -149,7 +157,7 @@ const ProjectModal = ({ project, setIsOpen, isOpen }: ProjectModalProps) => {
                             Pogingen <span className="text-secondary-foreground text-sm font-normal ml-1">({attempts.length})</span>
                         </h3>
                     </div>
-                    
+
                     {loading ? (
                         <div className="py-6">
                             <LoadingView message="Pogingen laden..." />
@@ -164,14 +172,14 @@ const ProjectModal = ({ project, setIsOpen, isOpen }: ProjectModalProps) => {
                         </div>
                     ) : (
                         <div className="space-y-2.5 max-h-64 overflow-y-auto pr-2">
-                            {attempts.map((attempt, index) => (
-                                <div 
-                                    key={attempt.id} 
+                            {attempts.map((attempt) => (
+                                <div
+                                    key={attempt.id}
                                     className="bg-tertiary-background/60 p-3.5 rounded-lg hover:bg-tertiary-background transition-all duration-150"
                                 >
                                     <div className="flex justify-between items-center mb-1.5">
                                         <span className="text-white font-medium text-sm">
-                                            Poging {index + 1}
+                                            Poging {attempt.attemptNumber}
                                         </span>
                                         <span className="text-secondary-foreground text-xs">
                                             {attempt.session?.startSession ? new Date(attempt.session.startSession).toLocaleDateString('nl-NL') : ''}
@@ -182,10 +190,10 @@ const ProjectModal = ({ project, setIsOpen, isOpen }: ProjectModalProps) => {
                             ))}
                         </div>
                     )}
-                    
+
                     {!addingAttempt && (
-                        <button 
-                            className="w-full bg-high-green hover:bg-low-green text-white font-semibold py-3 px-4 rounded-lg mt-4 transition-all" 
+                        <button
+                            className="w-full bg-high-green hover:bg-low-green text-white font-semibold py-3 px-4 rounded-lg mt-4 transition-all"
                             onClick={() => setAddingAttempt(true)}
                         >
                             + Poging toevoegen
@@ -196,25 +204,22 @@ const ProjectModal = ({ project, setIsOpen, isOpen }: ProjectModalProps) => {
                 {addingAttempt && (
                     <div className="bg-tertiary-background/30 p-4 rounded-lg">
                         <h3 className="text-white font-semibold mb-3">Nieuwe poging toevoegen</h3>
-                        
+
                         {submitError && (
                             <div className="mb-3">
                                 <ErrorView message={submitError} />
                             </div>
                         )}
-                        
+
                         <div className="space-y-3">
                             <div>
-                                <label className="text-secondary-foreground text-sm block mb-1.5">Resultaat</label>
-                                <textarea
-                                    value={newAttemptResult}
-                                    onChange={(e) => setNewAttemptResult(e.target.value)}
-                                    placeholder="Beschrijf je poging... bijv. 'Gevallen op move 5, greep was te klein'"
-                                    rows={3}
-                                    className="w-full bg-background text-white px-3 py-2.5 rounded-lg border border-tertiary-foreground focus:border-high-green focus:outline-none focus:ring-1 focus:ring-high-green/50 transition-all resize-none placeholder-secondary-foreground/50"
+                                <label className="text-secondary-foreground text-sm block mb-1.5">Resultaat Type</label>
+                                <ResultsDropdown
+                                    onResultSelected={setNewAttemptResult}
+                                    selectedValue={newAttemptResult}
                                 />
                             </div>
-                            
+
                             <div className="flex gap-2">
                                 <button
                                     onClick={handleAddAttempt}
@@ -223,10 +228,6 @@ const ProjectModal = ({ project, setIsOpen, isOpen }: ProjectModalProps) => {
                                 >
                                     {submitting ? (
                                         <span className="flex items-center justify-center gap-2">
-                                            <svg className="animate-spin h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                                                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                                            </svg>
                                             Toevoegen...
                                         </span>
                                     ) : 'Toevoegen'}

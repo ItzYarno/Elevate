@@ -3,6 +3,7 @@ interface Attempt {
   projectId: number;
   sessionId: number;
   results: string;
+  attemptNumber: number;
   project?: Project;
   session?: Session;
 }
