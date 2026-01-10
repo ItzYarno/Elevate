@@ -55,7 +55,7 @@ namespace Elevate.Api.Controllers
             try
             {
                 var UserId = GetUserId();
-                // if (UserId == null) return Forbid();
+                if (UserId == null) return Forbid();
                 var attempts = attemptService.GetAllAttempts(UserId);
                 return Ok(attempts);
             }

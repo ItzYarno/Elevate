@@ -16,6 +16,7 @@ public static class AttemptMapping
             ProjectId = attemptModel.ProjectId,
             SessionId = attemptModel.SessionId,
             Results = attemptModel.Results.ToString(),
+            AttemptNumber = attemptModel.AttemptNumber,
             Project = attemptModel.Project.AsResponseC(),
             Session = attemptModel.Session.AsResponseC()
         };
@@ -27,7 +28,8 @@ public static class AttemptMapping
         {
             ProjectId = attemptRequest.ProjectId,
             SessionId = attemptRequest.SessionId,
-            Results = Enum.Parse<Results>(attemptRequest.Results)
+            Results = Enum.Parse<Results>(attemptRequest.Results),
+            AttemptNumber = attemptRequest.AttemptNumber
         };
     }
 
@@ -39,6 +41,7 @@ public static class AttemptMapping
             ProjectId = attempt.ProjectId,
             SessionId = attempt.SessionId,
             Results = attempt.Results,
+            AttemptNumber = attempt.AttemptNumber,
             Project = attempt.Project.AsModel(),
             Session = attempt.Session.AsModel()
         };
@@ -51,7 +54,8 @@ public static class AttemptMapping
             Id = attemptModel.Id ?? 0,
             ProjectId = attemptModel.ProjectId,
             SessionId = attemptModel.SessionId,
-            Results = attemptModel.Results
+            Results = attemptModel.Results,
+            AttemptNumber = attemptModel.AttemptNumber
         };
     }
 }
