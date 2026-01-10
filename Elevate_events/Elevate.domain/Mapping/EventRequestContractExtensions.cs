@@ -8,6 +8,7 @@ public static class EventRequestContractExtensions
     {
         return new EventModel
         {
+            Name = contract.Name,
             ClimbLocationId = contract.ClimbLocationId,
             DateTime = contract.DateTime,
             Discription = contract.Discription,
