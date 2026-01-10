@@ -37,7 +37,7 @@ export function LocationGuard({ children }: LocationGuardProps) {
             },
           }
         );
-        
+
         setHasLocation(response.data && response.data.length > 0);
       } catch (error) {
         setHasLocation(false);
