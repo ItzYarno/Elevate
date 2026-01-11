@@ -8,7 +8,7 @@ import { AuthProvider } from 'react-oidc-context';
 const settings: UserManagerSettings = {
   authority: import.meta.env.VITE_BASEURL_IS,
   client_id: "frontend-prod",
-  redirect_uri: import.meta.env.VITE_BASEURL_API,
+  redirect_uri: import.meta.env.VITE_FRONTEND_BASE_URL,
   response_type: "code",
   scope: "openid profile",
   monitorSession: true,
