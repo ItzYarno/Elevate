@@ -12,21 +12,21 @@ public class AttemptService(IAttemptRepository attemptRepository, IProjectServic
 {
     public AttemptResponseContract CreateAttempt(AttemptRequestContract attemptRequest, string UserId)
     {
-        // Business rule: Validate project ownership
         var project = projectService.GetProject(attemptRequest.ProjectId, UserId);
         if (project == null || project.UserId != UserId)
         {
             throw new UnauthorizedAccessException("You do not have permission to create an attempt for this project.");
         }
 
-        // Business rule: Validate session ownership
-        var session = sessionService.GetSession(attemptRequest.SessionId, UserId);
-        if (session == null || session.UserId != UserId)
+        if (attemptRequest.SessionId.HasValue)
         {
-            throw new UnauthorizedAccessException("You do not have permission to create an attempt for this session.");
+            var session = sessionService.GetSession(attemptRequest.SessionId.Value, UserId);
+            if (session == null || session.UserId != UserId)
+            {
+                throw new UnauthorizedAccessException("You do not have permission to create an attempt for this session.");
+            }
         }
 
-        // Orchestration: Map, create, and return
         var attemptEntity = attemptRequest.AsEntity();
         var createdAttempt = attemptRepository.CreateAttempt(attemptEntity);
         return createdAttempt.AsModel().AsResponseC();
@@ -36,7 +36,7 @@ public class AttemptService(IAttemptRepository attemptRepository, IProjectServic
     {
         // Data retrieval: Delegate filtering to repository
         var attempts = attemptRepository.GetAllAttemptsByUserId(UserId);
-        
+
         // Mapping: Transform to response contracts
         return attempts.Select(a => a.AsModel().AsResponseC()).ToList();
     }
@@ -58,7 +58,7 @@ public class AttemptService(IAttemptRepository attemptRepository, IProjectServic
     {
         // Data retrieval: Delegate filtering to repository
         var attempts = attemptRepository.GetAttemptsByProjectIdAndUserId(projectId, UserId);
-        
+
         // Mapping: Transform to response contracts
         return attempts.Select(a => a.AsModel().AsResponseC()).ToList();
     }

@@ -1,9 +1,10 @@
 import MonthlySession from "../Components/General/Page/Home/MonthlySession";
 import CurrentProjects from "../Components/General/Page/Home/CurrentProjects";
 import StartSessionModal from "../Components/General/Modals/StartSessionModal";
+import FinishOldSessionModal from "../Components/General/Modals/FinishOldSessionModal";
 import LoadingView from "../Components/Layouts/Feedbacks/LoadingView";
 import ErrorView from "../Components/Layouts/Feedbacks/ErrorView";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import axios from "axios";
 import { useAuth } from "react-oidc-context";
 import ClimbingStats from "../Components/General/Page/Home/ClimbingStats";
@@ -15,10 +16,64 @@ const API_BASE_URL = 'http://localhost:5044';
 export default function Home() {
   const { user } = useAuth();
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isFinishOldSessionModalOpen, setIsFinishOldSessionModalOpen] = useState(false);
+  const [oldSession, setOldSession] = useState<Session | null>(null);
   const [sessionActive, setSessionActive] = useState<Session | null>();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sessionRefreshKey, setSessionRefreshKey] = useState(0);
+
+  // Check of de laatste sessie van vandaag is en nog actief moet zijn
+  useEffect(() => {
+    const checkLastSession = async () => {
+      if (!user) return;
+
+      try {
+        const response = await axios.get(
+          `${API_BASE_URL}/session/latest`,
+          {
+            headers: {
+              'Authorization': `Bearer ${user.access_token}`,
+            }
+          }
+        );
+
+        const lastSession: Session = response.data;
+
+        // Check of de laatste sessie geen eindtijd heeft (endSession is null/undefined)
+        if (!lastSession.endSession && lastSession.startSession) {
+          const sessionDate = new Date(lastSession.startSession);
+          const today = new Date();
+
+          // Check of de session van vandaag is (zelfde dag)
+          const isSameDay = sessionDate.getDate() === today.getDate() &&
+            sessionDate.getMonth() === today.getMonth() &&
+            sessionDate.getFullYear() === today.getFullYear();
+
+          if (isSameDay) {
+            // Zet de sessie als actief
+            setSessionActive(lastSession);
+          } else {
+            // Session is van een andere dag - open modal om af te sluiten
+            setOldSession(lastSession);
+            setIsFinishOldSessionModalOpen(true);
+          }
+        }
+      } catch (err) {
+        // 404 betekent geen sessies gevonden - dat is ok
+        if (axios.isAxiosError(err) && err.response?.status !== 404) {
+          console.error('Fout bij ophalen laatste sessie:', err);
+        }
+      }
+    };
+
+    checkLastSession();
+  }, [user]);
+
+  const onOldSessionFinished = () => {
+    setOldSession(null);
+    setSessionRefreshKey(prev => prev + 1);
+  };
 
   const onSessionCreated = (session: Session) => {
     setSessionActive(session);
@@ -107,7 +162,7 @@ export default function Home() {
               )}
             </button>
           </div>
-          <EventListing/>
+          <EventListing />
         </div>
       </div>
 
@@ -115,6 +170,13 @@ export default function Home() {
         isOpen={isModalOpen}
         setIsOpen={setIsModalOpen}
         onSessionCreated={onSessionCreated}
+      />
+
+      <FinishOldSessionModal
+        isOpen={isFinishOldSessionModalOpen}
+        setIsOpen={setIsFinishOldSessionModalOpen}
+        session={oldSession}
+        onSessionFinished={onOldSessionFinished}
       />
     </div>
   );
