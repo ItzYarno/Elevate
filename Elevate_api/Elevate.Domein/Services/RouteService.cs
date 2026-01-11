@@ -8,14 +8,21 @@ using Elevate.api.Contracts.Requests;
 
 namespace Elevate.Domain.Services;
 
-public class RouteService(IRouteRepository routeRepository) : IRouteService
+public class RouteService(IRouteRepository routeRepository, IClimbLocationService climbLocationService) : IRouteService
 {
     public RouteResponseContract CreateRoute(RouteRequestContract routeRequest)
-        {
+    {
         if (routeRequest.CreateAt == null)
         {
             routeRequest.CreateAt = DateTime.Now;
         }
+
+        var location = climbLocationService.GetClimbLocation(routeRequest.ClimbLocationId);
+        if (location == null)
+        {
+            throw new KeyNotFoundException($"ClimbLocation met id {routeRequest.ClimbLocationId} bestaat niet");
+        }
+
         var routeEntity = routeRequest.AsEntity();
         var createdRoute = routeRepository.CreateRoutes(routeEntity);
         return createdRoute.AsModel().AsResponseC();

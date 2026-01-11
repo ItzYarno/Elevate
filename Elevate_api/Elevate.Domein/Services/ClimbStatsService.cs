@@ -16,7 +16,6 @@ public class ClimbStatsService(IProjectRepository projectRepository) : IClimbSta
         string mediumLevel = "Onbekend";
         if (gradesWithStatus.Count > 0)
         {
-            // Bereken gewogen score per grade: completed projects = 2 punten, active projects = 1 punt
             var gradeScores = gradesWithStatus
                 .Select(g => new
                 {
