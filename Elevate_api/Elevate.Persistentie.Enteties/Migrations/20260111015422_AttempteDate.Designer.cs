@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Elevate.Persistentie.Entities.Migrations
 {
     [DbContext(typeof(ElevateContext))]
-    [Migration("20260109221040_update4")]
-    partial class update4
+    [Migration("20260111015422_AttempteDate")]
+    partial class AttempteDate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -33,6 +33,9 @@ namespace Elevate.Persistentie.Entities.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<DateTime>("AttemptDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<int>("AttemptNumber")
                         .HasColumnType("int");
 
@@ -42,7 +45,7 @@ namespace Elevate.Persistentie.Entities.Migrations
                     b.Property<int>("Results")
                         .HasColumnType("int");
 
-                    b.Property<int>("SessionId")
+                    b.Property<int?>("SessionId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
@@ -193,6 +196,9 @@ namespace Elevate.Persistentie.Entities.Migrations
                     b.Property<DateTime?>("EndSession")
                         .HasColumnType("datetime2");
 
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
                     b.Property<DateTime?>("StartSession")
                         .HasColumnType("datetime2");
 
@@ -251,8 +257,7 @@ namespace Elevate.Persistentie.Entities.Migrations
                     b.HasOne("Elevate.Persistentie.Entities.Session", "Session")
                         .WithMany("Attempts")
                         .HasForeignKey("SessionId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Project");
 

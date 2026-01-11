@@ -12,6 +12,7 @@ public class Attempt
     public int AttemptNumber { get; set; }
     public Project Project { get; set; } = null!;
     public Session? Session { get; set; }
+    public DateTime AttemptDate { get; set; }
 }
 
 

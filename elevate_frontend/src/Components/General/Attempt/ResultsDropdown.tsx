@@ -1,6 +1,5 @@
 import { AltArrowDown } from "@solar-icons/react";
-import { useState, useRef, useEffect } from "react";
-import { createPortal } from "react-dom";
+import { useState, useEffect } from "react";
 
 interface ResultsDropdownProps {
     onResultSelected?: (result: string) => void;
@@ -18,38 +17,12 @@ const ATTEMPT_RESULT_TYPES = [
 const ResultsDropdown = ({ onResultSelected, selectedValue }: ResultsDropdownProps) => {
     const [isOpen, setIsOpen] = useState<boolean>(false);
     const [selectedResult, setSelectedResult] = useState<string>(selectedValue || '');
-    const buttonRef = useRef<HTMLButtonElement>(null);
-    const [dropdownPosition, setDropdownPosition] = useState({ top: 0, left: 0, width: 0 });
 
     useEffect(() => {
-        if (isOpen && buttonRef.current) {
-            const rect = buttonRef.current.getBoundingClientRect();
-            setDropdownPosition({
-                top: rect.bottom + window.scrollY + 8,
-                left: rect.left + window.scrollX,
-                width: rect.width
-            });
+        if (selectedValue) {
+            setSelectedResult(selectedValue);
         }
-    }, [isOpen]);
-
-    useEffect(() => {
-        const handleClickOutside = (event: MouseEvent) => {
-            if (buttonRef.current && !buttonRef.current.contains(event.target as Node)) {
-                const dropdown = document.getElementById('results-dropdown-portal');
-                if (dropdown && !dropdown.contains(event.target as Node)) {
-                    setIsOpen(false);
-                }
-            }
-        };
-
-        if (isOpen) {
-            document.addEventListener('mousedown', handleClickOutside);
-        }
-
-        return () => {
-            document.removeEventListener('mousedown', handleClickOutside);
-        };
-    }, [isOpen]);
+    }, [selectedValue]);
 
     const handleSelectResult = (value: string) => {
         setSelectedResult(value);
@@ -67,7 +40,6 @@ const ResultsDropdown = ({ onResultSelected, selectedValue }: ResultsDropdownPro
     return (
         <div className="relative w-full">
             <button
-                ref={buttonRef}
                 className="bg-secondary-background rounded-2xl p-3 w-full text-left cursor-pointer"
                 onClick={() => setIsOpen(!isOpen)}
                 type="button"
@@ -77,16 +49,10 @@ const ResultsDropdown = ({ onResultSelected, selectedValue }: ResultsDropdownPro
                     <AltArrowDown className={`transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                 </div>
             </button>
-            {isOpen && createPortal(
+            {isOpen && (
                 <div
-                    id="results-dropdown-portal"
-                    className='fixed z-[9999] flex flex-col bg-secondary-background border border-tertiary-background rounded-lg shadow-lg'
-                    style={{ 
-                        top: `${dropdownPosition.top}px`,
-                        left: `${dropdownPosition.left}px`,
-                        width: `${dropdownPosition.width}px`,
-                        maxHeight: '280px'
-                    }}
+                    className='absolute z-60 flex flex-col bg-secondary-background border border-tertiary-background w-full rounded-lg shadow-lg bottom-full mb-2'
+                    style={{ maxHeight: '280px' }}
                 >
                     <div className='max-h-70 overflow-y-auto'>
                         <div className='p-2'>
@@ -101,8 +67,7 @@ const ResultsDropdown = ({ onResultSelected, selectedValue }: ResultsDropdownPro
                             ))}
                         </div>
                     </div>
-                </div>,
-                document.body
+                </div>
             )}
         </div>
     );

@@ -17,6 +17,7 @@ const Projects = () => {
     const [errorLocation, setErrorLocation] = useState<string | null>(null);
     const [activeLocation, setActiveLocation] = useState<UserLocation>();
     const [isAddProductModalOpen, setIsAddProductModalOpen] = useState<boolean>(false);
+    const [projectsRefreshKey, setProjectsRefreshKey] = useState<number>(0);
 
     useEffect(() => {
         if (!isAuthenticated || !user) {
@@ -65,8 +66,9 @@ const Projects = () => {
         fetchLocations();
     }, [isAuthenticated, user]);
 
-    const handleProjectCreated = () => {
-
+    const handleProjectRefresh = () => {
+        // Trigger projects refresh by updating the key
+        setProjectsRefreshKey(prev => prev + 1);
     };
 
     if (!isAuthenticated) {
@@ -108,14 +110,14 @@ const Projects = () => {
                 </div>
                 <div className='mt-6'>
                     {activeLocation && activeLocation.climbLocation ? (
-                        <ProjectsListing location={activeLocation.climbLocation} />
+                        <ProjectsListing key={projectsRefreshKey} location={activeLocation.climbLocation} onAttemptAdded={handleProjectRefresh} />
                     ) : (
                         <NoItemsView message="Selecteer een locatie om projecten te bekijken." />
                     )}
                 </div>
             </div>
 
-            {<AddProjectModal isOpen={isAddProductModalOpen} setIsOpen={setIsAddProductModalOpen} onProjectCreated={handleProjectCreated} />}
+            {<AddProjectModal isOpen={isAddProductModalOpen} setIsOpen={setIsAddProductModalOpen} onProjectCreated={handleProjectRefresh} />}
         </div >
 
     );
