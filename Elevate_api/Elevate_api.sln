@@ -15,8 +15,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Elevate.Persistentie", "Ele
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Elevate.Persistentie.Entities", "Elevate.Persistentie.Enteties\Elevate.Persistentie.Entities.csproj", "{BA67A6E7-07BA-429B-9222-B1E277C69ABD}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Elevate_IdentityServer", "Elevate_IdentityServer\Elevate_IdentityServer.csproj", "{DE5DF045-AA31-4B3E-A0A1-F37E5B7BFD7A}"
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
