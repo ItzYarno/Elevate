@@ -1,1 +1,1 @@
-export const API_BASE_URL = 'http://localhost:5044';
+export const API_BASE_URL = import.meta.env.VITE_BASEURL_API;

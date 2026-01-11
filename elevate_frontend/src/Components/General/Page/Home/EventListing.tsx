@@ -21,7 +21,7 @@ const EventListing = () => {
         }
 
         setLoading(true);
-        axios.get('http://localhost:5055/event', {
+        axios.get(import.meta.env.VITE_BASEURL_EVENT+"/event", {
             headers: {
                 Authorization: `Bearer ${user.access_token}`,
                 'Content-Type': 'application/json',
