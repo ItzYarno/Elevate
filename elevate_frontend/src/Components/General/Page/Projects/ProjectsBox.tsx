@@ -1,8 +1,7 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useAuth } from 'react-oidc-context';
-
-const API_BASE_URL = 'http://localhost:5044';
+import { API_BASE_URL } from '../../../../utils/api';
 
 interface ActiveProjectBoxProps {
     project: Project;

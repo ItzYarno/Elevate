@@ -5,16 +5,17 @@ import FinishOldSessionModal from "../Components/General/Modals/FinishOldSession
 import LoadingView from "../Components/Layouts/Feedbacks/LoadingView";
 import ErrorView from "../Components/Layouts/Feedbacks/ErrorView";
 import { useState, useEffect } from "react";
+import { useToast } from '../Hooks/useToast';
 import axios from "axios";
 import { useAuth } from "react-oidc-context";
 import ClimbingStats from "../Components/General/Page/Home/ClimbingStats";
-import EventBox from "../Components/General/Page/Home/EventBox";
 import EventListing from "../Components/General/Page/Home/EventListing";
 
-const API_BASE_URL = 'http://localhost:5044';
+import { API_BASE_URL } from '../utils/api';
 
 export default function Home() {
   const { user } = useAuth();
+  const toast = useToast();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isFinishOldSessionModalOpen, setIsFinishOldSessionModalOpen] = useState(false);
   const [oldSession, setOldSession] = useState<Session | null>(null);
@@ -73,11 +74,13 @@ export default function Home() {
   const onOldSessionFinished = () => {
     setOldSession(null);
     setSessionRefreshKey(prev => prev + 1);
+    toast.success('Sessie succesvol beëindigd!');
   };
 
   const onSessionCreated = (session: Session) => {
     setSessionActive(session);
     setSessionRefreshKey(prev => prev + 1);
+    toast.success('Sessie gestart!');
   }
 
   const SessionHandler = async () => {
@@ -106,19 +109,23 @@ export default function Home() {
 
         setSessionActive(null);
         setSessionRefreshKey(prev => prev + 1);
+        toast.success('Sessie succesvol beëindigd!');
       }
       catch (err) {
+        let msg = '';
         if (axios.isAxiosError(err)) {
           if (err.response?.status === 401) {
-            setError('Unauthorized - Gelieve opnieuw in te loggen');
+            msg = 'Unauthorized - Gelieve opnieuw in te loggen';
           } else if (err.response?.status === 403) {
-            setError('Forbidden - Je hebt geen toegang tot deze resource');
+            msg = 'Forbidden - Je hebt geen toegang tot deze resource';
           } else {
-            setError(err.response?.data?.message || err.message || 'Sessie beëindigen mislukt');
+            msg = err.response?.data?.message || err.message || 'Sessie beëindigen mislukt';
           }
         } else {
-          setError(err instanceof Error ? err.message : 'Er is een fout opgetreden bij het beëindigen van de sessie');
+          msg = err instanceof Error ? err.message : 'Er is een fout opgetreden bij het beëindigen van de sessie';
         }
+        setError(msg);
+        toast.error(msg);
       } finally {
         setLoading(false);
       }

@@ -1,10 +1,12 @@
 import { useState, type Dispatch, type SetStateAction } from "react";
+import { useToast } from '../../../Hooks/useToast';
 import Modal from "./Modal";
 import axios from "axios";
 import ClimbLocationDropdown from "../Locations/UserLocationDropdown";
 import { useAuth } from 'react-oidc-context';
 import LoadingView from "../../Layouts/Feedbacks/LoadingView";
 import ErrorView from "../../Layouts/Feedbacks/ErrorView";
+import { API_BASE_URL } from '../../../utils/api';
 
 interface StartSessionModalProps {
     isOpen: boolean;
@@ -12,10 +14,9 @@ interface StartSessionModalProps {
     onSessionCreated?: (session: Session) => void;
 }
 
-const API_BASE_URL = 'http://localhost:5044';
-
 const StartSessionModal = ({ isOpen, setIsOpen, onSessionCreated }: StartSessionModalProps) => {
     const { user } = useAuth();
+    const toast = useToast();
     const [selectedUserLocation, setSelectedUserLocation] = useState<UserLocation | null>(null);
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -54,23 +55,27 @@ const StartSessionModal = ({ isOpen, setIsOpen, onSessionCreated }: StartSession
                 }
             );
 
+            toast.success('Sessie gestart!');
             // Success - close modal and refresh
             if (onSessionCreated && response.data) {
                 onSessionCreated(response.data);
             }
             onModalClose();
         } catch (err) {
+            let msg = '';
             if (axios.isAxiosError(err)) {
                 if (err.response?.status === 401) {
-                    setError('Unauthorized - Gelieve opnieuw in te loggen');
+                    msg = 'Unauthorized - Gelieve opnieuw in te loggen';
                 } else if (err.response?.status === 403) {
-                    setError('Forbidden - Je hebt geen toegang tot deze resource');
+                    msg = 'Forbidden - Je hebt geen toegang tot deze resource';
                 } else {
-                    setError(err.response?.data?.message || err.message || 'Sessie aanmaken mislukt');
+                    msg = err.response?.data?.message || err.message || 'Sessie aanmaken mislukt';
                 }
             } else {
-                setError(err instanceof Error ? err.message : 'Er is een fout opgetreden bij het aanmaken van de sessie');
+                msg = err instanceof Error ? err.message : 'Er is een fout opgetreden bij het aanmaken van de sessie';
             }
+            setError(msg);
+            toast.error(msg);
         } finally {
             setSubmitting(false);
         }

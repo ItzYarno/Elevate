@@ -1,17 +1,19 @@
 import { useEffect, useState } from 'react';
+import { useToast } from '../Hooks/useToast';
 import axios from 'axios';
 import { useAuth } from 'react-oidc-context';
-import LocationBox from '../Components/General/Projects/LocationBox';
-import ProjectsListing from '../Components/General/Projects/ProjectsListing';
+import LocationBox from '../Components/General/Page/Projects/LocationBox';
+import ProjectsListing from '../Components/General/Page/Projects/ProjectsListing';
 import LoadingView from '../Components/Layouts/Feedbacks/LoadingView';
 import ErrorView from '../Components/Layouts/Feedbacks/ErrorView';
 import NoItemsView from '../Components/Layouts/Feedbacks/NoItemsView';
 import AddProjectModal from '../Components/General/Modals/AddProjectModal';
 
-const API_BASE_URL = 'http://localhost:5044';
+import { API_BASE_URL } from '../utils/api';
 
 const Projects = () => {
     const { user, isAuthenticated } = useAuth();
+    const toast = useToast();
     const [locations, setLocations] = useState<UserLocation[]>([]);
     const [loadingLocation, setLoadingLocation] = useState(true);
     const [errorLocation, setErrorLocation] = useState<string | null>(null);
@@ -47,17 +49,20 @@ const Projects = () => {
                     setActiveLocation(mainLocation);
                 }
             } catch (err) {
+                let msg = '';
                 if (axios.isAxiosError(err)) {
                     if (err.response?.status === 401) {
-                        setErrorLocation('Unauthorized - Gelieve opnieuw in te loggen');
+                        msg = 'Unauthorized - Gelieve opnieuw in te loggen';
                     } else if (err.response?.status === 403) {
-                        setErrorLocation('Forbidden - Je hebt geen toegang tot deze resource');
+                        msg = 'Forbidden - Je hebt geen toegang tot deze resource';
                     } else {
-                        setErrorLocation(err.response?.data?.message || err.message);
+                        msg = err.response?.data?.message || err.message;
                     }
                 } else {
-                    setErrorLocation(err instanceof Error ? err.message : 'Er is een fout opgetreden');
+                    msg = err instanceof Error ? err.message : 'Er is een fout opgetreden';
                 }
+                setErrorLocation(msg);
+                toast.error(msg);
             } finally {
                 setLoadingLocation(false);
             }

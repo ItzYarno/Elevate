@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useToast } from '../Hooks/useToast';
 import { useAuth } from 'react-oidc-context';
 import axios from 'axios';
 import LoadingView from '../Components/Layouts/Feedbacks/LoadingView';
@@ -7,7 +8,7 @@ import NoItemsView from '../Components/Layouts/Feedbacks/NoItemsView';
 import ChooseLocationBox from '../Components/General/Locations/ChooseLocationBox';
 import GradeSelect from '../Components/General/Grade/GradeSelect';
 
-const API_BASE_URL = 'http://localhost:5044';
+import { API_BASE_URL } from '../utils/api';
 
 interface ChooseLocationProps {
   onLocationSelected: () => void;
@@ -15,6 +16,7 @@ interface ChooseLocationProps {
 
 const ChooseLocation = ({ onLocationSelected }: ChooseLocationProps) => {
   const { user } = useAuth();
+  const toast = useToast();
   const [climbLocations, setClimbLocations] = useState<ClimbLocation[]>([]);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -83,13 +85,17 @@ const ChooseLocation = ({ onLocationSelected }: ChooseLocationProps) => {
         }
       );
 
+      toast.success('Locatie ingesteld!');
       onLocationSelected();
     } catch (err) {
+      let msg = '';
       if (axios.isAxiosError(err)) {
-        setSubmitError(`Fout bij instellen van locatie: ${err.response?.data?.message || err.message}. Probeer het opnieuw.`);
+        msg = `Fout bij instellen van locatie: ${err.response?.data?.message || err.message}. Probeer het opnieuw.`;
       } else {
-        setSubmitError('Fout bij instellen van locatie. Probeer het opnieuw.');
+        msg = 'Fout bij instellen van locatie. Probeer het opnieuw.';
       }
+      setSubmitError(msg);
+      toast.error(msg);
       setSubmitting(false);
     }
   };

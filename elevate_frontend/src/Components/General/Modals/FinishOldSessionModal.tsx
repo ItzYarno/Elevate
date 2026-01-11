@@ -1,9 +1,11 @@
 import { useState, type Dispatch, type SetStateAction } from "react";
+import { useToast } from '../../../Hooks/useToast';
 import Modal from "./Modal";
 import axios from "axios";
 import { useAuth } from 'react-oidc-context';
 import LoadingView from "../../Layouts/Feedbacks/LoadingView";
 import ErrorView from "../../Layouts/Feedbacks/ErrorView";
+import { API_BASE_URL } from '../../../utils/api';
 
 interface FinishOldSessionModalProps {
     isOpen: boolean;
@@ -12,10 +14,9 @@ interface FinishOldSessionModalProps {
     onSessionFinished?: () => void;
 }
 
-const API_BASE_URL = 'http://localhost:5044';
-
 const FinishOldSessionModal = ({ isOpen, setIsOpen, session, onSessionFinished }: FinishOldSessionModalProps) => {
     const { user } = useAuth();
+    const toast = useToast();
     const [endTime, setEndTime] = useState("");
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -57,16 +58,20 @@ const FinishOldSessionModal = ({ isOpen, setIsOpen, session, onSessionFinished }
                 { headers: { 'Authorization': `Bearer ${user.access_token}`, 'Content-Type': 'application/json' } }
             );
 
+            toast.success('Sessie succesvol beëindigd!');
             onSessionFinished?.();
             onModalClose();
         } catch (err) {
+            let msg = '';
             if (axios.isAxiosError(err)) {
-                setError(err.response?.status === 401 ? 'Unauthorized - Gelieve opnieuw in te loggen' 
+                msg = err.response?.status === 401 ? 'Unauthorized - Gelieve opnieuw in te loggen' 
                     : err.response?.status === 403 ? 'Forbidden - Je hebt geen toegang' 
-                    : err.response?.data?.message || 'Sessie beëindigen mislukt');
+                    : err.response?.data?.message || 'Sessie beëindigen mislukt';
             } else {
-                setError('Er is een fout opgetreden');
+                msg = 'Er is een fout opgetreden';
             }
+            setError(msg);
+            toast.error(msg);
         } finally {
             setSubmitting(false);
         }

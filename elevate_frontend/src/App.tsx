@@ -6,6 +6,8 @@ import RootLayout from './Components/Layouts/RootLayout';
 import Home from './Pages/Home';
 import Projects from './Pages/Projects';
 import Locations from './Pages/Locations';
+import { ToastProvider } from './Context/ToastContext';
+import ToastContainer from './Components/General/Toast/ToastContainer';
 
 const browserRouter = createBrowserRouter([
   {
@@ -29,14 +31,17 @@ const browserRouter = createBrowserRouter([
 
 export default function App() {
   return (
-    <AuthGuard>
-      <LocationGuard>
-        <div className="min-h-screen bg-background">
-          <main>
-            <RouterProvider router={browserRouter} />
-          </main>
-        </div>
-      </LocationGuard>
-    </AuthGuard>
+    <ToastProvider>
+      <ToastContainer />
+      <AuthGuard>
+        <LocationGuard>
+          <div className="min-h-screen bg-background">
+            <main>
+              <RouterProvider router={browserRouter} />
+            </main>
+          </div>
+        </LocationGuard>
+      </AuthGuard>
+    </ToastProvider>
   );
 }

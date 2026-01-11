@@ -1,4 +1,5 @@
 import { type Dispatch, type SetStateAction, useState, useEffect } from 'react'
+import { useToast } from '../../../Hooks/useToast';
 import Modal from './Modal';
 import axios from 'axios';
 import { useAuth } from 'react-oidc-context';
@@ -6,8 +7,7 @@ import LoadingView from '../../Layouts/Feedbacks/LoadingView';
 import ErrorView from '../../Layouts/Feedbacks/ErrorView';
 import NoItemsView from '../../Layouts/Feedbacks/NoItemsView';
 import ResultsDropdown from '../Attempt/ResultsDropdown';
-
-const API_BASE_URL = 'http://localhost:5044';
+import { API_BASE_URL } from '../../../utils/api';
 
 interface ProjectModalProps {
     project: Project;
@@ -18,6 +18,7 @@ interface ProjectModalProps {
 
 const ProjectModal = ({ project, setIsOpen, isOpen, onAttemptAdded }: ProjectModalProps) => {
     const { user } = useAuth();
+    const toast = useToast();
     const [attempts, setAttempts] = useState<Attempt[]>([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -87,6 +88,7 @@ const ProjectModal = ({ project, setIsOpen, isOpen, onAttemptAdded }: ProjectMod
                 }
             );
 
+            toast.success('Poging toegevoegd!');
             setAttempts([...attempts, responseA.data]);
             setNewAttemptResult('');
             setAddingAttempt(false);
@@ -98,11 +100,14 @@ const ProjectModal = ({ project, setIsOpen, isOpen, onAttemptAdded }: ProjectMod
                 postProjectUpdate();
             }
         } catch (err) {
+            let msg = '';
             if (axios.isAxiosError(err)) {
-                setSubmitError(err.response?.data?.message || err.message || 'Fout bij toevoegen van poging');
+                msg = err.response?.data?.message || err.message || 'Fout bij toevoegen van poging';
             } else {
-                setSubmitError('Er is een onbekende fout opgetreden');
+                msg = 'Er is een onbekende fout opgetreden';
             }
+            setSubmitError(msg);
+            toast.error(msg);
         } finally {
             setSubmitting(false);
         }

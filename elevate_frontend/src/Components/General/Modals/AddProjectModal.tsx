@@ -6,6 +6,8 @@ import RouteDropdown from "../Route/RouteDropdown";
 import { useAuth } from 'react-oidc-context';
 import LoadingView from "../../Layouts/Feedbacks/LoadingView";
 import ErrorView from "../../Layouts/Feedbacks/ErrorView";
+import { useToast } from "../../../Hooks/useToast";
+import { API_BASE_URL } from '../../../utils/api';
 
 interface AddProjectModalProps {
     isOpen: boolean,
@@ -13,10 +15,9 @@ interface AddProjectModalProps {
     onProjectCreated?: () => void;
 }
 
-const API_BASE_URL = 'http://localhost:5044';
-
 const AddProjectModal = ({ isOpen, setIsOpen, onProjectCreated }: AddProjectModalProps) => {
     const { user } = useAuth();
+    const toast = useToast();
     const [selectedUserLocation, setselectedUserLocation] = useState<UserLocation | null>(null);
     const [selectedRoute, setSelectedRoute] = useState<Route | null>(null);
     const [submitting, setSubmitting] = useState(false);
@@ -57,23 +58,27 @@ const AddProjectModal = ({ isOpen, setIsOpen, onProjectCreated }: AddProjectModa
                 }
             );
 
+            toast.success('Project succesvol aangemaakt!');
             // Success - close modal and refresh
             if (onProjectCreated) {
                 onProjectCreated();
             }
             onModalClose();
         } catch (err) {
+            let msg = '';
             if (axios.isAxiosError(err)) {
                 if (err.response?.status === 401) {
-                    setError('Unauthorized - Gelieve opnieuw in te loggen');
+                    msg = 'Unauthorized - Gelieve opnieuw in te loggen';
                 } else if (err.response?.status === 403) {
-                    setError('Forbidden - Je hebt geen toegang tot deze resource');
+                    msg = 'Forbidden - Je hebt geen toegang tot deze resource';
                 } else {
-                    setError(err.response?.data?.message || err.message || 'Project aanmaken mislukt');
+                    msg = err.response?.data?.message || err.message || 'Project aanmaken mislukt';
                 }
             } else {
-                setError(err instanceof Error ? err.message : 'Er is een fout opgetreden bij het aanmaken van het project');
+                msg = err instanceof Error ? err.message : 'Er is een fout opgetreden bij het aanmaken van het project';
             }
+            setError(msg);
+            toast.error(msg);
         } finally {
             setSubmitting(false);
         }
@@ -107,14 +112,14 @@ const AddProjectModal = ({ isOpen, setIsOpen, onProjectCreated }: AddProjectModa
                 )}
 
                 <div className="flex justify-end gap-3 pt-4 border-t border-tertiary-background">
-                    <button 
+                    <button
                         onClick={onModalClose}
                         disabled={submitting}
                         className="px-4 py-2 text-secondary-foreground hover:text-white transition-colors disabled:opacity-50 cursor-pointer rounded-lg"
                     >
                         Annuleren
                     </button>
-                    <button 
+                    <button
                         onClick={onSubmitting}
                         disabled={submitting || !selectedRoute}
                         className="px-6 py-2 bg-low-green hover:bg-high-green text-background font-bold rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center gap-2"

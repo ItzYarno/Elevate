@@ -4,13 +4,15 @@ import { useAuth } from 'react-oidc-context';
 import LoadingView from '../Components/Layouts/Feedbacks/LoadingView';
 import ErrorView from '../Components/Layouts/Feedbacks/ErrorView';
 import NoItemsView from '../Components/Layouts/Feedbacks/NoItemsView';
-import LocationBox from '../Components/General/Projects/LocationBox';
+import LocationBox from '../Components/General/Page/Projects/LocationBox';
+import { useToast } from '../Hooks/useToast';
 
-const API_BASE_URL = 'http://localhost:5044';
+import { API_BASE_URL } from '../utils/api';
 
 
 const Locations = () => {
   const { user, isAuthenticated } = useAuth();
+  const toast = useToast();
   const [locations, setLocations] = useState<UserLocation[]>([]);
   const [loadingLocation, setLoadingLocation] = useState(true);
   const [errorLocation, setErrorLocation] = useState<string | null>(null);
@@ -44,17 +46,20 @@ const Locations = () => {
           setActiveLocation(mainLocation);
         }
       } catch (err) {
+        let msg = '';
         if (axios.isAxiosError(err)) {
           if (err.response?.status === 401) {
-            setErrorLocation('Unauthorized - Gelieve opnieuw in te loggen');
+            msg = 'Unauthorized - Gelieve opnieuw in te loggen';
           } else if (err.response?.status === 403) {
-            setErrorLocation('Forbidden - Je hebt geen toegang tot deze resource');
+            msg = 'Forbidden - Je hebt geen toegang tot deze resource';
           } else {
-            setErrorLocation(err.response?.data?.message || err.message);
+            msg = err.response?.data?.message || err.message;
           }
         } else {
-          setErrorLocation(err instanceof Error ? err.message : 'Er is een fout opgetreden');
+          msg = err instanceof Error ? err.message : 'Er is een fout opgetreden';
         }
+        setErrorLocation(msg);
+        toast.error(msg);
       } finally {
         setLoadingLocation(false);
       }

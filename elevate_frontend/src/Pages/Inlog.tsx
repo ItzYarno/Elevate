@@ -3,7 +3,14 @@ interface InlogProps {
 
 }
 
+import { useToast } from '../Hooks/useToast';
+
 const Inlog = ({ onClick} : InlogProps ) => {
+    const toast = useToast();
+    const handleLogin = () => {
+        toast.info('Je wordt ingelogd...');
+        onClick();
+    };
     return (
         <div className="relative h-screen w-screen overflow-hidden">
 
@@ -20,7 +27,7 @@ const Inlog = ({ onClick} : InlogProps ) => {
 
                         <button
                             className="w-full px-6 py-3 bg-low-green hover:bg-high-green text-background font-bold rounded-lg transition-colors cursor-pointer"
-                            onClick={onClick}>
+                            onClick={handleLogin}>
                             Sign In to Continue
                         </button>
 
