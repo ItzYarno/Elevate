@@ -35,10 +35,8 @@ SET IDENTITY_INSERT [Grade] OFF;
 
 -- User_Locaties data (elke user heeft relaties met ClimbLocations, slechts 1 Main per user)
 SET IDENTITY_INSERT [UserLocation] ON;
--- User: 0b1669fa-f127-47a1-9437-c4af3c147d3b (eerste user)
 INSERT INTO [UserLocation] (Id, UserId, ClimbLocationId, Main, LastVisited, GradeId) VALUES (1, '0b1669fa-f127-47a1-9437-c4af3c147d3b', 1, 1, '2025-01-15', 1); -- Main location
 INSERT INTO [UserLocation] (Id, UserId, ClimbLocationId, Main, LastVisited, GradeId) VALUES (2, '0b1669fa-f127-47a1-9437-c4af3c147d3b', 2, 0, '2025-01-17', 2);
-INSERT INTO [UserLocation] (Id, UserId, ClimbLocationId, Main, LastVisited, GradeId) VALUES (3, '0b1669fa-f127-47a1-9437-c4af3c147d3b', 4, 0, '2025-01-10', 4);
 
 -- User: 07e14c59-bf37-4656-88e0-a8f9166c0933 (Alice)
 INSERT INTO [UserLocation] (Id, UserId, ClimbLocationId, Main, LastVisited, GradeId) VALUES (4, '07e14c59-bf37-4656-88e0-a8f9166c0933', 3, 1, '2025-01-16', 3); -- Main location
@@ -219,200 +217,188 @@ INSERT INTO [Session] (Id, StartSession, EndSession, UserId, ClimbLocationId, Is
 SET IDENTITY_INSERT [Session] OFF;
 
 SET IDENTITY_INSERT [Attempt] ON;
--- Project 1: User 0b1669fa finished Alpha Easy Corner (Results=1=Finished)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (1, 1, 1, 0, 1);  -- Fail eerste poging
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (2, 1, 1, 2, 2);  -- Progress tweede poging
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (3, 1, 2, 1, 3);  -- Finished derde poging (DateFinished: 2025-01-17)
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (1, 1, 1, 0, 1, '2026-01-11T10:00:00');  -- Fail eerste poging
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (2, 1, 1, 2, 2, '2026-01-11T10:10:00');  -- Progress tweede poging
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (3, 1, 2, 1, 3, '2026-01-11T10:20:00');  -- Finished derde poging (DateFinished: 2025-01-17)
 
--- Project 2: User 0b1669fa progress on Alpha Slab (Results=2=Progress)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (4, 2, 1, 0, 1);  -- Fail
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (5, 2, 2, 2, 2);  -- Progress (nog bezig)
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (4, 2, 1, 0, 1, '2026-01-11T10:30:00');  -- Fail
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (5, 2, 2, 2, 2, '2026-01-11T10:40:00');  -- Progress (nog bezig)
 
--- Project 3: User 0b1669fa finished Beta Starter (Results=1=Finished)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (6, 3, 2, 1, 1);  -- Finished eerste keer (DateFinished: 2025-01-20)
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (6, 3, 2, 1, 1, '2026-01-11T10:50:00');  -- Finished eerste keer (DateFinished: 2025-01-20)
 
--- ====== Alice's Attempts (07e14c59-bf37-4656-88e0-a8f9166c0933) - uitgebreid! ======
--- Project 4: Alice progress on Gamma Tower (Results=2=Progress)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (7, 4, 3, 0, 1);  -- Fail
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (8, 4, 3, 2, 2);  -- Progress
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (7, 4, 3, 0, 1, '2026-01-11T11:00:00');  -- Fail
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (8, 4, 3, 2, 2, '2026-01-11T11:10:00');  -- Progress
 
--- Project 5: Alice OnSight Beta Classic (Results=4=OnSight)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (9, 5, 4, 4, 1);  -- OnSight eerste keer!
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (9, 5, 4, 4, 1, '2026-01-11T11:20:00');  -- OnSight eerste keer!
 
--- Project 6: Alice finished Delta Power (Results=1=Finished)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (10, 6, 3, 0, 1);  -- Fail
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (11, 6, 4, 2, 2);  -- Progress
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (12, 6, 4, 1, 3);  -- Finished
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (10, 6, 3, 0, 1, '2026-01-11T11:30:00');  -- Fail
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (11, 6, 4, 2, 2, '2026-01-11T11:40:00');  -- Progress
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (12, 6, 4, 1, 3, '2026-01-11T11:50:00');  -- Finished
 
--- Project 7: Alice progress on Gamma Pillar (Results=2=Progress)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (13, 7, 7, 0, 1);  -- Fail
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (14, 7, 7, 2, 2);  -- Progress
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (13, 7, 7, 0, 1, '2026-01-11T12:00:00');  -- Fail
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (14, 7, 7, 2, 2, '2026-01-11T12:10:00');  -- Progress
 
--- Project 8: Alice Flash Delta Roof (Results=3=Flash)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (15, 8, 8, 3, 1);  -- Flash eerste keer!
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (15, 8, 8, 3, 1, '2026-01-11T12:20:00');  -- Flash eerste keer!
 
--- Project 9: Alice finished Epsilon Peak (Results=1=Finished)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (16, 9, 9, 0, 1);  -- Fail
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (17, 9, 9, 0, 2);  -- Fail again
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (18, 9, 9, 2, 3);  -- Progress
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (19, 9, 9, 1, 4);  -- Finished
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (16, 9, 9, 0, 1, '2026-01-11T12:30:00');  -- Fail
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (17, 9, 9, 0, 2, '2026-01-11T12:40:00');  -- Fail again
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (18, 9, 9, 2, 3, '2026-01-11T12:50:00');  -- Progress
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (19, 9, 9, 1, 4, '2026-01-11T13:00:00');  -- Finished
 
--- Project 10: Alice progress on Alpha Easy Corner (Results=2=Progress)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (20, 10, 10, 0, 1);  -- Fail
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (21, 10, 10, 2, 2);  -- Progress
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (20, 10, 10, 0, 1, '2026-01-11T13:10:00');  -- Fail
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (21, 10, 10, 2, 2, '2026-01-11T13:20:00');  -- Progress
 
--- Project 11: Alice finished Beta Starter (Results=1=Finished)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (22, 11, 11, 2, 1);  -- Progress
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (23, 11, 11, 1, 2);  -- Finished
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (22, 11, 11, 2, 1, '2026-01-11T13:30:00');  -- Progress
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (23, 11, 11, 1, 2, '2026-01-11T13:40:00');  -- Finished
 
 -- Project 12: Alice progress on Beta Challenge (Results=2=Progress)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (24, 12, 12, 0, 1);  -- Fail
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (25, 12, 12, 0, 2);  -- Fail again
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (26, 12, 12, 2, 3);  -- Progress
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (24, 12, 12, 0, 1, '2026-01-11T17:00:00');  -- Fail
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (25, 12, 12, 0, 2, '2026-01-11T17:10:00');  -- Fail again
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (26, 12, 12, 2, 3, '2026-01-11T17:20:00');  -- Progress
 
 -- Project 13: Alice fail on Delta Monster (Results=0=Fail)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (27, 13, 13, 0, 1);  -- Fail
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (28, 13, 13, 0, 2);  -- Fail again (te moeilijk)
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (27, 13, 13, 0, 1, '2026-01-11T17:30:00');  -- Fail
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (28, 13, 13, 0, 2, '2026-01-11T17:40:00');  -- Fail again (te moeilijk)
 
 -- Project 14: Alice finished Alpha Warmup (Results=1=Finished)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (29, 14, 15, 0, 1);  -- Fail
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (30, 14, 15, 2, 2);  -- Progress
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (31, 14, 15, 1, 3);  -- Finished
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (29, 14, 15, 0, 1, '2026-01-11T17:50:00');  -- Fail
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (30, 14, 15, 2, 2, '2026-01-11T18:00:00');  -- Progress
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (31, 14, 15, 1, 3, '2026-01-11T18:10:00');  -- Finished
 
 -- Project 15: Alice Flash Gamma Entry (Results=3=Flash)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (32, 15, 14, 3, 1);  -- Flash!
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (32, 15, 14, 3, 1, '2026-01-11T18:20:00');  -- Flash!
 
 -- Project 16: Alice progress on Beta Extreme (Results=2=Progress)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (33, 16, 11, 0, 1);  -- Fail
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (34, 16, 19, 2, 2);  -- Progress
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (33, 16, 11, 0, 1, '2026-01-11T18:30:00');  -- Fail
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (34, 16, 19, 2, 2, '2026-01-11T18:40:00');  -- Progress
 
 -- Project 17: Alice finished Delta Starter (Results=1=Finished)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (35, 17, 16, 0, 1);  -- Fail
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (36, 17, 16, 1, 2);  -- Finished
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (35, 17, 16, 0, 1, '2026-01-11T18:50:00');  -- Fail
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (36, 17, 16, 1, 2, '2026-01-11T19:00:00');  -- Finished
 
 -- Project 18: Alice OnSight Gamma Easy (Results=4=OnSight)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (37, 18, 14, 4, 1);  -- OnSight!
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (37, 18, 14, 4, 1, '2026-01-11T19:10:00');  -- OnSight!
 
 -- Project 19: Alice progress on Alpha Vertical (Results=2=Progress)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (38, 19, 20, 0, 1);  -- Fail
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (39, 19, 20, 2, 2);  -- Progress
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (38, 19, 20, 0, 1, '2026-01-11T19:20:00');  -- Fail
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (39, 19, 20, 2, 2, '2026-01-11T19:30:00');  -- Progress
 
 -- Project 20: Alice finished Delta Crimps (Results=1=Finished)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (40, 20, 18, 0, 1);  -- Fail
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (41, 20, 18, 2, 2);  -- Progress
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (42, 20, 18, 1, 3);  -- Finished
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (40, 20, 18, 0, 1, '2026-01-11T19:40:00');  -- Fail
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (41, 20, 18, 2, 2, '2026-01-11T19:50:00');  -- Progress
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (42, 20, 18, 1, 3, '2026-01-11T20:00:00');  -- Finished
 
 -- Project 21: Alice Flash Gamma Wall (Results=3=Flash)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (43, 21, 17, 3, 1);  -- Flash!
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (43, 21, 17, 3, 1, '2026-01-11T20:10:00');  -- Flash!
 
 -- Project 22: Alice progress on Alpha Power (Results=2=Progress)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (44, 22, 20, 0, 1);  -- Fail
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (45, 22, 29, 2, 2);  -- Progress
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (44, 22, 20, 0, 1, '2026-01-11T20:20:00');  -- Fail
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (45, 22, 29, 2, 2, '2026-01-11T20:30:00');  -- Progress
 
 -- Project 23: Alice finished Beta Intro (Results=1=Finished)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (46, 23, 19, 2, 1);  -- Progress
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (47, 23, 19, 1, 2);  -- Finished
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (46, 23, 19, 2, 1, '2026-01-11T20:40:00');  -- Progress
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (47, 23, 19, 1, 2, '2026-01-11T20:50:00');  -- Finished
 
 -- Project 24: Alice finished Alpha Overhang (Results=1=Finished)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (48, 24, 20, 0, 1);  -- Fail
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (49, 24, 20, 2, 2);  -- Progress
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (50, 24, 20, 1, 3);  -- Finished
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (48, 24, 20, 0, 1, '2026-01-11T21:00:00');  -- Fail
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (49, 24, 20, 2, 2, '2026-01-11T21:10:00');  -- Progress
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (50, 24, 20, 1, 3, '2026-01-11T21:20:00');  -- Finished
 
 -- Project 25: Alice progress on Beta Crimps (Results=2=Progress)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (51, 25, 21, 0, 1);  -- Fail
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (52, 25, 21, 2, 2);  -- Progress
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (51, 25, 21, 0, 1, '2026-01-11T21:30:00');  -- Fail
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (52, 25, 21, 2, 2, '2026-01-11T21:40:00');  -- Progress
 
 -- Project 26: Alice finished Delta Slab Special (Results=1=Finished)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (53, 26, 22, 2, 1);  -- Progress
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (54, 26, 22, 1, 2);  -- Finished
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (53, 26, 22, 2, 1, '2026-01-11T21:50:00');  -- Progress
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (54, 26, 22, 1, 2, '2026-01-11T22:00:00');  -- Finished
 
 -- Project 27: Alice fail on Beta Roof Monster (Results=0=Fail)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (55, 27, 21, 0, 1);  -- Fail
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (56, 27, 21, 0, 2);  -- Fail (te moeilijk)
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (55, 27, 21, 0, 1, '2026-01-11T22:10:00');  -- Fail
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (56, 27, 21, 0, 2, '2026-01-11T22:20:00');  -- Fail (te moeilijk)
 
 -- Project 28: Alice Flash Epsilon Wall (Results=3=Flash)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (57, 28, 24, 3, 1);  -- Flash!
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (57, 28, 24, 3, 1, '2026-01-11T22:30:00');  -- Flash!
 
 -- Project 29: Alice finished Epsilon Summit (Results=1=Finished)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (58, 29, 25, 0, 1);  -- Fail
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (59, 29, 25, 2, 2);  -- Progress
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (60, 29, 25, 2, 3);  -- Progress
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (61, 29, 25, 1, 4);  -- Finished
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (58, 29, 25, 0, 1, '2026-01-11T22:40:00');  -- Fail
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (59, 29, 25, 2, 2, '2026-01-11T22:50:00');  -- Progress
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (60, 29, 25, 2, 3, '2026-01-11T23:00:00');  -- Progress
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (61, 29, 25, 1, 4, '2026-01-11T23:10:00');  -- Finished
 
 -- Project 30: Alice progress on Delta Overhang Beast (Results=2=Progress)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (62, 30, 26, 0, 1);  -- Fail
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (63, 30, 26, 2, 2);  -- Progress
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (62, 30, 26, 0, 1, '2026-01-11T23:20:00');  -- Fail
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (63, 30, 26, 2, 2, '2026-01-11T23:30:00');  -- Progress
 
 -- Project 31: Alice finished Gamma Spire (Results=1=Finished)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (64, 31, 17, 0, 1);  -- Fail
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (65, 31, 17, 2, 2);  -- Progress
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (66, 31, 17, 1, 3);  -- Finished
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (64, 31, 17, 0, 1, '2026-01-11T23:40:00');  -- Fail
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (65, 31, 17, 2, 2, '2026-01-11T23:50:00');  -- Progress
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (66, 31, 17, 1, 3, '2026-01-12T00:00:00');  -- Finished
 
 -- Project 32: Alice OnSight Alpha Slab (Results=4=OnSight)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (67, 32, 27, 4, 1);  -- OnSight!
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (67, 32, 27, 4, 1, '2026-01-12T00:10:00');  -- OnSight!
 
 -- Project 33: Alice progress on Epsilon Crux (Results=2=Progress)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (68, 33, 28, 0, 1);  -- Fail
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (69, 33, 28, 2, 2);  -- Progress
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (68, 33, 28, 0, 1, '2026-01-12T00:20:00');  -- Fail
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (69, 33, 28, 2, 2, '2026-01-12T00:30:00');  -- Progress
 
 -- Project 34: Alice progress on Epsilon Roof Challenge (Results=2=Progress)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (70, 34, 40, 0, 1);  -- Fail
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (71, 34, 40, 0, 2);  -- Fail
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (72, 34, 40, 2, 3);  -- Progress
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (70, 34, 40, 0, 1, '2026-01-12T00:40:00');  -- Fail
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (71, 34, 40, 0, 2, '2026-01-12T00:50:00');  -- Fail
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (72, 34, 40, 2, 3, '2026-01-12T01:00:00');  -- Progress
 
 -- Project 35: Alice finished Alpha Beast (Results=1=Finished)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (73, 35, 29, 0, 1);  -- Fail
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (74, 35, 29, 2, 2);  -- Progress
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (75, 35, 29, 1, 3);  -- Finished
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (73, 35, 29, 0, 1, '2026-01-12T01:10:00');  -- Fail
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (74, 35, 29, 2, 2, '2026-01-12T01:20:00');  -- Progress
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (75, 35, 29, 1, 3, '2026-01-12T01:30:00');  -- Finished
 
 -- Project 36: Alice fail on Epsilon Ultimate (Results=0=Fail)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (76, 36, 31, 0, 1);  -- Fail (te zwaar)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (77, 36, 31, 0, 2);  -- Fail
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (76, 36, 31, 0, 1, '2026-01-12T01:40:00');  -- Fail (te zwaar)
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (77, 36, 31, 0, 2, '2026-01-12T01:50:00');  -- Fail
 
 -- Project 37: Alice finished Alpha Vertical (Results=1=Finished)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (78, 37, 30, 0, 1);  -- Fail
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (79, 37, 30, 2, 2);  -- Progress
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (80, 37, 32, 1, 3);  -- Finished
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (78, 37, 30, 0, 1, '2026-01-12T02:00:00');  -- Fail
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (79, 37, 30, 2, 2, '2026-01-12T02:10:00');  -- Progress
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (80, 37, 32, 1, 3, '2026-01-12T02:20:00');  -- Finished
 
 -- Project 38: Alice Flash Alpha Power (Results=3=Flash)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (81, 38, 32, 3, 1);  -- Flash!
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (81, 38, 32, 3, 1, '2026-01-12T02:30:00');  -- Flash!
 
 -- Project 39: Alice finished Beta Crimps (Results=1=Finished)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (82, 39, 33, 0, 1);  -- Fail
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (83, 39, 33, 2, 2);  -- Progress
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (84, 39, 33, 1, 3);  -- Finished
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (82, 39, 33, 0, 1, '2026-01-12T02:40:00');  -- Fail
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (83, 39, 33, 2, 2, '2026-01-12T02:50:00');  -- Progress
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (84, 39, 33, 1, 3, '2026-01-12T03:00:00');  -- Finished
 
 -- Project 40: Alice finished Delta Overhang Beast (Results=1=Finished)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (85, 40, 34, 2, 1);  -- Progress
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (86, 40, 34, 1, 2);  -- Finished
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (85, 40, 34, 2, 1, '2026-01-12T03:10:00');  -- Progress
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (86, 40, 34, 1, 2, '2026-01-12T03:20:00');  -- Finished
 
 -- Project 41: Alice Flash Beta Extreme (Results=3=Flash)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (87, 41, 35, 3, 1);  -- Flash!
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (87, 41, 35, 3, 1, '2026-01-12T03:30:00');  -- Flash!
 
 -- Project 42: Alice finished Epsilon Crux (Results=1=Finished)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (88, 42, 36, 2, 1);  -- Progress
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (89, 42, 36, 1, 2);  -- Finished
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (88, 42, 36, 2, 1, '2026-01-12T03:40:00');  -- Progress
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (89, 42, 36, 1, 2, '2026-01-12T03:50:00');  -- Finished
 
 -- Project 43: Alice finished Delta Monster (Results=1=Finished) - eindelijk!
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (90, 43, 37, 0, 1);  -- Fail
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (91, 43, 37, 2, 2);  -- Progress
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (92, 43, 37, 2, 3);  -- Progress
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (93, 43, 37, 1, 4);  -- Finished
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (90, 43, 37, 0, 1, '2026-01-12T04:00:00');  -- Fail
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (91, 43, 37, 2, 2, '2026-01-12T04:10:00');  -- Progress
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (92, 43, 37, 2, 3, '2026-01-12T04:20:00');  -- Progress
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (93, 43, 37, 1, 4, '2026-01-12T04:30:00');  -- Finished
 
 -- Project 44: Alice finished Beta Roof Monster (Results=1=Finished)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (94, 44, 38, 0, 1);  -- Fail
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (95, 44, 39, 2, 2);  -- Progress
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (96, 44, 39, 1, 3);  -- Finished
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (94, 44, 38, 0, 1, '2026-01-12T04:40:00');  -- Fail
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (95, 44, 39, 2, 2, '2026-01-12T04:50:00');  -- Progress
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (96, 44, 39, 1, 3, '2026-01-12T05:00:00');  -- Finished
 
 -- Project 45: Alice progress on Epsilon Ultimate (Results=2=Progress) - tweede poging
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (97, 45, 38, 0, 1);  -- Fail
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (98, 45, 40, 2, 2);  -- Progress
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (97, 45, 38, 0, 1, '2026-01-12T05:10:00');  -- Fail
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (98, 45, 40, 2, 2, '2026-01-12T05:20:00');  -- Progress
 
 -- Project 46: Alice finished Epsilon Roof Challenge (Results=1=Finished)
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (99, 46, 40, 2, 1);  -- Progress
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (100, 46, 40, 1, 2);  -- Finished
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (99, 46, 40, 2, 1, '2026-01-12T05:30:00');  -- Progress
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (100, 46, 40, 1, 2, '2026-01-12T05:40:00');  -- Finished
 
 -- Project 47: Alice OnSight Beta Challenge (Results=4=OnSight) - eindelijk!
-INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber) VALUES (101, 47, 41, 4, 1);  -- OnSight!
+INSERT INTO [Attempt] (Id, ProjectId, SessionId, Results, AttemptNumber, AttemptDate) VALUES (101, 47, 41, 4, 1, '2026-01-12T05:50:00');  -- OnSight!
 SET IDENTITY_INSERT [Attempt] OFF;
 

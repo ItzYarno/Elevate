@@ -4,6 +4,7 @@ interface Attempt {
   sessionId?: number;
   results: string;
   attemptNumber: number;
+  attemptDate: Date; 
   project?: Project;
   session?: Session;
 }

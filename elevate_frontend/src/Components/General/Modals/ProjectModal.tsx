@@ -13,18 +13,21 @@ interface ProjectModalProps {
     project: Project;
     isOpen: boolean;
     setIsOpen: Dispatch<SetStateAction<boolean>>;
+    onAttemptAdded?: () => void;
 }
 
-const ProjectModal = ({ project, setIsOpen, isOpen }: ProjectModalProps) => {
+const ProjectModal = ({ project, setIsOpen, isOpen, onAttemptAdded }: ProjectModalProps) => {
     const { user } = useAuth();
     const [attempts, setAttempts] = useState<Attempt[]>([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [newAttemptResult, setNewAttemptResult] = useState<string>('');
-    const [sessionId, setSessionId] = useState<number | undefined>(undefined);
+    const [sessionId] = useState<number | undefined>(undefined);
     const [submitting, setSubmitting] = useState(false);
     const [submitError, setSubmitError] = useState<string | null>(null);
     const [addingAttempt, setAddingAttempt] = useState<boolean>();
+
+
 
     useEffect(() => {
         if (isOpen && project.id) {
@@ -67,13 +70,14 @@ const ProjectModal = ({ project, setIsOpen, isOpen }: ProjectModalProps) => {
         setSubmitting(true);
         setSubmitError(null);
         try {
-            const response = await axios.post<Attempt>(
+            const responseA = await axios.post<Attempt>(
                 `${API_BASE_URL}/attempt`,
                 {
                     projectId: project.id,
                     sessionId: sessionId,
                     results: newAttemptResult,
-                    attemptNumber: attempts.length + 1
+                    attemptNumber: attempts.length + 1,
+                    attemptDate: new Date().toISOString(),
                 },
                 {
                     headers: {
@@ -83,9 +87,16 @@ const ProjectModal = ({ project, setIsOpen, isOpen }: ProjectModalProps) => {
                 }
             );
 
-            setAttempts([...attempts, response.data]);
+            setAttempts([...attempts, responseA.data]);
             setNewAttemptResult('');
             setAddingAttempt(false);
+            if (onAttemptAdded) {
+                onAttemptAdded();
+            }
+
+            if (newAttemptResult === 'Finished' || newAttemptResult === 'OnSight' || newAttemptResult === 'Flash') {
+                postProjectUpdate();
+            }
         } catch (err) {
             if (axios.isAxiosError(err)) {
                 setSubmitError(err.response?.data?.message || err.message || 'Fout bij toevoegen van poging');
@@ -96,6 +107,24 @@ const ProjectModal = ({ project, setIsOpen, isOpen }: ProjectModalProps) => {
             setSubmitting(false);
         }
     };
+
+    const postProjectUpdate = async () => {
+        if (!user?.access_token || !project.id || !project.route?.id || !user?.profile?.sub) return;
+        await axios.put<Project>(
+            `${API_BASE_URL}/project/${project.id}`,
+            {
+                userId: user.profile.sub,
+                routeId: project.route.id,
+                dateFinished: new Date().toISOString()
+            },
+            {
+                headers: {
+                    'Authorization': `Bearer ${user.access_token}`,
+                    'Content-Type': 'application/json',
+                }
+            }
+        );
+    }
 
     const ProjectModalClose = () => {
         setError(null)
@@ -182,7 +211,7 @@ const ProjectModal = ({ project, setIsOpen, isOpen }: ProjectModalProps) => {
                                             Poging {attempt.attemptNumber}
                                         </span>
                                         <span className="text-secondary-foreground text-xs">
-                                            {attempt.session?.startSession ? new Date(attempt.session.startSession).toLocaleDateString('nl-NL') : ''}
+                                            {attempt.attemptDate ? new Date(attempt.attemptDate).toLocaleString('nl-NL') : ''}
                                         </span>
                                     </div>
                                     <p className="text-secondary-foreground text-sm leading-relaxed">{attempt.results}</p>

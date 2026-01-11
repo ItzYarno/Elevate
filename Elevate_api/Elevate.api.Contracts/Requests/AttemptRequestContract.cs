@@ -6,4 +6,5 @@ public class AttemptRequestContract
     public int? SessionId { get; set; }
     public required string Results { get; set; }
     public required int AttemptNumber { get; set; }
+    public required DateTime AttemptDate { get; set; }
 }

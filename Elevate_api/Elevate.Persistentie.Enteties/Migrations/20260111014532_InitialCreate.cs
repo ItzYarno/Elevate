@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Elevate.Persistentie.Entities.Migrations
 {
     /// <inheritdoc />
-    public partial class initialize : Migration
+    public partial class InitialCreate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -19,7 +19,8 @@ namespace Elevate.Persistentie.Entities.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Name = table.Column<string>(type: "nvarchar(2000)", maxLength: 2000, nullable: true),
                     Address = table.Column<string>(type: "nvarchar(2000)", maxLength: 2000, nullable: true),
-                    Type = table.Column<int>(type: "int", nullable: false)
+                    Type = table.Column<int>(type: "int", nullable: false),
+                    Url = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -49,7 +50,8 @@ namespace Elevate.Persistentie.Entities.Migrations
                     StartSession = table.Column<DateTime>(type: "datetime2", nullable: true),
                     EndSession = table.Column<DateTime>(type: "datetime2", nullable: true),
                     UserId = table.Column<string>(type: "nvarchar(450)", nullable: false),
-                    ClimbLocationId = table.Column<int>(type: "int", nullable: false)
+                    ClimbLocationId = table.Column<int>(type: "int", nullable: false),
+                    IsActive = table.Column<bool>(type: "bit", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -71,6 +73,9 @@ namespace Elevate.Persistentie.Entities.Migrations
                     GradeId = table.Column<int>(type: "int", nullable: false),
                     CreateAt = table.Column<DateTime>(type: "datetime2", nullable: true),
                     ClimbLocationId = table.Column<int>(type: "int", nullable: false),
+                    AngelType = table.Column<int>(type: "int", nullable: false),
+                    TechnicalStyle = table.Column<int>(type: "int", nullable: false),
+                    MovementType = table.Column<int>(type: "int", nullable: false),
                     Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     PosX = table.Column<double>(type: "float", nullable: false),
                     PosY = table.Column<double>(type: "float", nullable: false)
@@ -129,6 +134,7 @@ namespace Elevate.Persistentie.Entities.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     DateStarted = table.Column<DateTime>(type: "datetime2", nullable: false),
                     DateFinished = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    Results = table.Column<int>(type: "int", nullable: false),
                     UserId = table.Column<string>(type: "nvarchar(450)", nullable: false),
                     RouteId = table.Column<int>(type: "int", nullable: false)
                 },
@@ -150,8 +156,10 @@ namespace Elevate.Persistentie.Entities.Migrations
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     ProjectId = table.Column<int>(type: "int", nullable: false),
-                    SessionId = table.Column<int>(type: "int", nullable: false),
-                    Results = table.Column<int>(type: "int", nullable: false)
+                    SessionId = table.Column<int>(type: "int", nullable: true),
+                    Results = table.Column<int>(type: "int", nullable: false),
+                    AttemptNumber = table.Column<int>(type: "int", nullable: false),
+                    DateTime = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
                 constraints: table =>
                 {

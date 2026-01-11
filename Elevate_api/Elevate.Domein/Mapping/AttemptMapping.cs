@@ -19,6 +19,8 @@ public static class AttemptMapping
             AttemptNumber = attemptModel.AttemptNumber,
             Project = attemptModel.Project.AsResponseC(),
             Session = attemptModel.Session?.AsResponseC()
+                ,
+            AttemptDate = attemptModel.AttemptDate
         };
     }
 
@@ -29,7 +31,8 @@ public static class AttemptMapping
             ProjectId = attemptRequest.ProjectId,
             SessionId = attemptRequest.SessionId,
             Results = Enum.Parse<Results>(attemptRequest.Results),
-            AttemptNumber = attemptRequest.AttemptNumber
+            AttemptNumber = attemptRequest.AttemptNumber,
+            AttemptDate = attemptRequest.AttemptDate
         };
     }
 
@@ -43,7 +46,8 @@ public static class AttemptMapping
             Results = attempt.Results,
             AttemptNumber = attempt.AttemptNumber,
             Project = attempt.Project.AsModel(),
-            Session = attempt.Session?.AsModel()
+            Session = attempt.Session?.AsModel(),
+            AttemptDate = attempt.AttemptDate
         };
     }
 
@@ -56,6 +60,8 @@ public static class AttemptMapping
             SessionId = attemptModel.SessionId,
             Results = attemptModel.Results,
             AttemptNumber = attemptModel.AttemptNumber
+                ,
+            AttemptDate = attemptModel.AttemptDate
         };
     }
 }

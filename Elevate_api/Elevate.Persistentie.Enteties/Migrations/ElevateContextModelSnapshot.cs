@@ -30,6 +30,9 @@ namespace Elevate.Persistentie.Entities.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<DateTime>("AttemptDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<int>("AttemptNumber")
                         .HasColumnType("int");
 

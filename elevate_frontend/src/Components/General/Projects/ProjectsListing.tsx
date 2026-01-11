@@ -12,9 +12,10 @@ const API_BASE_URL = 'http://localhost:5044';
 interface ProjectsListingProps {
     location: ClimbLocation;
     refreshTrigger?: number;
+    onAttemptAdded?: () => void;
 }
 
-const ProjectsListing = ({ location, refreshTrigger = 0 }: ProjectsListingProps) => {
+const ProjectsListing = ({ location, refreshTrigger = 0, onAttemptAdded }: ProjectsListingProps) => {
     const { user } = useAuth();
     const [isProductModalOpen, setIsProductModalOpen] = useState<boolean>(false);
     const [project, setProduct] = useState<Project>();
@@ -111,7 +112,7 @@ const ProjectsListing = ({ location, refreshTrigger = 0 }: ProjectsListingProps)
                 )
             )}
 
-            {project && <ProjectModal isOpen={isProductModalOpen} setIsOpen={setIsProductModalOpen} project={project} />}
+            {project && <ProjectModal isOpen={isProductModalOpen} setIsOpen={setIsProductModalOpen} project={project} onAttemptAdded={onAttemptAdded} />}
 
         </div>
     )

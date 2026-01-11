@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Elevate.Persistentie.Entities.Migrations
 {
     [DbContext(typeof(ElevateContext))]
-    [Migration("20260104014833_update2")]
-    partial class update2
+    [Migration("20260111014532_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -36,13 +36,16 @@ namespace Elevate.Persistentie.Entities.Migrations
                     b.Property<int>("AttemptNumber")
                         .HasColumnType("int");
 
+                    b.Property<DateTime>("DateTime")
+                        .HasColumnType("datetime2");
+
                     b.Property<int>("ProjectId")
                         .HasColumnType("int");
 
                     b.Property<int>("Results")
                         .HasColumnType("int");
 
-                    b.Property<int>("SessionId")
+                    b.Property<int?>("SessionId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
@@ -72,6 +75,10 @@ namespace Elevate.Persistentie.Entities.Migrations
 
                     b.Property<int>("Type")
                         .HasColumnType("int");
+
+                    b.Property<string>("Url")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
@@ -138,6 +145,9 @@ namespace Elevate.Persistentie.Entities.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("AngelType")
+                        .HasColumnType("int");
+
                     b.Property<int>("ClimbLocationId")
                         .HasColumnType("int");
 
@@ -145,6 +155,9 @@ namespace Elevate.Persistentie.Entities.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<int>("GradeId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MovementType")
                         .HasColumnType("int");
 
                     b.Property<string>("Name")
@@ -156,6 +169,9 @@ namespace Elevate.Persistentie.Entities.Migrations
 
                     b.Property<double>("PosY")
                         .HasColumnType("float");
+
+                    b.Property<int>("TechnicalStyle")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
@@ -179,6 +195,9 @@ namespace Elevate.Persistentie.Entities.Migrations
 
                     b.Property<DateTime?>("EndSession")
                         .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
 
                     b.Property<DateTime?>("StartSession")
                         .HasColumnType("datetime2");
@@ -238,8 +257,7 @@ namespace Elevate.Persistentie.Entities.Migrations
                     b.HasOne("Elevate.Persistentie.Entities.Session", "Session")
                         .WithMany("Attempts")
                         .HasForeignKey("SessionId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Project");
 
