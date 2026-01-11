@@ -6,10 +6,10 @@ import type { UserManagerSettings } from 'oidc-client-ts';
 import { AuthProvider } from 'react-oidc-context';
 
 const settings: UserManagerSettings = {
-  authority: "https://localhost:5001",
+  authority: import.meta.env.VITE_BASEURL_IS,
   client_id: "webapp-client",
   client_secret: "webapp-secret",
-  redirect_uri: "http://localhost:5173/",
+  redirect_uri: import.meta.env.VITE_BASEURL_API,
   response_type: "code",
   scope: "openid profile",
   monitorSession: true,
