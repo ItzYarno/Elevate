@@ -1,13 +1,12 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useAuth } from 'react-oidc-context';
-import ProjectModal from '../Modals/ProjectModal';
+import ProjectModal from '../../Modals/ProjectModal';
 import ProjectsBox from './ProjectsBox';
-import LoadingView from '../../Layouts/Feedbacks/LoadingView';
-import ErrorView from '../../Layouts/Feedbacks/ErrorView';
-import NoItemsView from '../../Layouts/Feedbacks/NoItemsView';
-
-const API_BASE_URL = 'http://localhost:5044';
+import LoadingView from '../../../Layouts/Feedbacks/LoadingView';
+import ErrorView from '../../../Layouts/Feedbacks/ErrorView';
+import NoItemsView from '../../../Layouts/Feedbacks/NoItemsView';
+import { API_BASE_URL } from '../../../../utils/api';
 
 interface ProjectsListingProps {
     location: ClimbLocation;
@@ -43,9 +42,9 @@ const ProjectsListing = ({ location, refreshTrigger = 0, onAttemptAdded }: Proje
             } catch (err) {
                 if (axios.isAxiosError(err)) {
                     if (err.response?.status === 401) {
-                        setError('Unauthorized - Gelieve opnieuw in te loggen');
+                        setError('Niet gemachtigd - Gelieve opnieuw in te loggen');
                     } else if (err.response?.status === 403) {
-                        setError('Forbidden - Je hebt geen toegang tot deze resource');
+                        setError('Verboden - Je hebt geen toegang tot deze bron');
                     } else {
                         setError(err.response?.data?.message || err.message);
                     }
@@ -81,7 +80,7 @@ const ProjectsListing = ({ location, refreshTrigger = 0, onAttemptAdded }: Proje
                     <>
                         {activeProjects.length > 0 && (
                             <>
-                                <p className="text-xl text-white font-bold mb-4">Active projecten</p>
+                                <p className="text-xl text-white font-bold mb-4">Actieve projecten</p>
                                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6   ">
                                     {activeProjects.map((project) => (
                                         <ProjectsBox
@@ -96,7 +95,7 @@ const ProjectsListing = ({ location, refreshTrigger = 0, onAttemptAdded }: Proje
 
                         {completedProjects.length > 0 && (
                             <>
-                                <p className="text-xl text-white font-bold mb-4">Completed projecten</p>
+                                <p className="text-xl text-white font-bold mb-4">Afgeronde projecten</p>
                                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                                     {completedProjects.map((project) => (
                                         <ProjectsBox

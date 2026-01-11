@@ -5,8 +5,7 @@ import LoadingView from "../../../Layouts/Feedbacks/LoadingView";
 import ErrorView from "../../../Layouts/Feedbacks/ErrorView";
 import NoItemsView from "../../../Layouts/Feedbacks/NoItemsView";
 import RecentProjectBox from "./RecentProjectBox";
-
-const API_BASE_URL = 'http://localhost:5044';
+import { API_BASE_URL } from "../../../../utils/api";
 
 export default function CurrentProjects() {
   const { user } = useAuth();

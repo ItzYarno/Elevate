@@ -4,7 +4,7 @@ import axios from 'axios';
 import ChooseLocation from '../../Pages/ChooseLocation';
 import LoadingView from '../Layouts/Feedbacks/LoadingView';
 
-const API_BASE_URL = 'http://localhost:5044';
+import { API_BASE_URL } from '../../utils/api';
 
 interface UserLocation {
   // Add the properties of UserLocation based on your API response
