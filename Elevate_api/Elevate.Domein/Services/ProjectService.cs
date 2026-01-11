@@ -8,7 +8,7 @@ using Elevate.api.Contracts.Requests;
 
 namespace Elevate.Domain.Services;
 
-public class ProjectService(IProjectRepository projectRepository) : IProjectService
+public class ProjectService(IProjectRepository projectRepository, IRouteService routeService) : IProjectService
 {
     public ProjectResponseContract CreateProject(ProjectRequestContract projectRequest, string userId)
     {
@@ -17,6 +17,13 @@ public class ProjectService(IProjectRepository projectRepository) : IProjectServ
             projectRequest.DateStarted = DateTime.Now;
         }
         projectRequest.UserId = userId;
+
+        var route = routeService.GetRoute(projectRequest.RouteId);
+        if (route == null)
+        {
+            throw new KeyNotFoundException($"Route met id {projectRequest.RouteId} bestaat niet");
+        }
+
         var projectEntity = projectRequest.AsEntity();
         var createdProject = projectRepository.CreateProject(projectEntity);
         return createdProject.AsModel().AsResponseC();
@@ -64,6 +71,13 @@ public class ProjectService(IProjectRepository projectRepository) : IProjectServ
         if (existingProject == null || existingProject.UserId != userId)
         {
             throw new KeyNotFoundException($"Project with id {id} not found or not authorized");
+        }
+
+        
+        var route = routeService.GetRoute(projectRequest.RouteId);
+        if (route == null)
+        {
+            throw new KeyNotFoundException($"Route met id {projectRequest.RouteId} bestaat niet");
         }
 
         existingProject.RouteId = projectRequest.RouteId;

@@ -34,10 +34,10 @@ public class AttemptService(IAttemptRepository attemptRepository, IProjectServic
 
     public List<AttemptResponseContract> GetAllAttempts(string UserId)
     {
-        // Data retrieval: Delegate filtering to repository
+        
         var attempts = attemptRepository.GetAllAttemptsByUserId(UserId);
 
-        // Mapping: Transform to response contracts
+        
         return attempts.Select(a => a.AsModel().AsResponseC()).ToList();
     }
 
@@ -56,10 +56,7 @@ public class AttemptService(IAttemptRepository attemptRepository, IProjectServic
 
     public List<AttemptResponseContract> GetAttemptsByProjectId(int projectId, string UserId)
     {
-        // Data retrieval: Delegate filtering to repository
-        var attempts = attemptRepository.GetAttemptsByProjectIdAndUserId(projectId, UserId);
-
-        // Mapping: Transform to response contracts
+        var attempts = attemptRepository.GetAttemptsByProjectIdAndUserId(projectId, UserId);        
         return attempts.Select(a => a.AsModel().AsResponseC()).ToList();
     }
 

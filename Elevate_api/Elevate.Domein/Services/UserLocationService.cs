@@ -63,5 +63,4 @@ public class UserLocationService(IUserLocationRepository userLocationRepository)
         userLocationRepository.DeleteUserLocation(id);
     }
 
-    // Mapping moved to UserLocationMapping extension
 }
