@@ -1,7 +1,6 @@
 import axios from "axios";
 import { useEffect, useState } from "react"
 import { useAuth } from "react-oidc-context";
-import { API_BASE_URL } from "../../../../utils/api";
 import LoadingView from "../../../Layouts/Feedbacks/LoadingView";
 import ErrorView from "../../../Layouts/Feedbacks/ErrorView";
 
