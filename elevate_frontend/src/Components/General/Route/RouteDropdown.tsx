@@ -10,8 +10,6 @@ interface RouteDropdownProps {
     userLocation: UserLocation;
 }
 
-const API_BASE_URL = 'http://localhost:5044';
-
 const RouteDropdown = ({ onRouteSelected, userLocation }: RouteDropdownProps) => {
     const [Routes, setRoutes] = useState<Route[]>([]);
     const [isOpen, setIsOpen] = useState<boolean>(false);

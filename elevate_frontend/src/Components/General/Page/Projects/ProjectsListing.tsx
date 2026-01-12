@@ -6,7 +6,6 @@ import ProjectsBox from './ProjectsBox';
 import LoadingView from '../../../Layouts/Feedbacks/LoadingView';
 import ErrorView from '../../../Layouts/Feedbacks/ErrorView';
 import NoItemsView from '../../../Layouts/Feedbacks/NoItemsView';
-import { API_BASE_URL } from '../../../../utils/api';
 
 interface ProjectsListingProps {
     location: ClimbLocation;
