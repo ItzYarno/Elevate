@@ -224,7 +224,7 @@ const ProjectModal = ({ project, setIsOpen, isOpen, onAttemptAdded }: ProjectMod
                         </div>
                     )}
 
-                    {!addingAttempt && (
+                    {!addingAttempt && !project.dateFinished && (
                         <button
                             className="w-full bg-high-green hover:bg-low-green text-white font-semibold py-3 px-4 rounded-lg mt-4 transition-all"
                             onClick={() => setAddingAttempt(true)}
