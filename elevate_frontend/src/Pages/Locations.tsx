@@ -7,9 +7,6 @@ import NoItemsView from '../Components/Layouts/Feedbacks/NoItemsView';
 import LocationBox from '../Components/General/Page/Projects/LocationBox';
 import { useToast } from '../Hooks/useToast';
 
-import { API_BASE_URL } from '../utils/api';
-
-
 const Locations = () => {
   const { user, isAuthenticated } = useAuth();
   const toast = useToast();
@@ -28,7 +25,7 @@ const Locations = () => {
     const fetchLocations = async () => {
       try {
         const response = await axios.get<UserLocation[]>(
-          `${API_BASE_URL}/userlocations`,
+          import.meta.env.VITE_BASEURL_API+`/userlocations`,
           {
             headers: {
               'Authorization': `Bearer ${user.access_token}`,

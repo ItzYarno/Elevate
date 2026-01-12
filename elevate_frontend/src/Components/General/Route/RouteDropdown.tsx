@@ -28,7 +28,7 @@ const RouteDropdown = ({ onRouteSelected, userLocation }: RouteDropdownProps) =>
         setError(null);
         try {
             const response = await axios.get<Route[]>(
-                `${API_BASE_URL}/route/location/${userLocation.climbLocation?.id}`
+                import.meta.env.VITE_BASEURL_API+`/route/location/${userLocation.climbLocation?.id}`
             );
             setRoutes(response.data);
         } catch (err) {

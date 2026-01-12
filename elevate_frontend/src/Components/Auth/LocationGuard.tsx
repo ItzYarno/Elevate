@@ -4,12 +4,8 @@ import axios from 'axios';
 import ChooseLocation from '../../Pages/ChooseLocation';
 import LoadingView from '../Layouts/Feedbacks/LoadingView';
 
-import { API_BASE_URL } from '../../utils/api';
-
 interface UserLocation {
-  // Add the properties of UserLocation based on your API response
   id?: string;
-  // ... other properties
 }
 
 interface LocationGuardProps {
@@ -30,7 +26,7 @@ export function LocationGuard({ children }: LocationGuardProps) {
 
       try {
         const response = await axios.get<UserLocation[]>(
-          `${API_BASE_URL}/userlocations`,
+          import.meta.env.VITE_BASEURL_API+`/userlocations`,
           {
             headers: {
               Authorization: `Bearer ${user.access_token}`,

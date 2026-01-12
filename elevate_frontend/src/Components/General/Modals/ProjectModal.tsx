@@ -7,7 +7,6 @@ import LoadingView from '../../Layouts/Feedbacks/LoadingView';
 import ErrorView from '../../Layouts/Feedbacks/ErrorView';
 import NoItemsView from '../../Layouts/Feedbacks/NoItemsView';
 import ResultsDropdown from '../Attempt/ResultsDropdown';
-import { API_BASE_URL } from '../../../utils/api';
 
 interface ProjectModalProps {
     project: Project;
@@ -43,7 +42,7 @@ const ProjectModal = ({ project, setIsOpen, isOpen, onAttemptAdded }: ProjectMod
         setError(null);
         try {
             const response = await axios.get<Attempt[]>(
-                `${API_BASE_URL}/attempt`,
+                import.meta.env.VITE_BASEURL_API+`/attempt`,
                 {
                     headers: {
                         'Authorization': `Bearer ${user.access_token}`,
@@ -72,7 +71,7 @@ const ProjectModal = ({ project, setIsOpen, isOpen, onAttemptAdded }: ProjectMod
         setSubmitError(null);
         try {
             const responseA = await axios.post<Attempt>(
-                `${API_BASE_URL}/attempt`,
+                import.meta.env.VITE_BASEURL_API+`/attempt`,
                 {
                     projectId: project.id,
                     sessionId: sessionId,
@@ -116,7 +115,7 @@ const ProjectModal = ({ project, setIsOpen, isOpen, onAttemptAdded }: ProjectMod
     const postProjectUpdate = async () => {
         if (!user?.access_token || !project.id || !project.route?.id || !user?.profile?.sub) return;
         await axios.put<Project>(
-            `${API_BASE_URL}/project/${project.id}`,
+            import.meta.env.VITE_BASEURL_API+`/project/${project.id}`,
             {
                 userId: user.profile.sub,
                 routeId: project.route.id,

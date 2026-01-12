@@ -11,8 +11,6 @@ import { useAuth } from "react-oidc-context";
 import ClimbingStats from "../Components/General/Page/Home/ClimbingStats";
 import EventListing from "../Components/General/Page/Home/EventListing";
 
-import { API_BASE_URL } from '../utils/api';
-
 export default function Home() {
   const { user } = useAuth();
   const toast = useToast();
@@ -31,7 +29,7 @@ export default function Home() {
 
       try {
         const response = await axios.get(
-          `${API_BASE_URL}/session/latest`,
+          import.meta.env.VITE_BASEURL_API+`/session/latest`,
           {
             headers: {
               'Authorization': `Bearer ${user.access_token}`,
@@ -97,7 +95,7 @@ export default function Home() {
         };
 
         await axios.put(
-          `${API_BASE_URL}/session/${sessionActive.id}`,
+          import.meta.env.VITE_BASEURL_API+`/session/${sessionActive.id}`,
           updatedSession,
           {
             headers: {

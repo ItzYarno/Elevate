@@ -6,7 +6,6 @@ import ClimbLocationDropdown from "../Locations/UserLocationDropdown";
 import { useAuth } from 'react-oidc-context';
 import LoadingView from "../../Layouts/Feedbacks/LoadingView";
 import ErrorView from "../../Layouts/Feedbacks/ErrorView";
-import { API_BASE_URL } from '../../../utils/api';
 
 interface StartSessionModalProps {
     isOpen: boolean;
@@ -45,7 +44,7 @@ const StartSessionModal = ({ isOpen, setIsOpen, onSessionCreated }: StartSession
             };
 
             const response = await axios.post(
-                `${API_BASE_URL}/session`,
+                import.meta.env.VITE_BASEURL_API+`/session`,
                 sessionRequest,
                 {
                     headers: {

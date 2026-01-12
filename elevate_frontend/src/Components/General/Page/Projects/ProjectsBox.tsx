@@ -26,7 +26,7 @@ const ProjectsBox = ({onClick, project} : ActiveProjectBoxProps) => {
     setLoading(true);
     try {
       const response = await axios.get<Attempt[]>(
-        `${API_BASE_URL}/attempt/project/${project.id}`,
+        import.meta.env.VITE_BASEURL_API+`/attempt/project/${project.id}`,
         {
           headers: {
             'Authorization': `Bearer ${user.access_token}`,

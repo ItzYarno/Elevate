@@ -9,8 +9,6 @@ import ErrorView from '../Components/Layouts/Feedbacks/ErrorView';
 import NoItemsView from '../Components/Layouts/Feedbacks/NoItemsView';
 import AddProjectModal from '../Components/General/Modals/AddProjectModal';
 
-import { API_BASE_URL } from '../utils/api';
-
 const Projects = () => {
     const { user, isAuthenticated } = useAuth();
     const toast = useToast();
@@ -31,7 +29,7 @@ const Projects = () => {
         const fetchLocations = async () => {
             try {
                 const response = await axios.get<UserLocation[]>(
-                    `${API_BASE_URL}/userlocations`,
+                    import.meta.env.VITE_BASEURL_API+`/userlocations`,
                     {
                         headers: {
                             'Authorization': `Bearer ${user.access_token}`,

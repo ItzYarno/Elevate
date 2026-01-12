@@ -22,10 +22,10 @@ const MonthlySession = () => {
 
             try {
                 const [sessionsResponse, attemptsResponse] = await Promise.all([
-                    axios.get<Session[]>(`${API_BASE_URL}/session/months/5`, {
+                    axios.get<Session[]>(import.meta.env.VITE_BASEURL_API+`/session/months/5`, {
                         headers: { 'Authorization': `Bearer ${user?.access_token}` }
                     }),
-                    axios.get<Attempt[]>(`${API_BASE_URL}/attempt`, {
+                    axios.get<Attempt[]>(import.meta.env.VITE_BASEURL_API+`/attempt`, {
                         headers: { 'Authorization': `Bearer ${user?.access_token}` }
                     })
                 ]);

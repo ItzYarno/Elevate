@@ -8,8 +8,6 @@ import NoItemsView from '../Components/Layouts/Feedbacks/NoItemsView';
 import ChooseLocationBox from '../Components/General/Locations/ChooseLocationBox';
 import GradeSelect from '../Components/General/Grade/GradeSelect';
 
-import { API_BASE_URL } from '../utils/api';
-
 interface ChooseLocationProps {
   onLocationSelected: () => void;
 }
@@ -30,8 +28,8 @@ const ChooseLocation = ({ onLocationSelected }: ChooseLocationProps) => {
     const fetchData = async () => {
       try {
         const [locationsResponse, gradesResponse] = await Promise.all([
-          axios.get<ClimbLocation[]>(`${API_BASE_URL}/climblocation`),
-          axios.get<Grade[]>(`${API_BASE_URL}/grade`)
+          axios.get<ClimbLocation[]>(import.meta.env.VITE_BASEURL_API+`/climblocation`),
+          axios.get<Grade[]>(import.meta.env.VITE_BASEURL_API+`/grade`)
         ]);
         setClimbLocations(locationsResponse.data);
         setGrades(gradesResponse.data);
@@ -70,7 +68,7 @@ const ChooseLocation = ({ onLocationSelected }: ChooseLocationProps) => {
 
     try {
       await axios.post(
-        `${API_BASE_URL}/userlocations`,
+        import.meta.env.VITE_BASEURL_API+`/userlocations`,
         {
           userId: user?.profile.sub,
           climbLocationId: selectedLocationId,

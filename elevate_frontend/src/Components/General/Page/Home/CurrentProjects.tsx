@@ -23,7 +23,7 @@ export default function CurrentProjects() {
     setLoading(true);
     try {
       const response = await axios.get<Project[]>(
-        `${API_BASE_URL}/project/user/recent`,
+        import.meta.env.VITE_BASEURL_API+`/project/user/recent`,
         {
           headers: {
             'Authorization': `Bearer ${user.access_token}`,

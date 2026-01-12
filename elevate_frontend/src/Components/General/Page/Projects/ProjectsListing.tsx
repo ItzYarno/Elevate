@@ -29,7 +29,7 @@ const ProjectsListing = ({ location, refreshTrigger = 0, onAttemptAdded }: Proje
             setError(null);
             try {
                 const response = await axios.get<Project[]>(
-                    `${API_BASE_URL}/project/location/${location.id}`,
+                    import.meta.env.VITE_BASEURL_API+`/project/location/${location.id}`,
                     {
                         headers: {
                             'Authorization': `Bearer ${user.access_token}`,

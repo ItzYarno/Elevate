@@ -10,8 +10,6 @@ interface UserLocationDropdownProps {
     onUserLocationSelected?: (userLocation: UserLocation) => void;
 }
 
-const API_BASE_URL = 'http://localhost:5044';
-
 const UserLocationDropdown = ({ onUserLocationSelected }: UserLocationDropdownProps) => {
     const { user } = useAuth();
     const [userLocations, setUserLocations] = useState<UserLocation[]>([]);
@@ -32,7 +30,7 @@ const UserLocationDropdown = ({ onUserLocationSelected }: UserLocationDropdownPr
         setError(null);
         try {
             const response = await axios.get<UserLocation[]>(
-                `${API_BASE_URL}/userlocations`,
+                import.meta.env.VITE_BASEURL_API+`/userlocations`,
                 {
                     headers: {
                         'Authorization': `Bearer ${user.access_token}`,

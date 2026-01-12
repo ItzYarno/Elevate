@@ -7,7 +7,6 @@ import { useAuth } from 'react-oidc-context';
 import LoadingView from "../../Layouts/Feedbacks/LoadingView";
 import ErrorView from "../../Layouts/Feedbacks/ErrorView";
 import { useToast } from "../../../Hooks/useToast";
-import { API_BASE_URL } from '../../../utils/api';
 
 interface AddProjectModalProps {
     isOpen: boolean,
@@ -48,7 +47,7 @@ const AddProjectModal = ({ isOpen, setIsOpen, onProjectCreated }: AddProjectModa
             };
 
             await axios.post(
-                `${API_BASE_URL}/project`,
+                import.meta.env.VITE_BASEURL_API+`/project`,
                 projectRequest,
                 {
                     headers: {

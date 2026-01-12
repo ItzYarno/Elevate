@@ -5,7 +5,6 @@ import axios from "axios";
 import { useAuth } from 'react-oidc-context';
 import LoadingView from "../../Layouts/Feedbacks/LoadingView";
 import ErrorView from "../../Layouts/Feedbacks/ErrorView";
-import { API_BASE_URL } from '../../../utils/api';
 
 interface FinishOldSessionModalProps {
     isOpen: boolean;
@@ -53,7 +52,7 @@ const FinishOldSessionModal = ({ isOpen, setIsOpen, session, onSessionFinished }
 
         try {
             await axios.put(
-                `${API_BASE_URL}/session/${session.id}`,
+                import.meta.env.VITE_BASEURL_API+`/session/${session.id}`,
                 { ...session, endSession: endDateTime.toISOString(), isActive: false },
                 { headers: { 'Authorization': `Bearer ${user.access_token}`, 'Content-Type': 'application/json' } }
             );
