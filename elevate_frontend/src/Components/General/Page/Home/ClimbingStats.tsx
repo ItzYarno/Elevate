@@ -19,7 +19,7 @@ export default function ClimbingStats() {
     
     setLoading(true);
     axios
-      .get('http://localhost:5044/Climbstats', {
+      .get(import.meta.env.VITE_BASEURL_API+'/Climbstats', {
         headers: {
           Authorization: `Bearer ${user.access_token}`,
           'Content-Type': 'application/json',

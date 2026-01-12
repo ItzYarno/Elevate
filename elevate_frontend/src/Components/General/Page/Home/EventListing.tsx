@@ -59,7 +59,7 @@ const EventListing = () => {
         
         try {
             const response = await axios.get<UserLocation[]>(
-                'http://localhost:5044/userlocations',
+                import.meta.env.VITE_BASEURL_API+'/userlocations',
                 {
                     headers: {
                         Authorization: `Bearer ${user.access_token}`,
