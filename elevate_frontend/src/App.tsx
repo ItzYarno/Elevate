@@ -33,15 +33,15 @@ export default function App() {
   return (
     <ToastProvider>
       <ToastContainer />
-      <AuthGuard>
-        <LocationGuard>
-          <div className="min-h-screen bg-background">
-            <main>
-              <RouterProvider router={browserRouter} />
-            </main>
-          </div>
-        </LocationGuard>
-      </AuthGuard>
+        <AuthGuard>
+          <LocationGuard>
+            <div className="min-h-screen bg-background">
+              <main>
+                <RouterProvider router={browserRouter} />
+              </main>
+            </div>
+          </LocationGuard>
+        </AuthGuard>
     </ToastProvider>
   );
 }

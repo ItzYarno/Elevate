@@ -50,16 +50,13 @@ export default function Home() {
             sessionDate.getFullYear() === today.getFullYear();
 
           if (isSameDay) {
-            // Zet de sessie als actief
             setSessionActive(lastSession);
           } else {
-            // Session is van een andere dag - open modal om af te sluiten
             setOldSession(lastSession);
             setIsFinishOldSessionModalOpen(true);
           }
         }
       } catch (err) {
-        // 404 betekent geen sessies gevonden - dat is ok
         if (axios.isAxiosError(err) && err.response?.status !== 404) {
           console.error('Fout bij ophalen laatste sessie:', err);
         }
