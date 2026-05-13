@@ -4,10 +4,12 @@ using Elevate.api.Contracts.Requests;
 using Elevate.Domain.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Data.SqlClient;
 
 namespace Elevate.Api.Controllers;
 
-[Authorize]
+[Authorize(Policy = "UserReadPolicy")]
+[Authorize(Roles = "Admin")]
 [Route("userlocations")]
 [ApiController]
 public class UserLocationController(IUserLocationService userLocationService) : ControllerBase
@@ -21,8 +23,12 @@ public class UserLocationController(IUserLocationService userLocationService) : 
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public ActionResult<List<UserLocationResponseContract>> GetUserLocations()
     {
-        var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
-        if (userId == null) return Forbid();
+        var userId = User.FindFirst("sub")?.Value;
+        foreach (var claim in User.Claims)
+        {
+            Console.WriteLine($"Claim: {claim.Type} = {claim.Value}");
+        }
+        if (userId == null) return NotFound();
         return userLocationService.GetUserLocations(userId);
     }
 
@@ -37,6 +43,10 @@ public class UserLocationController(IUserLocationService userLocationService) : 
     public ActionResult<UserLocationResponseContract> GetUserLocation(int id)
     {
         var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        foreach (var claim in User.Claims)
+        {
+            Console.WriteLine($"Claim: {claim.Type} = {claim.Value}");
+        }
         if (userId == null) return Forbid();
         var result = userLocationService.GetUserLocation(id, userId);
         if (result == null) return NotFound();

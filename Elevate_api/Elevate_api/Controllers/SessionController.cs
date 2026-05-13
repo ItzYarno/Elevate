@@ -7,12 +7,13 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Elevate.Api.Controllers
 {
-    [Authorize]
+    [Authorize(Policy = "UserReadPolicy")]
+    [Authorize(Roles = "Admin")]
     [Route("session")]
     [ApiController]
     public class SessionController(ISessionService sessionService) : ControllerBase
     {
-        private string? GetUserId() => User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        private string? GetUserId() => User.FindFirst("sub")?.Value;
         
         /// <summary>
         /// Haalt een specifieke sessie op basis van ID

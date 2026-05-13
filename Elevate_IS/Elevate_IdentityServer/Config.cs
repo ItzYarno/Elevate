@@ -21,7 +21,7 @@ public static class Config
 
     public static IEnumerable<Client> Clients =>
         new Client[]
-        {
+        {   
             // m2m client credentials flow client
             new Client
             {
@@ -49,17 +49,50 @@ public static class Config
                 AllowOfflineAccess = true,
                 AllowedScopes = { "openid", "profile", "scope2" }
             },
-new Client {
-    ClientId = "webapp-client",
-    ClientSecrets = {new Secret("webapp-secret".Sha256())},
-    AllowedGrantTypes = GrantTypes.Code,
-    AllowedScopes = {
-        IdentityServerConstants.StandardScopes.OpenId,
-        IdentityServerConstants.StandardScopes.Profile,
-    },
-    RedirectUris = { "http://localhost:5173/" },
-    PostLogoutRedirectUris = { "http://localhost:5173/" },
-    AllowedCorsOrigins = ["http://localhost:5173"],
-}
+            new Client {
+                ClientId = "webapp-client",
+                ClientSecrets = {new Secret("webapp-secret".Sha256())},
+                AllowedGrantTypes = GrantTypes.Code,
+                AllowedScopes = {
+                    IdentityServerConstants.StandardScopes.OpenId,
+                    IdentityServerConstants.StandardScopes.Profile,
+                },
+                RedirectUris = { "http://localhost:5173/", "https://classy-griffin-6ad5ef.netlify.app" },
+                PostLogoutRedirectUris = { "http://localhost:5173/", "https://classy-griffin-6ad5ef.netlify.app" },
+                AllowedCorsOrigins = ["http://localhost:5173", "https://classy-griffin-6ad5ef.netlify.app"],
+            },
+
+            new Client {
+                ClientId = "frontend-prod",
+                AllowedGrantTypes = GrantTypes.Code,
+                RequirePkce = true,
+                RequireClientSecret = false,
+                AllowedScopes = {
+                    IdentityServerConstants.StandardScopes.OpenId,
+                    IdentityServerConstants.StandardScopes.Profile,
+                },
+                RedirectUris = {
+                    "https://classy-griffin-6ad5ef.netlify.app/",
+                    "https://classy-griffin-6ad5ef.netlify.app",
+                    "https://luminous-cat-92c597.netlify.app/",
+                    "https://luminous-cat-92c597.netlify.app",
+                    "http://localhost:5173/"
+                },
+                PostLogoutRedirectUris = {
+                    "https://classy-griffin-6ad5ef.netlify.app/",
+                    "https://classy-griffin-6ad5ef.netlify.app",
+                    "https://luminous-cat-92c597.netlify.app/",
+                    "https://luminous-cat-92c597.netlify.app",
+                    "http://localhost:5173/"
+                },
+                AllowedCorsOrigins = {
+                    "https://classy-griffin-6ad5ef.netlify.app/",
+                    "https://classy-griffin-6ad5ef.netlify.app",
+                    "https://luminous-cat-92c597.netlify.app",
+                    "http://localhost:5173"
+                },
+                Enabled = true,
+                AllowOfflineAccess = true,
+            }
         };
 }

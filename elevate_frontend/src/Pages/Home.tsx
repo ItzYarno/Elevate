@@ -8,11 +8,26 @@ import { useState, useEffect } from "react";
 import { useToast } from '../Hooks/useToast';
 import axios from "axios";
 import { useAuth } from "react-oidc-context";
+import { useNavigate } from "react-router-dom";
 import ClimbingStats from "../Components/General/Page/Home/ClimbingStats";
 import EventListing from "../Components/General/Page/Home/EventListing";
 
 export default function Home() {
   const { user } = useAuth();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (user) {
+      const roles = user.profile?.role || user.profile?.roles || [];
+      const isAdmin = Array.isArray(roles)
+        ? roles.map((r: string) => r.toLowerCase()).includes('Admin')
+        : typeof roles === 'string' && roles.toLowerCase() === 'Admin';
+      if (isAdmin) {
+        navigate('/admin', { replace: true });
+      }
+    }
+  }, [user, navigate]);
+
   const toast = useToast();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isFinishOldSessionModalOpen, setIsFinishOldSessionModalOpen] = useState(false);
@@ -50,16 +65,13 @@ export default function Home() {
             sessionDate.getFullYear() === today.getFullYear();
 
           if (isSameDay) {
-            // Zet de sessie als actief
             setSessionActive(lastSession);
           } else {
-            // Session is van een andere dag - open modal om af te sluiten
             setOldSession(lastSession);
             setIsFinishOldSessionModalOpen(true);
           }
         }
       } catch (err) {
-        // 404 betekent geen sessies gevonden - dat is ok
         if (axios.isAxiosError(err) && err.response?.status !== 404) {
           console.error('Fout bij ophalen laatste sessie:', err);
         }

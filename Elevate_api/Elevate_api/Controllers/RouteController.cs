@@ -6,7 +6,8 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Elevate.Api.Controllers
 {
-    [Authorize]
+    [Authorize(Policy = "UserReadPolicy")]
+    [Authorize(Roles = "Admin")]
     [Route("route")]
     [ApiController]
     public class RouteController(IRouteService routeService) : ControllerBase
@@ -55,6 +56,7 @@ namespace Elevate.Api.Controllers
         /// Creëert een nieuwe route
         /// </summary>
         [HttpPost]
+        [Authorize(Policy = "AdminWritePolicy")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public ActionResult<RouteResponseContract> CreateRoute([FromBody] RouteRequestContract routeRequest)

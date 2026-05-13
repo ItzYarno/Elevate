@@ -1,5 +1,7 @@
-﻿using Elevate_IdentityServer;
+﻿using Azure.Extensions.AspNetCore.Configuration.Secrets;
+using Azure.Identity;
 using Serilog;
+using Elevate_IdentityServer;
 
 Log.Logger = new LoggerConfiguration()
     .WriteTo.Console()
@@ -7,49 +9,43 @@ Log.Logger = new LoggerConfiguration()
 
 Log.Information("Starting up");
 
-try
-{
-    var builder = WebApplication.CreateBuilder(args);
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Configuration.AddAzureKeyVault(
+    new Uri("https://desend-keywault.vault.azure.net/"),
+    new DefaultAzureCredential());
 
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowFrontend", policy =>
     {
-        policy.WithOrigins("http://localhost:5173", "http://localhost:5174")
-              .AllowAnyHeader()
-              .AllowAnyMethod();
+        policy.WithOrigins(
+            "http://localhost:5173",
+            "http://localhost:5174",
+            "https://luminous-cat-92c597.netlify.app",
+            "https://classy-griffin-6ad5ef.netlify.app")
+            .AllowAnyHeader()
+            .AllowAnyMethod();
     });
 });
 
-    builder.Host.UseSerilog((ctx, lc) => lc
-        .WriteTo.Console(outputTemplate: "[{Timestamp:HH:mm:ss} {Level}] {SourceContext}{NewLine}{Message:lj}{NewLine}{Exception}{NewLine}")
-        .Enrich.FromLogContext()
-        .ReadFrom.Configuration(ctx.Configuration));
+builder.Host.UseSerilog((ctx, lc) => lc
+    .WriteTo.Console(outputTemplate: "[{Timestamp:HH:mm:ss} {Level}] {SourceContext}{NewLine}{Message:lj}{NewLine}{Exception}{NewLine}")
+    .Enrich.FromLogContext()
+    .ReadFrom.Configuration(ctx.Configuration));
 
-    var app = builder
-        .ConfigureServices()
-        .ConfigurePipeline();
+var app = builder
+    .ConfigureServices()
+    .ConfigurePipeline();
 
-        app.UseCors("AllowFrontend");
+app.UseCors("AllowFrontend");
 
-    // this seeding is only for the template to bootstrap the DB and users.
-    // in production you will likely want a different approach.
-    if (args.Contains("/seed"))
-    {
-        Log.Information("Seeding database...");
-        SeedData.EnsureSeedData(app);
-        Log.Information("Done seeding database. Exiting.");
-        return;
-    }
-
-    app.Run();
-}
-catch (Exception ex) when (ex is not HostAbortedException)
+if (args.Contains("/seed"))
 {
-    Log.Fatal(ex, "Unhandled exception");
+    Log.Information("Seeding database...");
+    SeedData.EnsureSeedData(app);
+    Log.Information("Done seeding database. Exiting.");
+    return;
 }
-finally
-{
-    Log.Information("Shut down complete");
-    Log.CloseAndFlush();
-}
+
+app.Run();

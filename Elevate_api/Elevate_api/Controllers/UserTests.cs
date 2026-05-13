@@ -8,12 +8,13 @@ namespace Elevate.Api.Controllers
     [Route("userTest")]
     [ApiController]
     [Authorize]
+    [Authorize(Roles = "Admin")]
     public class UserTests : ControllerBase
     {
         [HttpGet]
         public ActionResult<string> getUserId()
         {
-            string userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            string userId = User.FindFirst("sub")?.Value;
             return userId;
         }
     }
