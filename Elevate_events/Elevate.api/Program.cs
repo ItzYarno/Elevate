@@ -56,15 +56,36 @@ builder.Services.AddCors(options =>
 });
 
 builder.Services.AddAuthentication()
-    .AddJwtBearer(options =>
+    .AddJwtBearer("Prod", options =>
     {
         options.Authority = "https://elevate-auth3.azurewebsites.net";
-        options.Authority = options.Authority ?? "https://localhost:5001";
-        options.TokenValidationParameters.ValidateAudience = false;
         options.RequireHttpsMetadata = true;
+        options.TokenValidationParameters.ValidateAudience = false;
+        options.MapInboundClaims = false;
+    })
+    .AddJwtBearer("Local", options =>
+    {
+        options.Authority = "https://localhost:5001";
+        options.RequireHttpsMetadata = false;
+        options.TokenValidationParameters.ValidateAudience = false;
+        options.MapInboundClaims = false;
     });
 
-builder.Services.AddAuthorization();
+builder.Services.AddAuthorization(options =>
+{
+    options.DefaultPolicy = new Microsoft.AspNetCore.Authorization.AuthorizationPolicyBuilder()
+        .AddAuthenticationSchemes("Prod", "Local")
+        .RequireAuthenticatedUser()
+        .Build();
+});
+
+builder.Services.AddAuthorizationBuilder()
+    .AddPolicy("UserReadPolicy", policy =>
+        policy.Requirements.Add(
+            new ClaimOrRoleRequirement(
+                "elevate.events.api.read",
+                "User")
+        ));
 
 var app = builder.Build();
 

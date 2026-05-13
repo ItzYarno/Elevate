@@ -5,13 +5,12 @@ import App from './App.tsx'
 import type { UserManagerSettings } from 'oidc-client-ts';
 import { AuthProvider } from 'react-oidc-context';
 
-const settings: UserManagerSettings = {
+const settings: UserManagerSettings  = {
   authority: import.meta.env.VITE_BASEURL_IS,
   client_id: "webapp-client",
-  client_secret: "webapp-secret",
   redirect_uri: import.meta.env.VITE_FRONTEND_BASE_URL,
   response_type: "code",
-  scope: "openid profile",
+  scope: "openid profile roles elevate.api.read",
   monitorSession: true,
 };
 

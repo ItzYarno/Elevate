@@ -12,18 +12,30 @@ interface LocationGuardProps {
   children: React.ReactNode;
 }
 
+
 export function LocationGuard({ children }: LocationGuardProps) {
   const { user } = useAuth();
   const [checkingLocation, setCheckingLocation] = useState(true);
   const [hasLocation, setHasLocation] = useState(false);
 
+  // Admins hoeven geen locatie te kiezen
+  const isAdmin = (() => {
+    const roles = user?.profile?.role || user?.profile?.roles || [];
+    return Array.isArray(roles) ? roles.includes('admin') : roles === 'admin';
+  })();
+
+
   useEffect(() => {
+    if (isAdmin) {
+      setCheckingLocation(false);
+      setHasLocation(true);
+      return;
+    }
     const checkUserLocation = async () => {
       if (!user?.access_token) {
         setCheckingLocation(false);
         return;
       }
-
       try {
         const response = await axios.get<UserLocation[]>(
           import.meta.env.VITE_BASEURL_API+`/userlocations`,
@@ -33,7 +45,6 @@ export function LocationGuard({ children }: LocationGuardProps) {
             },
           }
         );
-
         setHasLocation(response.data && response.data.length > 0);
       } catch (error) {
         setHasLocation(false);
@@ -41,9 +52,8 @@ export function LocationGuard({ children }: LocationGuardProps) {
         setCheckingLocation(false);
       }
     };
-
     checkUserLocation();
-  }, [user?.access_token]);
+  }, [user?.access_token, isAdmin]);
 
   if (checkingLocation) {
     return (

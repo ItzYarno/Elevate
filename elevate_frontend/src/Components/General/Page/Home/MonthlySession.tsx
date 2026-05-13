@@ -3,6 +3,7 @@ import { useEffect, useState } from "react"
 import { useAuth } from "react-oidc-context";
 import LoadingView from "../../../Layouts/Feedbacks/LoadingView";
 import ErrorView from "../../../Layouts/Feedbacks/ErrorView";
+import DownloadSessionYearlyPdf from "../../../DownloadSessionYearlyPdf";
 
 const MonthlySession = () => {
     const { user } = useAuth();
@@ -159,6 +160,12 @@ const MonthlySession = () => {
                             <div className="w-4 h-4 rounded-sm bg-green-500"></div>
                             <span className="text-secondary-foreground">Project gehaald</span>
                         </div>
+                    </div>
+
+                    {/* Download Session Button - consistent style */}
+                    <div className="mt-4">
+                        
+                      <DownloadSessionYearlyPdf buttonText="Download Jaar Overzicht" className="w-full bg-background rounded-2xl px-4 py-3 cursor-pointer flex justify-center items-center text-white font-bold hover:bg-tertiary-background transition-colors" />
                     </div>
                 </>
             )}

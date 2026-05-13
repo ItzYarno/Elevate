@@ -7,6 +7,11 @@ import ErrorView from '../Components/Layouts/Feedbacks/ErrorView';
 import NoItemsView from '../Components/Layouts/Feedbacks/NoItemsView';
 import ChooseLocationBox from '../Components/General/Locations/ChooseLocationBox';
 import GradeSelect from '../Components/General/Grade/GradeSelect';
+import DownloadSessionYearlyPdf from '../Components/DownloadSessionYearlyPdf';
+
+// Use global types declared in .d.ts files
+
+
 
 interface ChooseLocationProps {
   onLocationSelected: () => void;
@@ -15,6 +20,9 @@ interface ChooseLocationProps {
 const ChooseLocation = ({ onLocationSelected }: ChooseLocationProps) => {
   const { user } = useAuth();
   const toast = useToast();
+  const [userTestResult, setUserTestResult] = useState<string | null>(null);
+  const [userTestError, setUserTestError] = useState<string | null>(null);
+
   const [climbLocations, setClimbLocations] = useState<ClimbLocation[]>([]);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -28,8 +36,8 @@ const ChooseLocation = ({ onLocationSelected }: ChooseLocationProps) => {
     const fetchData = async () => {
       try {
         const [locationsResponse, gradesResponse] = await Promise.all([
-          axios.get<ClimbLocation[]>(import.meta.env.VITE_BASEURL_API+`/climblocation`),
-          axios.get<Grade[]>(import.meta.env.VITE_BASEURL_API+`/grade`)
+          axios.get<ClimbLocation[]>(import.meta.env.VITE_BASEURL_API + `/climblocation`),
+          axios.get<Grade[]>(import.meta.env.VITE_BASEURL_API + `/grade`)
         ]);
         setClimbLocations(locationsResponse.data);
         setGrades(gradesResponse.data);
@@ -43,35 +51,34 @@ const ChooseLocation = ({ onLocationSelected }: ChooseLocationProps) => {
         setLoading(false);
       }
     };
-
     fetchData();
   }, []);
 
+  const handleUserTest = async () => {
+    setUserTestResult(null);
+    setUserTestError(null);
+    try {
+      const response = await axios.get(import.meta.env.VITE_BASEURL_API + '/userTest', {
+        headers: {
+          Authorization: `Bearer ${user?.access_token}`,
+        },
+      });
+      setUserTestResult(response.data);
+      toast.success('UserTest uitgevoerd!');
+    } catch (err) {
+      setUserTestError('UserTest mislukt');
+      toast.error('UserTest mislukt');
+    }
+  };
+
   const handleSelectLocation = async () => {
-    if (!selectedLocationId && !gradeId) {
-      setSubmitError('Selecteer een locatie en een niveau');
-      return;
-    }
-    
-    if (!selectedLocationId) {
-      setSubmitError('Selecteer een locatie');
-      return;
-    }
-
-    if (!gradeId) {
-      setSubmitError('Selecteer een niveau');
-      return;
-    }
-
     setSubmitting(true);
     setSubmitError(null);
-
     try {
       await axios.post(
-        import.meta.env.VITE_BASEURL_API+`/userlocations`,
+        import.meta.env.VITE_BASEURL_API + '/userlocation',
         {
-          userId: user?.profile.sub,
-          climbLocationId: selectedLocationId,
+          locationId: selectedLocationId,
           main: true,
           gradeId: gradeId
         },
@@ -94,6 +101,7 @@ const ChooseLocation = ({ onLocationSelected }: ChooseLocationProps) => {
       }
       setSubmitError(msg);
       toast.error(msg);
+    } finally {
       setSubmitting(false);
     }
   };
@@ -103,10 +111,23 @@ const ChooseLocation = ({ onLocationSelected }: ChooseLocationProps) => {
       <div className="fixed inset-0 bg-[url('/Inlogging_Background.png')] bg-cover bg-center z-0" />
       <div className={`relative z-10 flex items-center justify-center p-4 ${loading || loadError ? 'h-full' : 'py-8'}`}>
         <div className={`bg-secondary-background rounded-lg shadow-2xl max-w-2xl w-full p-8 mx-4 ${!loading && !loadError ? 'my-8' : ''}`}>
+          {/* Admin UserTest button */}
+          <div className="absolute top-4 right-4 z-50">
+            <button
+              className="px-4 py-2 bg-blue-600 text-white rounded-lg shadow hover:bg-blue-700"
+              onClick={handleUserTest}
+            >
+              Voer UserTest uit (admin)
+            </button>
+            {userTestResult && (
+              <div className="mt-2 text-green-600">UserId: {userTestResult}</div>
+            )}
+            {userTestError && (
+              <div className="mt-2 text-red-600">{userTestError}</div>
+            )}
+          </div>
           {loading && <LoadingView message="Climbing locaties laden..." />}
-          
           {loadError && <ErrorView message={loadError} />}
-          
           {!loading && !loadError && (
             <>
               <div className="text-center mb-8">
@@ -127,7 +148,7 @@ const ChooseLocation = ({ onLocationSelected }: ChooseLocationProps) => {
                       key={location.id}
                       location={location}
                       isSelected={selectedLocationId === location.id}
-                      onClick={() => setSelectedLocationId(location.id!)}
+                      onClick={() => setSelectedLocationId(location.id ?? null)}
                       disabled={submitting}
                     />
                   ))
@@ -171,6 +192,9 @@ const ChooseLocation = ({ onLocationSelected }: ChooseLocationProps) => {
               <p className="text-sm text-tertiary-foreground mt-6 text-center">
                 Je kan later locaties wijzigen/toevoegen in de instellingen
               </p>
+              <div className="mt-6 flex justify-center">
+                <DownloadSessionYearlyPdf />
+              </div>
             </>
           )}
         </div>

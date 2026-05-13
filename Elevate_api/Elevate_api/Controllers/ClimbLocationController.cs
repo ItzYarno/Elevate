@@ -6,7 +6,8 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Elevate.Api.Controllers
 {
-    [Authorize]
+    [Authorize(Policy = "UserReadPolicy")]
+    [Authorize(Roles = "Admin")]
     [Route("climblocation")]
     [ApiController]
     public class ClimbLocationController(IClimbLocationService climbLocationService) : ControllerBase
@@ -42,6 +43,7 @@ namespace Elevate.Api.Controllers
         /// <summary>
         /// Creëert een nieuwe klimlocatie
         /// </summary>
+        [Authorize(Policy = "AdminWritePolicy")]
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
@@ -54,6 +56,7 @@ namespace Elevate.Api.Controllers
         /// <summary>
         /// Werkt een bestaande klimlocatie bij
         /// </summary>
+        [Authorize(Policy = "AdminWritePolicy")]
         [HttpPut("{climbLocationId}")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
@@ -74,6 +77,7 @@ namespace Elevate.Api.Controllers
         /// <summary>
         /// Verwijdert een klimlocatie
         /// </summary>
+        [Authorize(Policy = "AdminWritePolicy")]
         [HttpDelete("{climbLocationId}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]

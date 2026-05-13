@@ -7,7 +7,8 @@ using System.Security.Claims;
 namespace Elevate.Api.Controllers
 {
     [Route("ClimbStats")]
-    [Authorize]
+    [Authorize(Policy = "UserReadPolicy")]
+    [Authorize(Roles = "Admin")]
     [ApiController]
     public class ClimbStatsController(IClimbStatsService climbStatsService) : ControllerBase
     {
@@ -21,7 +22,7 @@ namespace Elevate.Api.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public ActionResult<ClimbStatsResponsecontract> GetClimbStats()
         {
-            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            var userId = User.FindFirst("sub")?.Value;
             if (userId is null) return Forbid();
 
             var stats = climbStatsService.GetFullClimbStats(userId);

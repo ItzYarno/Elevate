@@ -103,11 +103,14 @@ const Projects = () => {
                         locations.length === 0 ? (
                             <NoItemsView message="Geen locaties gevonden. Voeg je eerste climbing locatie toe!" />
                         ) : (
-                            locations.map((location) => (
-                                <div key={location.id} className="text-white mb-2">
-                                    <LocationBox location={location} onClick={() => setActiveLocation(location)} isActive={location == activeLocation} />
-                                </div>
-                            ))
+                            <>
+                                {locations.map((location) => (
+                                    <div key={location.id} className="text-white mb-2">
+                                        <LocationBox location={location} onClick={() => setActiveLocation(location)} isActive={location == activeLocation} />
+                                    </div>
+                                ))}
+
+                            </>
                         )
                     )}
                 </div>

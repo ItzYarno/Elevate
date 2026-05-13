@@ -7,11 +7,14 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Elevate.Api.Controllers
 {
-    [Authorize]
+    [Authorize(Policy = "UserReadPolicy")]
+    [Authorize(Roles = "Admin")]
     [Route("project")]
     [ApiController]
     public class ProjectController(IProjectService projectService) : ControllerBase
     {
+        private string? GetUserId() => User.FindFirst("sub")?.Value;
+
         /// <summary>
         /// Haalt een specifiek project op basis van ID
         /// </summary>
@@ -22,7 +25,7 @@ namespace Elevate.Api.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public ActionResult<ProjectResponseContract> GetProject([FromRoute] int projectId)
         {
-            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            var userId = GetUserId();
             if (userId == null) return Forbid();
             var project = projectService.GetProject(projectId, userId);
             if (project is null) return NotFound();
@@ -38,7 +41,7 @@ namespace Elevate.Api.Controllers
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         public ActionResult<List<ProjectResponseContract>> GetAllUserProjects()
         {
-            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            var userId = GetUserId();
             if (userId == null) return Forbid();
             var projects = projectService.GetProjectsByUserId(userId);
             return Ok(projects);
@@ -53,7 +56,7 @@ namespace Elevate.Api.Controllers
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         public ActionResult<List<ProjectResponseContract>> GetRecentProjects()
         {
-            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            var userId = GetUserId();
             if (userId == null) return Forbid();
             var projects = projectService.GetRecentProjects(userId, 3);
             return Ok(projects);
@@ -68,7 +71,7 @@ namespace Elevate.Api.Controllers
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         public ActionResult<List<ProjectResponseContract>> GetProjectsByRouteId([FromRoute] int routeId)
         {
-            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            var userId = GetUserId();
             if (userId == null) return Forbid();
             var projects = projectService.GetProjectsByRouteId(routeId, userId);
             return Ok(projects);
@@ -83,7 +86,7 @@ namespace Elevate.Api.Controllers
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
         public ActionResult<List<ProjectResponseContract>> GetProjectsByLocationId([FromRoute] int locationId)
         {
-            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            var userId = GetUserId();
             if (userId == null) return Forbid();
             var projects = projectService.GetProjectsByLocationId(locationId, userId);
             return Ok(projects);
@@ -95,10 +98,9 @@ namespace Elevate.Api.Controllers
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-        [ProducesResponseType(StatusCodes.Status403Forbidden)]
         public ActionResult<ProjectResponseContract> CreateProject([FromBody] ProjectRequestContract projectRequest)
         {
-            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            var userId = GetUserId();
             if (userId == null) return Forbid();
             var project = projectService.CreateProject(projectRequest, userId);
             return CreatedAtAction(nameof(GetProject), new { projectId = project.Id }, project);
@@ -114,7 +116,7 @@ namespace Elevate.Api.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public ActionResult<ProjectResponseContract> UpdateProject([FromRoute] int projectId, [FromBody] ProjectRequestContract projectRequest)
         {
-            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            var userId = GetUserId();
             if (userId == null) return Forbid();
             try
             {
@@ -137,7 +139,7 @@ namespace Elevate.Api.Controllers
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public ActionResult DeleteProject([FromRoute] int projectId)
         {
-            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            var userId = GetUserId();
             if (userId == null) return Forbid();
             try
             {

@@ -8,16 +8,18 @@ using Microsoft.AspNetCore.Mvc;
 namespace Elevate.Api.Controllers
 {
     [Authorize]
+    [Authorize(Roles = "Admin")]
     [Route("attempt")]
     [ApiController]
     public class AttemptController(IAttemptService attemptService) : ControllerBase
     {
-        private string? GetUserId() => User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+        private string? GetUserId() => User.FindFirst("sub")?.Value;
 
         /// <summary>
         /// Haalt een specifieke poging op basis van ID
         /// </summary>
         [HttpGet("{attemptId}")]
+        [Authorize(Policy = "UserReadPolicy")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
@@ -46,6 +48,7 @@ namespace Elevate.Api.Controllers
         /// Haalt alle pogingen van de gebruiker op
         /// </summary>
         [HttpGet]
+        [Authorize(Policy = "UserReadPolicy")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
@@ -73,6 +76,7 @@ namespace Elevate.Api.Controllers
         /// Haalt alle pogingen voor een specifiek project op
         /// </summary>
         [HttpGet("project/{projectId}")]
+        [Authorize(Policy = "UserReadPolicy")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
@@ -100,6 +104,7 @@ namespace Elevate.Api.Controllers
         /// Haalt alle pogingen voor een specifieke sessie op
         /// </summary>
         [HttpGet("session/{sessionId}")]
+        [Authorize(Policy = "UserReadPolicy")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
@@ -127,28 +132,22 @@ namespace Elevate.Api.Controllers
         /// Creëert een nieuwe poging
         /// </summary>
         [HttpPost]
+        [Authorize(Policy = "UserReadPolicy")]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-        [ProducesResponseType(StatusCodes.Status403Forbidden)]
         public ActionResult<AttemptResponseContract> CreateAttempt([FromBody] AttemptRequestContract attemptRequest)
         {
-            try
-            {
-                var UserId = GetUserId();
-                if (UserId == null) return Forbid();
-                var attempt = attemptService.CreateAttempt(attemptRequest, UserId);
-                return CreatedAtAction(nameof(GetAttempt), new { attemptId = attempt.Id }, attempt);
-            }
-            catch (UnauthorizedAccessException)
-            {
-                return Forbid();
-            }
+            var userId = GetUserId();
+            if (userId == null) return Forbid();
+            var attempt = attemptService.CreateAttempt(attemptRequest, userId);
+            return CreatedAtAction(nameof(GetAttempt), new { attemptId = attempt.Id }, attempt);
         }
 
         /// <summary>
         /// Werkt een bestaande poging bij
         /// </summary>
         [HttpPut("{attemptId}")]
+        [Authorize(Policy = "UserReadPolicy")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
@@ -176,6 +175,7 @@ namespace Elevate.Api.Controllers
         /// Verwijdert een poging
         /// </summary>
         [HttpDelete("{attemptId}")]
+        [Authorize(Policy = "UserReadPolicy")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]

@@ -6,7 +6,8 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Elevate.Api.Controllers
 {
-    [Authorize]
+    [Authorize(Policy = "UserReadPolicy")]
+    [Authorize(Roles = "Admin")]
     [Route("grade")]
     [ApiController]
     public class GradeController(IGradeService gradeService) : ControllerBase
@@ -42,6 +43,8 @@ namespace Elevate.Api.Controllers
         /// <summary>
         /// Creëert een nieuwe grade
         /// </summary>
+        // Restrict creation of grades to admins
+        [Authorize(Policy = "AdminWritePolicy")]
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]

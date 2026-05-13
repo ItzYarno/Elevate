@@ -2,6 +2,8 @@
 using Azure.Identity;
 using Serilog;
 using Elevate_IdentityServer;
+using Duende.IdentityServer.Services;
+
 
 Log.Logger = new LoggerConfiguration()
     .WriteTo.Console()
@@ -12,6 +14,8 @@ Log.Information("Starting up");
 try
 {
     var builder = WebApplication.CreateBuilder(args);
+
+    builder.Services.AddScoped<IProfileService, ProfileService>();
 
     builder.Configuration.AddAzureKeyVault(
         new Uri("https://desend-keywault.vault.azure.net/"),
